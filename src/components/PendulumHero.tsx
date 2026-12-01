@@ -27,8 +27,8 @@ const MAX_ANGLE = 1.2; // rad, hard stop when thrown
 const MARGIN_PX = 14; // cord must clear the text by this much before a phrase changes
 
 const HEADLINE =
-  "font-display font-semibold text-center text-balance leading-[0.98] tracking-[-0.045em] " +
-  "text-[clamp(2.4rem,9vw,7rem)] max-w-[8ch] sm:max-w-[13ch]";
+  "font-display text-center text-balance leading-[1.02] tracking-[-0.035em] " +
+  "text-[clamp(2.4rem,7vw,5.75rem)] max-w-[9ch] sm:max-w-[14ch]";
 
 type Sim = {
   theta: number;
@@ -79,8 +79,8 @@ const PendulumHero = () => {
     s.H = r.height;
     s.px = r.width / 2;
     s.py = -(small ? 4 : 1.3) * r.height;
-    s.tile = small ? 64 : 84;
-    s.L = r.height * (small ? 0.74 : 0.76) - s.py;
+    s.tile = small ? 56 : 68;
+    s.L = r.height * (small ? 0.5 : 0.56) - s.py;
 
     let need = 0;
     for (const el of [qTextRef.current, aTextRef.current]) {
@@ -282,83 +282,79 @@ const PendulumHero = () => {
 
         <div
           ref={stageRef}
-          aria-hidden="true"
-          className="relative h-[min(88svh,860px)] min-h-[560px] overflow-hidden select-none border-b border-black/10 bg-background"
+          className="relative h-[100svh] min-h-[720px] max-h-[940px] overflow-hidden select-none border-b border-border bg-background"
         >
-          {/* Question text (right of the cord), clipped every frame */}
-          <div ref={questionRef} className="absolute inset-0">
-            <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
-              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-muted-foreground">
-                {EYEBROW}
-              </span>
-              <span ref={qTextRef} className={`${HEADLINE} text-muted-foreground`}>{PAIRS[qi].q}</span>
+          {/* Eyebrow (same on both sides of the cord) */}
+          <div className="absolute inset-x-0 top-[15%] flex justify-center px-6" aria-hidden="true">
+            <span className="inline-flex items-center gap-2 border border-border bg-white/70 px-3 py-1.5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground whitespace-nowrap">
+              <span className="keep-round w-1.5 h-1.5 bg-foreground/70" />
+              {EYEBROW}
+            </span>
+          </div>
+
+          {/* Question (right of the cord), clipped every frame */}
+          <div ref={questionRef} className="absolute inset-0" aria-hidden="true">
+            <div className="absolute inset-x-0 top-[23%] flex justify-center px-6">
+              <span ref={qTextRef} className={`${HEADLINE} font-medium text-muted-foreground`}>{PAIRS[qi].q}</span>
             </div>
           </div>
 
-          {/* Answer text (left of the cord), clipped every frame */}
+          {/* Answer (left of the cord), clipped every frame */}
           <div
             ref={answerRef}
             className="absolute inset-0"
+            aria-hidden="true"
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
-            <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
-              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-muted-foreground">
-                {EYEBROW}
-              </span>
-              <span ref={aTextRef} className={`${HEADLINE} text-foreground`}>{PAIRS[ai].a}</span>
+            <div className="absolute inset-x-0 top-[23%] flex justify-center px-6">
+              <span ref={aTextRef} className={`${HEADLINE} font-semibold text-foreground`}>{PAIRS[ai].a}</span>
             </div>
           </div>
 
           {/* Cord */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-            <line ref={cordRef} stroke="#1c1c1c" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round" />
+            <line ref={cordRef} stroke="currentColor" className="text-foreground/30" strokeWidth="1" />
           </svg>
 
           {/* Tile */}
           <div
             ref={tileRef}
-            className="absolute left-0 top-0 w-16 h-16 sm:w-[84px] sm:h-[84px] cursor-grab active:cursor-grabbing touch-none will-change-transform"
+            aria-hidden="true"
+            title="Grab and throw"
+            className="absolute left-0 top-0 z-20 w-14 h-14 sm:w-[68px] sm:h-[68px] cursor-grab active:cursor-grabbing touch-none will-change-transform"
             style={{ transformOrigin: "50% 0%" }}
           >
-            <span className="keep-round absolute left-1/2 -top-1.5 -translate-x-1/2 w-2.5 h-2.5 border-2 border-black/40 bg-transparent" />
+            <span className="keep-round absolute left-1/2 -top-[5px] -translate-x-1/2 w-2 h-2 border border-foreground/40 bg-background" />
             <img
               src="/KolaFavicon.jpg"
               alt=""
               draggable={false}
-              className="w-full h-full object-cover ring-1 ring-white/25 shadow-[0_22px_40px_-8px_rgba(10,8,60,0.55),0_6px_14px_rgba(0,0,0,0.25)]"
+              className="w-full h-full object-cover shadow-[0_18px_36px_-12px_rgba(20,18,80,0.45),0_4px_10px_rgba(0,0,0,0.12)]"
             />
-            <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0)_45%)] pointer-events-none" />
           </div>
 
-          <span
-            ref={hintRef}
-            className="absolute left-1/2 bottom-4 -translate-x-1/2 text-[11px] tracking-[0.14em] uppercase text-[#8b8aa3] transition-opacity duration-500"
-          >
-            Grab the tile &amp; throw it
-          </span>
-        </div>
-
-        {/* Sub-headline + CTAs */}
-        <div className="section-container max-w-[1400px] mx-auto px-4 md:px-8 lg:px-10 pt-8 md:pt-10 pb-10 md:pb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-10">
-          <p className="text-base md:text-lg text-muted-foreground max-w-[560px] leading-[1.6]">
-            From WordPress and Shopify to custom-coded websites, SEO and AI discovery (AEO), we build digital experiences that get you found and get you chosen.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 shrink-0">
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="group inline-flex items-center justify-center gap-3 px-6 md:px-7 py-3.5 md:py-4 text-sm font-medium text-white bg-black hover:bg-black/85 transition-colors"
-            >
-              <span>Start Your Project</span>
-              <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-            <Link
-              to="/projects"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 md:py-4 border border-black/15 text-sm font-medium text-black hover:border-black/40 transition-colors"
-            >
-              <span>View Projects</span>
-              <ArrowRight size={14} className="text-black/50" />
-            </Link>
+          {/* Sub-headline + CTAs */}
+          <div className="absolute inset-x-0 bottom-[6%] sm:bottom-[8%] z-10 flex flex-col items-center text-center px-6">
+            <p className="text-[15px] sm:text-base md:text-lg text-muted-foreground max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-8">
+              WordPress, Shopify and custom-coded websites, SEO and AI search visibility, built to get you found and chosen.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto max-w-[320px] sm:max-w-none">
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium text-white bg-foreground hover:bg-foreground/85 transition-colors"
+              >
+                Start your project
+                <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
+              <Link
+                to="/projects"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-border bg-white text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+              >
+                View our work
+                <ArrowRight size={14} className="text-foreground/50" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

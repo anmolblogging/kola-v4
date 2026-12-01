@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, memo, useCallback } from "react";
+import { Link } from "react-router-dom";
 import {
   Plus,
   Globe,
@@ -16,64 +17,9 @@ import {
 
 /* ---------------- DATA ---------------- */
 
-import {
-  SiWordpress,
-  SiShopify,
-  SiWebflow,
-  SiFramer,
-  SiWoocommerce,
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiPostgresql,
-  SiSupabase,
-  SiVercel,
-  SiGithub,
-  SiCloudflare,
-  SiFigma,
-  SiCanva,
-  SiGoogleanalytics,
-  SiGoogleads,
-  SiGoogletagmanager,
-  SiGooglesearchconsole,
-  SiSemrush,
-  SiHubspot,
-  SiMeta,
-  SiZapier,
-  SiPython,
-} from "react-icons/si";
-
-const techStack = [
-  { icon: SiWordpress, name: "WordPress" },
-  { icon: SiShopify, name: "Shopify" },
-  { icon: SiWebflow, name: "Webflow" },
-  { icon: SiFramer, name: "Framer" },
-  { icon: SiWoocommerce, name: "WooCommerce" },
-  { icon: SiReact, name: "React" },
-  { icon: SiNextdotjs, name: "Next.js" },
-  { icon: SiTypescript, name: "TypeScript" },
-  { icon: SiJavascript, name: "JavaScript" },
-  { icon: SiTailwindcss, name: "Tailwind" },
-  { icon: SiNodedotjs, name: "Node.js" },
-  { icon: SiPostgresql, name: "PostgreSQL" },
-  { icon: SiSupabase, name: "Supabase" },
-  { icon: SiVercel, name: "Vercel" },
-  { icon: SiGithub, name: "GitHub" },
-  { icon: SiCloudflare, name: "Cloudflare" },
-  { icon: SiFigma, name: "Figma" },
-  { icon: SiCanva, name: "Canva" },
-  { icon: SiGoogleanalytics, name: "Analytics" },
-  { icon: SiGoogleads, name: "Google Ads" },
-  { icon: SiGoogletagmanager, name: "Tag Manager" },
-  { icon: SiGooglesearchconsole, name: "Search Console" },
-  { icon: SiSemrush, name: "Semrush" },
-  { icon: SiHubspot, name: "HubSpot" },
-  { icon: SiMeta, name: "Meta Ads" },
-  { icon: SiZapier, name: "Zapier" },
-  { icon: SiPython, name: "Python" },
+const PLATFORMS = [
+  "WordPress", "WooCommerce", "Shopify", "React", "Next.js",
+  "Tailwind CSS", "Google Ads", "Meta Ads", "Search Console", "HubSpot",
 ];
 
 type Service = {
@@ -143,34 +89,6 @@ const services: Service[] = [
 ];
 
 /* ---------------- TECH ICON ITEM ---------------- */
-const TechIcon = memo(({ icon: Icon, name }: { icon: typeof SiWordpress; name: string }) => (
-  <div className="relative group">
-    <div
-      className="w-9 h-9 sm:w-10 sm:h-10 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-xl border border-black/10 bg-white flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition-transform duration-200 group-hover:scale-105 group-hover:-translate-y-0.5"
-    >
-      <Icon size={18} className="text-black/80 group-hover:text-black transition-colors md:scale-105 lg:scale-100" />
-    </div>
-
-    {/* TOOLTIP */}
-    <div
-      className="
-        pointer-events-none
-        absolute bottom-full left-1/2 -translate-x-1/2 mb-2
-        px-2.5 py-1
-        text-[11px] font-medium
-        rounded-md
-        bg-black text-white
-        whitespace-nowrap
-        opacity-0 scale-95
-        group-hover:opacity-100 group-hover:scale-100
-        transition-all duration-150 ease-out z-20
-      "
-    >
-      {name}
-    </div>
-  </div>
-));
-
 /* ---------------- SERVICE ROW ---------------- */
 interface ServiceRowProps {
   service: Service;
@@ -257,17 +175,37 @@ const ServicesSection = () => {
               <span className="text-foreground font-semibold">supercharge your business.</span>
             </h2>
 
-            {/* TECH STACK */}
             <motion.div
-              className="flex flex-wrap gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-3 mt-6 md:mt-8 lg:mt-10"
+              className="space-y-8"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              {techStack.map((tech) => (
-                <TechIcon key={tech.name} icon={tech.icon} name={tech.name} />
-              ))}
+              <p className="text-base md:text-lg text-muted-foreground leading-[1.65] max-w-[460px]">
+                One team for your website, your search visibility and your growth, so nothing gets lost between agencies.
+              </p>
+
+              <div>
+                <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground mb-3">
+                  Platforms we work with
+                </p>
+                <ul className="flex flex-wrap gap-2 max-w-[480px]">
+                  {PLATFORMS.map((p) => (
+                    <li key={p} className="border border-border bg-white px-3 py-1.5 text-[13px] text-foreground/80">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 bg-foreground text-white px-6 py-3 text-sm font-medium hover:bg-foreground/85 transition-colors"
+              >
+                Explore all services
+                <span aria-hidden="true">→</span>
+              </Link>
             </motion.div>
           </div>
 
