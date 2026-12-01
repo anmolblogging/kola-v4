@@ -28,7 +28,7 @@ const Navbar = () => {
           className="
             flex items-center justify-between gap-6
             backdrop-blur-2xl
-            bg-white/20
+            bg-white/85
             border border-black/8
             shadow-[0_4px_24px_rgba(0,0,0,0.06)]
             rounded-full
