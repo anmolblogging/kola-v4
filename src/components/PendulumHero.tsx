@@ -171,8 +171,9 @@ const PendulumHero = () => {
           // Pump energy toward the target swing (also brakes after a hard throw)
           const E = 0.5 * s.omega * s.omega + K * (1 - Math.cos(s.theta));
           const Et = K * (1 - Math.cos(s.target));
-          const gain = Math.max(-5, Math.min(1.6, (1.6 * (Et - E)) / Math.max(Et, 1e-3)));
-          acc += gain * (s.omega >= 0 ? 1 : -1);
+          // Push scales with the swing size, so small swings stay small
+          const err = Math.max(-3, Math.min(1, (Et - E) / Math.max(Et, 1e-6)));
+          acc += 0.35 * err * K * s.target * (s.omega >= 0 ? 1 : -1);
         }
         s.omega += acc * dt;
         s.theta += s.omega * dt;
