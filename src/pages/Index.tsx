@@ -6,7 +6,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SectionSkeleton from "@/components/SectionSkeleton";
 
 /* The Kola robot hero is parked, not deleted — swap the two lines back to restore it. */
-import MainframeHero from "@/components/MainframeHero";
+import PendulumHero from "@/components/PendulumHero";
 const ClientLogos = lazy(() => import("@/components/ClientLogos"));
 const ProjectsSection = lazy(() => import("@/components/ProjectsSection"));
 const TestimonialBanner = lazy(() => import("@/components/TestimonialBanner"));
@@ -99,7 +99,7 @@ const Index = () => {
       <div className="relative overflow-hidden">
         <ColumnGuides />
 
-        <MainframeHero />
+        <PendulumHero />
 
         <Suspense fallback={<SectionLoader />}>
           <ClientLogos />
