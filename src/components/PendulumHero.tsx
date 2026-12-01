@@ -269,7 +269,7 @@ const PendulumHero = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <section aria-labelledby="hero-title" className="relative pt-[100px] md:pt-[104px]">
+      <section aria-labelledby="hero-title" className="relative">
         <h1 id="hero-title" className="sr-only">
           Kola Communications: websites, SEO and AI search for growing brands
         </h1>
@@ -277,15 +277,15 @@ const PendulumHero = () => {
         <div
           ref={stageRef}
           aria-hidden="true"
-          className="relative h-[min(72svh,720px)] min-h-[480px] overflow-hidden select-none border-y border-black/10"
+          className="relative h-[min(88svh,860px)] min-h-[560px] overflow-hidden select-none border-b border-black/10"
         >
           {/* Question layer (right of the cord) */}
-          <div className="absolute inset-0 bg-background">
-            <div className="absolute inset-x-0 top-[26%] sm:top-[22%] flex flex-col items-center px-6">
-              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-black/50">
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f1f0ff_0%,#d4d2ff_100%)]">
+            <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
+              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-[#0d0c33]/55">
                 {EYEBROW}
               </span>
-              <span ref={qTextRef} className={`${HEADLINE} text-black`}>{PAIRS[qi].q}</span>
+              <span ref={qTextRef} className={`${HEADLINE} text-[#0d0c33]`}>{PAIRS[qi].q}</span>
             </div>
           </div>
 
@@ -295,7 +295,7 @@ const PendulumHero = () => {
             className="absolute inset-0 bg-[linear-gradient(180deg,#000_0%,#0d0c33_55%,#2e2c8f_100%)]"
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
-            <div className="absolute inset-x-0 top-[26%] sm:top-[22%] flex flex-col items-center px-6">
+            <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
               <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-white/55">
                 {EYEBROW}
               </span>
