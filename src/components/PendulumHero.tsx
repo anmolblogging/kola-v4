@@ -96,7 +96,7 @@ const PendulumHero = () => {
       }
     }
     s.need = need;
-    s.target = Math.min(need + 0.035, MAX_ANGLE - 0.05);
+    s.target = Math.min(need * 1.1, MAX_ANGLE - 0.05);
   };
 
   const render = () => {
