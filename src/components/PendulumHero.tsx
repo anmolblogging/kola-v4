@@ -224,7 +224,7 @@ const PendulumHero = () => {
     };
     const onDown = (e: PointerEvent) => {
       e.preventDefault();
-      tile.setPointerCapture(e.pointerId);
+      try { tile.setPointerCapture(e.pointerId); } catch { /* not capturable: window listeners below still end the drag */ }
       s.dragging = true;
       s.started = true;
       s.samples = [{ t: performance.now(), theta: s.theta }];
@@ -247,9 +247,9 @@ const PendulumHero = () => {
       s.omega = dt > 0.005 ? Math.max(-9, Math.min(9, (b.theta - a.theta) / dt)) : 0;
     };
     tile.addEventListener("pointerdown", onDown);
-    tile.addEventListener("pointermove", onMove);
-    tile.addEventListener("pointerup", onUp);
-    tile.addEventListener("pointercancel", onUp);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -258,9 +258,9 @@ const PendulumHero = () => {
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       tile.removeEventListener("pointerdown", onDown);
-      tile.removeEventListener("pointermove", onMove);
-      tile.removeEventListener("pointerup", onUp);
-      tile.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
