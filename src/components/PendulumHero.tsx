@@ -162,25 +162,33 @@ const PendulumHero = () => {
     let last = performance.now();
     let visible = true;
 
+    const physics = (dt: number) => {
+      if (s.dragging || !(s.started || reduceMotion)) return;
+      let acc = -K * Math.sin(s.theta) - (reduceMotion ? 1.6 : 0.06) * s.omega;
+      if (!reduceMotion) {
+        // Pump energy toward the target swing (also brakes after a hard throw).
+        // The push scales with the swing size, so small swings stay small.
+        const E = 0.5 * s.omega * s.omega + K * (1 - Math.cos(s.theta));
+        const Et = K * (1 - Math.cos(s.target));
+        const err = Math.max(-3, Math.min(1, (Et - E) / Math.max(Et, 1e-6)));
+        acc += 0.35 * err * K * s.target * (s.omega >= 0 ? 1 : -1);
+      }
+      s.omega += acc * dt;
+      s.theta += s.omega * dt;
+      if (Math.abs(s.theta) > MAX_ANGLE) {
+        s.theta = Math.sign(s.theta) * MAX_ANGLE;
+        s.omega *= -0.35;
+      }
+    };
+
     const step = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30);
+      // Real time, in small fixed steps: same speed at any frame rate
+      const elapsed = Math.min((now - last) / 1000, 0.25);
       last = now;
-      if (!s.dragging && (s.started || reduceMotion)) {
-        let acc = -K * Math.sin(s.theta) - (reduceMotion ? 1.6 : 0.06) * s.omega;
-        if (!reduceMotion) {
-          // Pump energy toward the target swing (also brakes after a hard throw)
-          const E = 0.5 * s.omega * s.omega + K * (1 - Math.cos(s.theta));
-          const Et = K * (1 - Math.cos(s.target));
-          // Push scales with the swing size, so small swings stay small
-          const err = Math.max(-3, Math.min(1, (Et - E) / Math.max(Et, 1e-6)));
-          acc += 0.35 * err * K * s.target * (s.omega >= 0 ? 1 : -1);
-        }
-        s.omega += acc * dt;
-        s.theta += s.omega * dt;
-        if (Math.abs(s.theta) > MAX_ANGLE) {
-          s.theta = Math.sign(s.theta) * MAX_ANGLE;
-          s.omega *= -0.35;
-        }
+      const n = Math.max(1, Math.ceil(elapsed * 120));
+      for (let i = 0; i < n; i++) {
+        physics(elapsed / n);
+        maybeSwap();
       }
       maybeSwap();
       render();
