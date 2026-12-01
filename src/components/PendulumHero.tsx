@@ -283,15 +283,15 @@ const PendulumHero = () => {
         <div
           ref={stageRef}
           aria-hidden="true"
-          className="relative h-[min(88svh,860px)] min-h-[560px] overflow-hidden select-none border-b border-black/10 bg-[#efeeff]"
+          className="relative h-[min(88svh,860px)] min-h-[560px] overflow-hidden select-none border-b border-black/10 bg-background"
         >
           {/* Question text (right of the cord), clipped every frame */}
           <div ref={questionRef} className="absolute inset-0">
             <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
-              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-[#0d0c33]/55">
+              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-muted-foreground">
                 {EYEBROW}
               </span>
-              <span ref={qTextRef} className={`${HEADLINE} text-[#0d0c33]`}>{PAIRS[qi].q}</span>
+              <span ref={qTextRef} className={`${HEADLINE} text-muted-foreground`}>{PAIRS[qi].q}</span>
             </div>
           </div>
 
@@ -302,16 +302,16 @@ const PendulumHero = () => {
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
             <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
-              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-[#3b38c9]/70">
+              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-muted-foreground">
                 {EYEBROW}
               </span>
-              <span ref={aTextRef} className={`${HEADLINE} text-[#3b38c9]`}>{PAIRS[ai].a}</span>
+              <span ref={aTextRef} className={`${HEADLINE} text-foreground`}>{PAIRS[ai].a}</span>
             </div>
           </div>
 
           {/* Cord */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-            <line ref={cordRef} stroke="#0d0c33" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            <line ref={cordRef} stroke="#1c1c1c" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
 
           {/* Tile */}
@@ -320,7 +320,7 @@ const PendulumHero = () => {
             className="absolute left-0 top-0 w-16 h-16 sm:w-[84px] sm:h-[84px] cursor-grab active:cursor-grabbing touch-none will-change-transform"
             style={{ transformOrigin: "50% 0%" }}
           >
-            <span className="keep-round absolute left-1/2 -top-1.5 -translate-x-1/2 w-2.5 h-2.5 border-2 border-[#0d0c33]/50 bg-transparent" />
+            <span className="keep-round absolute left-1/2 -top-1.5 -translate-x-1/2 w-2.5 h-2.5 border-2 border-black/40 bg-transparent" />
             <img
               src="/KolaFavicon.jpg"
               alt=""
