@@ -63,9 +63,9 @@ export const Heading = ({
 
 /* Square buttons, two weights. */
 export const btnPrimary =
-  "group inline-flex items-center justify-center gap-2.5 bg-foreground px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-foreground/85";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-foreground px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-foreground/85";
 export const btnSecondary =
-  "group inline-flex items-center justify-center gap-2.5 border border-foreground/15 bg-white px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/50";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap border border-foreground/15 bg-white px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/50";
 export const btnOnDark =
-  "group inline-flex items-center justify-center gap-2.5 bg-white px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-white/85";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-white px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-white/85";
 export const arrowNudge = "transition-transform duration-300 group-hover:translate-x-0.5";

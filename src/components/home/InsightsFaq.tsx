@@ -87,12 +87,12 @@ const InsightsFaq = () => {
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-6 md:p-7">
-                        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                          <time dateTime={p.date}>{p.formattedDate}</time>
+                        <p className="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                          <time dateTime={p.date} className="shrink-0">{p.formattedDate}</time>
                           {p.categories[0] && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="truncate">{p.categories[0]}</span>
+                              <span className="min-w-0 truncate">{p.categories[0]}</span>
                             </>
                           )}
                         </p>
@@ -175,12 +175,6 @@ const InsightsFaq = () => {
         <Container>
           <Reveal>
             <div className="relative overflow-hidden bg-foreground px-7 py-14 sm:px-12 md:px-16 md:py-20 text-white">
-              <img
-                src="/KolaFavicon.jpg"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -bottom-10 w-48 md:w-72 opacity-[0.07] grayscale"
-              />
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">Start a project</p>
               <h2 className="mt-6 max-w-[16ch] font-display text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
                 Have a project in mind? Let's talk.
