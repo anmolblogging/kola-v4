@@ -106,7 +106,7 @@ const Index = () => {
       </main>
 
       <Suspense fallback={<SectionLoader />}>
-        <CTAFooter />
+        <CTAFooter hideHeading />
       </Suspense>
     </div>
   );

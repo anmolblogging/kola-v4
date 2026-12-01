@@ -68,8 +68,8 @@ const InsightsFaq = () => {
                 </div>
               ))
             : posts.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 0.08} className={i === 2 ? "sm:hidden lg:block" : ""}>
-                  <Link to={`/${p.slug}`} className="group block">
+                <Reveal key={p.slug} delay={i * 0.08} className={`h-full ${i === 2 ? "sm:hidden lg:block" : ""}`}>
+                  <Link to={`/${p.slug}`} className="group flex h-full flex-col">
                     <div className="r-14 relative aspect-[16/10] overflow-hidden border border-foreground bg-[#ddd]">
                       <img
                         src={p.img}
@@ -88,7 +88,7 @@ const InsightsFaq = () => {
                     <h3 className="mt-3 font-display text-[22px] font-bold leading-[1.2] tracking-[-0.03em] line-clamp-3">
                       {p.title}
                     </h3>
-                    <span className="mt-4 flex items-center justify-between border-b border-foreground/20 pb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55 transition-colors group-hover:text-foreground">
+                    <span className="mt-auto pt-4 flex items-center justify-between border-b border-foreground/20 pb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55 transition-colors group-hover:text-foreground">
                       Read article
                       <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </span>

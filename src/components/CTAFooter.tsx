@@ -34,10 +34,11 @@ const fadeUp = {
   }),
 };
 
-const CTAFooter = () => (
+const CTAFooter = ({ hideHeading = false }: { hideHeading?: boolean }) => (
   <footer id="contact" className="bg-[#0a0a0a] text-white pt-12 relative overflow-hidden">
     <div className="max-w-[1400px] mx-auto px-6 md:px-10">
 
+      {!hideHeading && (
       <motion.h2
         initial="hidden"
         whileInView="show"
@@ -49,6 +50,7 @@ const CTAFooter = () => (
         <span className="text-white/50 font-medium">Let's create </span>
         <span className="text-white font-semibold">incredible work together.</span>
       </motion.h2>
+      )}
 
       {/* GRID */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 pb-14 border-b border-white/10">
