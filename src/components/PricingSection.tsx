@@ -1,6 +1,7 @@
 import { Check, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import ContactForm from "@/components/ContactForm";
+import SectionLabel from "@/components/SectionLabel";
 
 /* ---------------- DATA ---------------- */
 const STEPS = [
@@ -44,10 +45,11 @@ const PricingSection = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section id="pricing" className="py-14 md:py-20 section-container">
+    <section id="pricing" className="py-16 md:py-24 section-container">
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Header */}
+        <SectionLabel n="04">How we work</SectionLabel>
         <h2 className="text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.05] tracking-[-0.02em] max-w-[760px] mb-10 md:mb-14">
           <span className="text-muted-foreground font-medium">Two simple ways to work with us. </span>
           <span className="text-foreground font-semibold">Real results, no surprises.</span>

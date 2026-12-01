@@ -27,8 +27,8 @@ const MAX_ANGLE = 1.2; // rad, hard stop when thrown
 const MARGIN_PX = 14; // cord must clear the text by this much before a phrase changes
 
 const HEADLINE =
-  "font-display text-center text-balance leading-[1.02] tracking-[-0.035em] " +
-  "text-[clamp(2.4rem,7vw,5.75rem)] max-w-[9ch] sm:max-w-[14ch]";
+  "font-display font-bold text-center text-balance leading-[0.95] tracking-[-0.045em] " +
+  "text-[clamp(2.75rem,8vw,7.25rem)] max-w-[9ch] sm:max-w-[13ch]";
 
 type Sim = {
   theta: number;
@@ -55,6 +55,7 @@ const PendulumHero = () => {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
+  const zoneRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLDivElement>(null);
   const qTextRef = useRef<HTMLSpanElement>(null);
   const aTextRef = useRef<HTMLSpanElement>(null);
@@ -80,7 +81,9 @@ const PendulumHero = () => {
     s.px = r.width / 2;
     s.py = -(small ? 4 : 1.3) * r.height;
     s.tile = small ? 56 : 68;
-    s.L = r.height * (small ? 0.5 : 0.56) - s.py;
+    // Tile hangs a little below where the headline ends
+    const zoneTop = zoneRef.current ? zoneRef.current.getBoundingClientRect().top - r.top : r.height * 0.55;
+    s.L = zoneTop + (small ? 20 : 26) - s.py;
 
     let need = 0;
     for (const el of [qTextRef.current, aTextRef.current]) {
@@ -282,32 +285,31 @@ const PendulumHero = () => {
 
         <div
           ref={stageRef}
-          className="relative h-[100svh] min-h-[720px] max-h-[940px] overflow-hidden select-none border-b border-border bg-background"
+          className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none border-b border-border bg-background"
         >
-          {/* Eyebrow (same on both sides of the cord) */}
-          <div className="absolute inset-x-0 top-[15%] flex justify-center px-6" aria-hidden="true">
-            <span className="inline-flex items-center gap-2 border border-border bg-white/70 px-3 py-1.5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground whitespace-nowrap">
-              <span className="keep-round w-1.5 h-1.5 bg-foreground/70" />
-              {EYEBROW}
-            </span>
-          </div>
-
-          {/* Question (right of the cord), clipped every frame */}
+          {/* Question (right of the cord) and answer (left of it), each clipped every frame.
+              Same stack in both: headline sits right above the tile zone, like a sign on a rope. */}
           <div ref={questionRef} className="absolute inset-0" aria-hidden="true">
-            <div className="absolute inset-x-0 top-[23%] flex justify-center px-6">
-              <span ref={qTextRef} className={`${HEADLINE} font-medium text-muted-foreground`}>{PAIRS[qi].q}</span>
+            <div className="absolute inset-0 flex flex-col">
+              <div className="flex-1 flex items-end justify-center px-5">
+                <span ref={qTextRef} className={`${HEADLINE} text-muted-foreground`}>{PAIRS[qi].q}</span>
+              </div>
+              <div ref={zoneRef} className="h-[96px] sm:h-[112px] shrink-0" />
+              <div className="h-[300px] sm:h-[236px] shrink-0" />
             </div>
           </div>
-
-          {/* Answer (left of the cord), clipped every frame */}
           <div
             ref={answerRef}
             className="absolute inset-0"
             aria-hidden="true"
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
-            <div className="absolute inset-x-0 top-[23%] flex justify-center px-6">
-              <span ref={aTextRef} className={`${HEADLINE} font-semibold text-foreground`}>{PAIRS[ai].a}</span>
+            <div className="absolute inset-0 flex flex-col">
+              <div className="flex-1 flex items-end justify-center px-5">
+                <span ref={aTextRef} className={`${HEADLINE} text-foreground`}>{PAIRS[ai].a}</span>
+              </div>
+              <div className="h-[96px] sm:h-[112px] shrink-0" />
+              <div className="h-[300px] sm:h-[236px] shrink-0" />
             </div>
           </div>
 
@@ -334,8 +336,8 @@ const PendulumHero = () => {
           </div>
 
           {/* Sub-headline + CTAs */}
-          <div className="absolute inset-x-0 bottom-[6%] sm:bottom-[8%] z-10 flex flex-col items-center text-center px-6">
-            <p className="text-[15px] sm:text-base md:text-lg text-muted-foreground max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-8">
+          <div className="absolute inset-x-0 bottom-0 h-[300px] sm:h-[236px] z-10 flex flex-col items-center justify-start text-center px-6 pt-2">
+            <p className="text-[15px] sm:text-base md:text-lg text-muted-foreground max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-7">
               WordPress, Shopify and custom-coded websites, SEO and AI search visibility, built to get you found and chosen.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto max-w-[320px] sm:max-w-none">
@@ -355,6 +357,10 @@ const PendulumHero = () => {
                 <ArrowRight size={14} className="text-foreground/50" />
               </Link>
             </div>
+            <p className="mt-6 md:mt-7 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground">
+              <span className="keep-round w-1.5 h-1.5 bg-foreground/60" />
+              {EYEBROW}
+            </p>
           </div>
         </div>
       </section>

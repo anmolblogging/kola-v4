@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { setCachedSlugType } from "@/pages/SlugResolver";
+import SectionLabel from "@/components/SectionLabel";
 
 const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
 // Homepage shows these flagship clients, in this order.
@@ -326,8 +327,9 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <section id="projects-section" className="py-12 section-container px-4 md:px-10">
-      <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-16 md:mb-20 max-w-[640px]">
+    <section id="projects-section" className="py-16 md:py-24 section-container px-4 md:px-10">
+      <SectionLabel n="03">Selected work</SectionLabel>
+      <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-10 md:mb-14 max-w-[640px]">
         <span className="text-muted-foreground font-medium">Projects </span>
         <span className="text-foreground font-semibold">we're proud of.</span>
       </h2>

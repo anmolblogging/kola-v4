@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, Calendar } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import SectionLabel from "@/components/SectionLabel";
 
 /* ─── Data ─── */
 
@@ -92,13 +93,14 @@ const FAQSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-12 border-t border-b border-border section-container relative"
+      className="py-16 md:py-24 border-t border-b border-border section-container relative"
     >
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
       <div className="max-w-[1400px] mx-auto px-4 md:px-10">
         <div className="flex flex-col lg:flex-row gap-14">
           {/* ═══ LEFT — FAQ list ═══ */}
           <div className="flex-1 min-w-0">
+            <SectionLabel n="06">FAQ</SectionLabel>
             <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-12 md:mb-16">
               <span className="text-muted-foreground font-medium">Your questions </span>
               <span className="text-foreground font-semibold">answered.</span>

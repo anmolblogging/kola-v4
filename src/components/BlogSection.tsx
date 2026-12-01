@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { setCachedSlugType } from "@/pages/SlugResolver";
+import SectionLabel from "@/components/SectionLabel";
 
 /* ══════════════════════════════════════════
    CONSTANTS
@@ -255,11 +256,12 @@ const BlogSection = () => {
   }, []);
 
   return (
-    <section className="py-12 section-container">
-      <div className="max-w-[1400px] mx-auto p-4 md:p-8">
+    <section className="py-16 md:py-24 section-container">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
 
         {/* Header */}
         <div className="mb-8 md:mb-12">
+          <SectionLabel n="05">Insights</SectionLabel>
           <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em]">
             <span className="text-muted-foreground font-medium">From our blog, </span>
             <span className="text-foreground font-semibold">growth insights.</span>
