@@ -55,6 +55,7 @@ const PendulumHero = () => {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLDivElement>(null);
   const qTextRef = useRef<HTMLSpanElement>(null);
   const aTextRef = useRef<HTMLSpanElement>(null);
   const cordRef = useRef<SVGLineElement>(null);
@@ -108,6 +109,11 @@ const PendulumHero = () => {
     if (answerRef.current) {
       answerRef.current.style.clipPath =
         `polygon(-4px 0px, ${x0.toFixed(1)}px 0px, ${x1.toFixed(1)}px ${s.H}px, -4px ${s.H}px)`;
+    }
+    if (questionRef.current) {
+      const R = s.W + 4;
+      questionRef.current.style.clipPath =
+        `polygon(${x0.toFixed(1)}px 0px, ${R}px 0px, ${R}px ${s.H}px, ${x1.toFixed(1)}px ${s.H}px)`;
     }
     const tx = s.px + s.L * Math.sin(t);
     const ty = s.py + s.L * Math.cos(t);
@@ -279,8 +285,8 @@ const PendulumHero = () => {
           aria-hidden="true"
           className="relative h-[min(88svh,860px)] min-h-[560px] overflow-hidden select-none border-b border-black/10 bg-[#efeeff]"
         >
-          {/* Question text (right of the cord) */}
-          <div className="absolute inset-0">
+          {/* Question text (right of the cord), clipped every frame */}
+          <div ref={questionRef} className="absolute inset-0">
             <div className="absolute inset-x-0 top-[32%] sm:top-[30%] flex flex-col items-center px-6">
               <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-[#0d0c33]/55">
                 {EYEBROW}
