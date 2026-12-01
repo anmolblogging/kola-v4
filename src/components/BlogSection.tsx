@@ -16,7 +16,7 @@ const GENERIC_CATEGORIES = new Set(["blog", "uncategorized"]);
 
 /* "_links" must be requested too, otherwise WordPress drops "_embedded"
    (featured image and categories) from a _fields response. */
-const POST_FIELDS = "id,slug,title,excerpt,date,featured_media,aioseo_head_json,_links,_embedded";
+export const POST_FIELDS = "id,slug,title,excerpt,date,featured_media,aioseo_head_json,_links,_embedded";
 
 
 /* ══════════════════════════════════════════
@@ -34,7 +34,7 @@ interface AioseoSchema {
   [key: string]: unknown;
 }
 
-interface WPPost {
+export interface WPPost {
   id: number;
   slug: string;
   title: { rendered: string };
@@ -54,7 +54,7 @@ interface WPPost {
   };
 }
 
-interface NormalizedPost {
+export interface NormalizedPost {
   id: number;
   slug: string;
   title: string;
@@ -106,7 +106,7 @@ const getSchemaImageUrl = (schema?: AioseoSchema): string => {
   return "";
 };
 
-const normalizePost = (p: WPPost): NormalizedPost => {
+export const normalizePost = (p: WPPost): NormalizedPost => {
   if (p.slug) {
     setCachedSlugType(p.slug, "blog");
   }

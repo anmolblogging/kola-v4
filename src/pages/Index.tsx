@@ -1,29 +1,25 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet-async";
 
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
 import SectionSkeleton from "@/components/SectionSkeleton";
 
-/* The Kola robot hero is parked, not deleted — swap the two lines back to restore it. */
+/* The Kola robot hero is parked, not deleted — swap PendulumHero for MainframeHero to restore it.
+   The older homepage sections (AboutSection, ServicesSection, …) are still used on other pages. */
 import PendulumHero from "@/components/PendulumHero";
-const ClientLogos = lazy(() => import("@/components/ClientLogos"));
-const ProjectsSection = lazy(() => import("@/components/ProjectsSection"));
-const TestimonialBanner = lazy(() => import("@/components/TestimonialBanner"));
-const ServicesSection = lazy(() => import("@/components/ServicesSection"));
-const AboutSection = lazy(() => import("@/components/AboutSection"));
-const PricingSection = lazy(() => import("@/components/PricingSection"));
-const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
-const FAQSection = lazy(() => import("@/components/FAQSection"));
+const TrustIntro = lazy(() => import("@/components/home/TrustIntro"));
+const ServicePillars = lazy(() => import("@/components/home/ServicePillars"));
+const SelectedWork = lazy(() => import("@/components/home/SelectedWork"));
+const ProcessPlans = lazy(() => import("@/components/home/ProcessPlans"));
+const PlatformsVoices = lazy(() => import("@/components/home/PlatformsVoices"));
+const InsightsFaq = lazy(() => import("@/components/home/InsightsFaq"));
 const CTAFooter = lazy(() => import("@/components/CTAFooter"));
-const SectionDivider = lazy(() => import("@/components/SectionDivider"));
-const BlogSection = lazy(() => import("@/components/BlogSection"));
 
 const SectionLoader = () => <SectionSkeleton />;
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="home-grey min-h-screen bg-background">
 
       <Helmet>
         <title>Kola Communications | Website & Digital Marketing Agency</title>
@@ -96,26 +92,18 @@ const Index = () => {
 
       <CustomCursor />
 
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
-
+      <main className="relative overflow-x-clip">
         <PendulumHero />
 
         <Suspense fallback={<SectionLoader />}>
-          <ClientLogos />
-          <AboutSection />
-          <SectionDivider />
-          <ServicesSection />
-          <SectionDivider />
-          <ProjectsSection />
-          <SectionDivider />
-          <PricingSection />
-          <SectionDivider />
-          <BlogSection />
-          <FAQSection />
-          <TestimonialBanner />
+          <TrustIntro />
+          <ServicePillars />
+          <SelectedWork />
+          <ProcessPlans />
+          <PlatformsVoices />
+          <InsightsFaq />
         </Suspense>
-      </div>
+      </main>
 
       <Suspense fallback={<SectionLoader />}>
         <CTAFooter />

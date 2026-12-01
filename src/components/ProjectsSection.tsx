@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import { setCachedSlugType } from "@/pages/SlugResolver";
 import SectionLabel from "@/components/SectionLabel";
 
-const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
+export const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
 // Homepage shows these flagship clients, in this order.
-const FEATURED_SLUGS = ["roy-infra-developers", "laser-technologies", "livyor", "dhanuka-investments", "tazaari", "arsenal-core"];
+export const FEATURED_SLUGS = ["roy-infra-developers", "laser-technologies", "livyor", "dhanuka-investments", "tazaari", "arsenal-core"];
 const PER_PAGE = FEATURED_SLUGS.length;
 
 /* ─── Types ─── */
@@ -18,7 +18,7 @@ export interface ProjectTaxonomyItem {
   taxonomy?: string;
 }
 
-interface WPProject {
+export interface WPProject {
   id: number;
   slug: string;
   title: { rendered: string };
@@ -55,7 +55,7 @@ interface WPProject {
   };
 }
 
-interface NormalizedProject {
+export interface NormalizedProject {
   id: number;
   slug: string;
   title: string;
@@ -91,7 +91,7 @@ const getArticleSection = (p: WPProject): string => {
 };
 
 /* ─── Normalize WP response ─── */
-const normalize = (p: WPProject): NormalizedProject => {
+export const normalize = (p: WPProject): NormalizedProject => {
   if (p.slug) {
     setCachedSlugType(p.slug, "project");
   }

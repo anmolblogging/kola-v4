@@ -160,3 +160,13 @@
 /* Horizontal chip rows: scroll without a visible scrollbar */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Homepage runs on a light grey page; white cards and the near-black
+   bands sit on top of it. Scoped so other pages keep their off-white. */
+.home-grey {
+  --background: 0 0% 92%;
+  --border: 0 0% 82%;
+  --muted: 0 0% 88%;
+  --muted-foreground: 0 0% 42%;
+  background-color: hsl(var(--background));
+}
