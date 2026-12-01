@@ -55,8 +55,8 @@ const PendulumHero = () => {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
-  const qTextRef = useRef<HTMLDivElement>(null);
-  const aTextRef = useRef<HTMLDivElement>(null);
+  const qTextRef = useRef<HTMLSpanElement>(null);
+  const aTextRef = useRef<HTMLSpanElement>(null);
   const cordRef = useRef<SVGLineElement>(null);
   const tileRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
@@ -77,7 +77,7 @@ const PendulumHero = () => {
     s.W = r.width;
     s.H = r.height;
     s.px = r.width / 2;
-    s.py = -(small ? 2.4 : 1.1) * r.height;
+    s.py = -(small ? 4 : 1.3) * r.height;
     s.tile = small ? 64 : 84;
     s.L = r.height * (small ? 0.74 : 0.76) - s.py;
 
@@ -261,13 +261,11 @@ const PendulumHero = () => {
         >
           {/* Question layer (right of the cord) */}
           <div className="absolute inset-0 bg-background">
-            <div className="absolute inset-x-0 top-[40%] -translate-y-1/2 flex justify-center px-6">
-              <div ref={qTextRef} className="flex flex-col items-center">
-                <span className="mb-5 md:mb-7 text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-black/50">
-                  {EYEBROW}
-                </span>
-                <span className={`${HEADLINE} text-black`}>{PAIRS[qi].q}</span>
-              </div>
+            <div className="absolute inset-x-0 top-[26%] sm:top-[22%] flex flex-col items-center px-6">
+              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-black/50">
+                {EYEBROW}
+              </span>
+              <span ref={qTextRef} className={`${HEADLINE} text-black`}>{PAIRS[qi].q}</span>
             </div>
           </div>
 
@@ -277,13 +275,11 @@ const PendulumHero = () => {
             className="absolute inset-0 bg-[linear-gradient(180deg,#000_0%,#0d0c33_55%,#2e2c8f_100%)]"
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
-            <div className="absolute inset-x-0 top-[40%] -translate-y-1/2 flex justify-center px-6">
-              <div ref={aTextRef} className="flex flex-col items-center">
-                <span className="mb-5 md:mb-7 text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-white/55">
-                  {EYEBROW}
-                </span>
-                <span className={`${HEADLINE} text-white`}>{PAIRS[ai].a}</span>
-              </div>
+            <div className="absolute inset-x-0 top-[26%] sm:top-[22%] flex flex-col items-center px-6">
+              <span className="mb-5 md:mb-7 whitespace-nowrap text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.14em] uppercase text-white/55">
+                {EYEBROW}
+              </span>
+              <span ref={aTextRef} className={`${HEADLINE} text-white`}>{PAIRS[ai].a}</span>
             </div>
           </div>
 
