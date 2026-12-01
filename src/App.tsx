@@ -32,9 +32,12 @@ export let lenisInstance = null;
 
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
+    // lerp gives a soft, weighty glide; reduced-motion users get native scrolling.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
-      duration: 1.2,
+      lerp: 0.09,
       smoothWheel: true,
+      wheelMultiplier: 0.9,
     });
 
     lenisInstance = lenis;

@@ -31,7 +31,7 @@ const Navbar = () => {
             bg-white/85
             border border-black/8
             shadow-[0_4px_24px_rgba(0,0,0,0.06)]
-            rounded-full
+            rounded-full r-20
           "
         >
           {/* LOGO */}
@@ -71,7 +71,7 @@ const Navbar = () => {
           >
             <Link
               to="/contact"
-              className="rounded-full -mr-14 bg-black text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:opacity-90 transition"
+              className="rounded-full r-12 -mr-14 bg-black text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:opacity-90 transition"
             >
               Contact
             </Link>

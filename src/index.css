@@ -170,3 +170,25 @@
   --muted-foreground: 0 0% 42%;
   background-color: hsl(var(--background));
 }
+
+/* Rounded exceptions to the square-corner rule (homepage cards, buttons, nav) */
+.r-20 { border-radius: 20px !important; }
+.r-14 { border-radius: 14px !important; }
+.r-12 { border-radius: 12px !important; }
+
+/* Infinite marquee: content is duplicated, so -50% loops seamlessly */
+@keyframes kola-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.kola-marquee { animation: kola-marquee var(--marquee-speed, 40s) linear infinite; }
+.kola-marquee.reverse { animation-direction: reverse; }
+.kola-marquee-wrap:hover .kola-marquee { animation-play-state: paused; }
+.fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .kola-marquee { animation: none; } }
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }

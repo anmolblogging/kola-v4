@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { Container, Eyebrow, Reveal, btnSecondary, arrowNudge } from "./ui";
+import { Container, CountUp, Eyebrow, Reveal, ScrollText, btnSecondary, arrowNudge } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -13,72 +13,77 @@ const LOGOS = [
 
 const STATS = [
   { value: "199+", label: "Brands served" },
-  { value: "6", label: "Markets, from India to the UK" },
+  { value: "6", label: "Markets, India to the UK" },
   { value: "9", label: "Services under one roof" },
-  { value: "1", label: "Team and one point of contact" },
+  { value: "1", label: "Team, one point of contact" },
 ];
 
-/* Client logos, then who we are in one statement with the numbers beside it. */
+const STATEMENT =
+  "Kola is a Mumbai-based web and growth studio. We build your website, get it found on Google and AI search, and turn the traffic into customers, with one team that answers to you.";
+
+/* Client logo marquee, then who we are: a statement that lights up as you scroll, and the numbers. */
 const TrustIntro = () => (
   <>
-    <section aria-label="Clients" className="border-b border-border">
-      <Container className="py-8 md:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] items-center gap-6 lg:gap-10">
-          <p className="text-center lg:text-left text-sm leading-snug text-muted-foreground">
-            Trusted by <span className="font-semibold text-foreground">199+ brands</span> across 6 markets
-          </p>
-          <ul className="grid grid-cols-3 md:grid-cols-6 gap-px bg-border border border-border">
-            {LOGOS.map((l) => (
-              <li key={l.alt} className="flex h-20 md:h-24 items-center justify-center bg-background px-3">
-                <img
-                  src={l.src}
-                  alt={l.alt}
-                  loading="lazy"
-                  className="max-h-12 md:max-h-14 w-auto max-w-full object-contain grayscale opacity-75"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
+    <section aria-label="Clients" className="pt-14 md:pt-20">
+      <p className="text-center text-sm text-foreground/55">
+        Trusted by <span className="font-semibold text-foreground">199+ brands</span> across 6 markets
+      </p>
+      <div className="kola-marquee-wrap fade-edges mt-8 md:mt-10 overflow-hidden">
+        <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "45s" }}>
+          {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
+            <li key={i} className="flex h-16 md:h-20 w-44 md:w-56 shrink-0 items-center justify-center px-6">
+              <img
+                src={l.src}
+                alt={i < LOGOS.length ? l.alt : ""}
+                aria-hidden={i >= LOGOS.length}
+                loading="lazy"
+                className="max-h-14 md:max-h-[72px] w-auto max-w-full object-contain brightness-0 opacity-60"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
-    <section id="about" className="py-20 md:py-28">
+    <section id="about" className="py-24 md:py-36">
       <Container>
-        <Reveal>
-          <Eyebrow n="01">Who we are</Eyebrow>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-12 lg:gap-20">
+        <div className="flex flex-col items-center text-center">
           <Reveal>
-            <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.18] tracking-[-0.025em] text-balance">
-              <span className="text-foreground font-semibold">Kola is a Mumbai-based web and growth studio. </span>
-              <span className="text-muted-foreground font-medium">
-                We build your website, get it found on Google and AI search, and turn the traffic into customers,
-                all with one team that answers to you.
-              </span>
-            </p>
+            <Eyebrow>Who we are</Eyebrow>
+          </Reveal>
+          <ScrollText
+            text={STATEMENT}
+            className="mt-8 max-w-[1080px] font-display text-[clamp(1.75rem,3.6vw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-foreground"
+          />
+          <Reveal delay={0.1}>
             <Link to="/about" className={`${btnSecondary} mt-10`}>
               More about us
               <ArrowRight size={15} className={arrowNudge} />
             </Link>
           </Reveal>
-
-          <Reveal delay={0.1}>
-            <dl className="grid grid-cols-2 gap-px bg-border border border-border">
-              {STATS.map((s) => (
-                <div key={s.label} className="bg-white p-6 md:p-8">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd>
-                    <span className="block font-display text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">
-                      {s.value}
-                    </span>
-                    <span className="mt-3 block text-sm leading-snug text-muted-foreground">{s.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
+
+        <Reveal className="mt-16 md:mt-24">
+          <dl className="r-20 grid grid-cols-2 lg:grid-cols-4 overflow-hidden bg-white border border-black/[0.06]">
+            {STATS.map((s, i) => (
+              <div
+                key={s.label}
+                className={`p-6 sm:p-8 md:p-10 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${
+                  i === 2 ? "lg:border-l" : ""
+                } border-black/[0.06]`}
+              >
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <CountUp
+                    value={s.value}
+                    className="block font-display text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums"
+                  />
+                  <span className="mt-4 block text-sm leading-snug text-foreground/55">{s.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </Container>
     </section>
   </>

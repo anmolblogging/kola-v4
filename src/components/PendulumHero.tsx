@@ -344,14 +344,14 @@ const PendulumHero = () => {
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium text-white bg-foreground hover:bg-foreground/85 transition-colors"
+                className="r-20 group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium text-white bg-foreground hover:bg-foreground/85 transition-colors"
               >
                 Start your project
                 <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-border bg-white text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+                className="r-20 inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-black/[0.08] bg-white text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
               >
                 View our work
                 <ArrowRight size={14} className="text-foreground/50" />
