@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Inter+Display:wght@600;700&family=Fragment+Mono&family=Orbitron:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;900&family=Inter+Display:wght@600;700&family=Fragment+Mono&family=Orbitron:wght@700;900&display=swap');
 
 :root {
   --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
@@ -167,8 +167,14 @@
   --background: 0 0% 92%;
   --border: 0 0% 82%;
   --muted: 0 0% 88%;
-  --muted-foreground: 0 0% 42%;
+  --muted-foreground: 0 0% 38%;
   background-color: hsl(var(--background));
+  font-family: "Archivo", "Inter", sans-serif;
+  color: hsl(var(--foreground));
+}
+/* Homepage type follows the Kola SEO site: Archivo, heavy and tight */
+.home-grey h1, .home-grey h2, .home-grey h3, .home-grey h4, .home-grey .font-display {
+  font-family: "Archivo", "Inter", sans-serif;
 }
 
 /* Rounded exceptions to the square-corner rule (homepage cards, buttons, nav) */

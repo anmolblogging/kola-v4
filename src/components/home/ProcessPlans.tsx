@@ -1,44 +1,48 @@
 import { useState } from "react";
-import { ArrowRight, Check, Hammer, Map, PhoneCall, TrendingUp, type LucideIcon } from "lucide-react";
+import { Check, Hammer, Map, PhoneCall, TrendingUp, type LucideIcon } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import { Container, Eyebrow, Heading, Reveal, btnOnDark, btnPrimary, arrowNudge } from "./ui";
+import { Body, Eyebrow, Reveal, Section, SectionHeader, btn, BtnChip } from "./ui";
 
-const STEPS: { n: string; title: string; desc: string; icon: LucideIcon; points: string[] }[] = [
+const STEPS: { title: string; desc: string; icon: LucideIcon; points: string[] }[] = [
   {
-    n: "01",
-    title: "Discover",
+    title: "Consult & align",
     icon: PhoneCall,
-    desc: "A free call to understand your business, your customers and what success looks like for you.",
-    points: ["Goals and audience", "Current site and search audit", "Competitor check"],
+    desc: "A free discovery call about your brand, your customers and your goals, then a clear growth plan.",
+    points: ["Goals and audience", "Site and search audit", "Competitor check"],
   },
   {
-    n: "02",
-    title: "Plan",
+    title: "Plan the work",
     icon: Map,
-    desc: "A clear plan with scope, timeline and the numbers we will be measured on. No vague promises.",
+    desc: "Scope, timeline and the numbers we'll be measured on, agreed before anything starts.",
     points: ["Scope and milestones", "Fixed timeline", "Agreed success metrics"],
   },
   {
-    n: "03",
-    title: "Build",
+    title: "Build & launch",
     icon: Hammer,
-    desc: "Design, development and content, shared with you at every milestone so there are no surprises.",
+    desc: "Design, development and content, shared with you at every milestone so nothing is a surprise.",
     points: ["Design and development", "Content and SEO setup", "Review at each milestone"],
   },
   {
-    n: "04",
-    title: "Grow",
+    title: "Scale & measure",
     icon: TrendingUp,
-    desc: "Launch, then keep improving rankings, leads and revenue with regular reporting.",
+    desc: "We track every key number with clear monthly reporting and keep improving what works.",
     points: ["Monthly reporting", "Ongoing optimisation", "One point of contact"],
   },
 ];
 
 const PLANS = [
   {
+    tag: "Milestone based",
+    name: "One-Time Project",
+    tagline: "A website, launch or campaign delivered end to end, with a clearly defined scope and timeline.",
+    features: ["Clearly defined scope", "Fixed timeline", "Dedicated project manager", "Regular milestone updates"],
+    cta: "Request a proposal",
+    dark: false,
+  },
+  {
+    tag: "Continuous growth",
     name: "Monthly Retainer",
-    tagline: "Ongoing strategy, execution and reporting, managed for you every month.",
-    bestFor: "For steady growth",
+    tagline: "A fully managed engagement covering strategy, execution and reporting, so you can focus on your business.",
     features: [
       "Dedicated account manager",
       "Monthly performance reports",
@@ -49,14 +53,6 @@ const PLANS = [
     cta: "Book a free call",
     dark: true,
   },
-  {
-    name: "One-Time Project",
-    tagline: "A website, launch or campaign delivered end to end, with a fixed scope.",
-    bestFor: "For a clear goal",
-    features: ["Clearly defined scope", "Fixed timeline", "Dedicated project manager", "Regular milestone updates"],
-    cta: "Request a proposal",
-    dark: false,
-  },
 ];
 
 const ProcessPlans = () => {
@@ -66,120 +62,94 @@ const ProcessPlans = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* Process: heading stays put while the step cards stack over each other */}
-      <section id="process" className="py-20 md:py-28">
-        <Container>
-          <div className="r-20 bg-foreground text-white px-5 py-14 sm:px-10 md:px-14 md:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16">
-              <div className="lg:sticky lg:top-32 lg:self-start">
-                <Eyebrow light>How we work</Eyebrow>
-                <Heading className="mt-6" light lead="A simple process," strong="with no surprises." />
-                <p className="mt-6 max-w-[40ch] text-[15px] leading-relaxed text-white/55">
-                  Four steps from the first call to steady growth. You always know what is happening, what comes
-                  next and what it is doing for your numbers.
-                </p>
-                <button type="button" onClick={() => setContactOpen(true)} className={`${btnOnDark} mt-8`}>
-                  Book a free call
-                  <ArrowRight size={15} className={arrowNudge} />
-                </button>
-              </div>
+      {/* How we work: full-width dark band, step cards stack as you scroll */}
+      <Section id="process" dark>
+        <SectionHeader dark eyebrow="How we work" title="Every project starts with a clear goal and ends with a result we can point to." />
 
-              <ol className="flex flex-col gap-5">
-                {STEPS.map((s, i) => {
-                  const Icon = s.icon;
-                  return (
-                    <li
-                      key={s.n}
-                      className="r-20 sticky border border-white/10 bg-[#232323] p-6 sm:p-8 md:p-10 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.6)]"
-                      style={{ top: `${110 + i * 22}px` }}
-                    >
-                      <div className="flex items-start justify-between gap-6">
-                        <span className="r-14 flex h-12 w-12 items-center justify-center bg-white text-foreground">
-                          <Icon size={21} strokeWidth={1.75} />
-                        </span>
-                        <span className="font-display text-5xl md:text-6xl font-semibold leading-none tracking-[-0.05em] text-white/10">
-                          {s.n}
-                        </span>
-                      </div>
-                      <h3 className="mt-8 font-display text-[28px] md:text-[34px] font-semibold leading-none tracking-[-0.035em]">
-                        {s.title}
-                      </h3>
-                      <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-white/60">{s.desc}</p>
-                      <ul className="mt-6 flex flex-wrap gap-2">
-                        {s.points.map((pt) => (
-                          <li key={pt} className="r-20 border border-white/15 px-3 py-1.5 text-[12.5px] text-white/75">
-                            {pt}
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Ways to work with us */}
-      <section id="pricing" className="pb-20 md:pb-28">
-        <Container>
-          <Reveal className="flex flex-col items-center text-center">
-            <Eyebrow>Ways to work with us</Eyebrow>
-            <Heading className="mt-6 max-w-[16ch]" lead="Two ways to start." strong="Pick what fits." />
-          </Reveal>
-
-          <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-            {PLANS.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.1} className="h-full">
-                <article
-                  className={`r-20 flex h-full flex-col p-7 sm:p-10 md:p-12 ${
-                    p.dark ? "bg-foreground text-white" : "bg-white text-foreground border border-black/[0.06]"
-                  }`}
-                >
-                  <span
-                    className={`r-20 self-start px-3 py-1 text-[12px] font-medium ${
-                      p.dark ? "bg-white/10 text-white/80" : "bg-[#f0f0f0] text-foreground/70"
-                    }`}
-                  >
-                    {p.bestFor}
-                  </span>
-                  <h3 className="mt-8 font-display text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-none tracking-[-0.04em]">
-                    {p.name}
-                  </h3>
-                  <p className={`mt-4 text-[15px] leading-relaxed max-w-[44ch] ${p.dark ? "text-white/60" : "text-foreground/60"}`}>
-                    {p.tagline}
+        <ol className="flex flex-col gap-6">
+          {STEPS.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <li
+                key={s.title}
+                className="r-20 sticky grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-8 md:gap-12 border border-foreground bg-[#ebebeb] p-6 sm:p-8 md:p-12 text-foreground"
+                style={{ top: `${104 + i * 20}px` }}
+              >
+                <div className="flex flex-col">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55">
+                    {String(i + 1).padStart(2, "0")} / {String(STEPS.length).padStart(2, "0")}
                   </p>
-
-                  <ul className="mt-8 mb-10 space-y-3.5">
-                    {p.features.map((f) => (
-                      <li key={f} className={`flex items-center gap-3 text-[15px] ${p.dark ? "text-white/85" : "text-foreground/80"}`}>
-                        <span
-                          className={`keep-round flex h-5 w-5 shrink-0 items-center justify-center ${
-                            p.dark ? "bg-white text-foreground" : "bg-foreground text-white"
-                          }`}
-                        >
+                  <h3 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-none tracking-[-0.045em]">
+                    {s.title}
+                  </h3>
+                  <Body className="mt-4 max-w-[44ch]">{s.desc}</Body>
+                </div>
+                <div className="r-14 border border-foreground bg-[#f4f4f4] p-5 md:p-6 shadow-[6px_6px_0_0_rgba(20,20,20,0.12)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55">Step {i + 1}</span>
+                    <span className="r-12 flex h-10 w-10 items-center justify-center bg-foreground text-[#ebebeb]">
+                      <Icon size={18} strokeWidth={2} />
+                    </span>
+                  </div>
+                  <ul className="mt-5 space-y-2.5">
+                    {s.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-3 border-t border-foreground/15 pt-2.5 text-[15px] font-medium">
+                        <span className="r-12 flex h-5 w-5 shrink-0 items-center justify-center border border-foreground">
                           <Check size={12} strokeWidth={3} />
                         </span>
-                        {f}
+                        {pt}
                       </li>
                     ))}
                   </ul>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
 
-                  <button
-                    type="button"
-                    onClick={() => setContactOpen(true)}
-                    className={`${p.dark ? btnOnDark : btnPrimary} mt-auto self-stretch sm:self-start`}
-                  >
-                    {p.cta}
-                    <ArrowRight size={15} className={arrowNudge} />
-                  </button>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* Packages */}
+      <Section id="pricing">
+        <SectionHeader eyebrow="Packages" title="Two clear ways to work with us." />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PLANS.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.08} className="h-full">
+              <article
+                className={`r-20 flex h-full flex-col border border-foreground p-8 md:p-10 ${
+                  p.dark ? "bg-foreground text-[#ebebeb]" : ""
+                }`}
+              >
+                <Eyebrow dark={p.dark}>{p.tag}</Eyebrow>
+                <h3 className="mt-4 font-display text-[28px] md:text-[32px] font-extrabold leading-none tracking-[-0.045em]">
+                  {p.name}
+                </h3>
+                <Body dark={p.dark} className="mt-4 max-w-[42ch]">
+                  {p.tagline}
+                </Body>
+                <div className={`my-8 h-px ${p.dark ? "bg-white/15" : "bg-foreground/20"}`} />
+                <Eyebrow dark={p.dark}>Key deliverables</Eyebrow>
+                <ul className="mt-5 mb-10 space-y-3">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex items-center gap-3 text-[16px] font-semibold">
+                      <span className={`keep-round h-1.5 w-1.5 shrink-0 ${p.dark ? "bg-[#ebebeb]" : "bg-foreground"}`} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className={`${p.dark ? btn.light : btn.outline} mt-auto self-start`}
+                >
+                  {p.cta}
+                  <BtnChip on={p.dark ? "light" : "outline"} />
+                </button>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
     </>
   );
 };

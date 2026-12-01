@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Container, CountUp, Eyebrow, Reveal, ScrollText, btnSecondary, arrowNudge } from "./ui";
+import { Body, CountUp, H2, Reveal, Section, ScrollText, SectionHeader, btn, BtnChip } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -15,78 +14,74 @@ const STATS = [
   { value: "199+", label: "Brands served" },
   { value: "6", label: "Markets, India to the UK" },
   { value: "9", label: "Services under one roof" },
-  { value: "1", label: "Team, one point of contact" },
+  { value: "1", label: "Point of contact for you" },
 ];
 
-const STATEMENT =
-  "Kola is a Mumbai-based web and growth studio. We build your website, get it found on Google and AI search, and turn the traffic into customers, with one team that answers to you.";
-
-/* Client logo marquee, then who we are: a statement that lights up as you scroll, and the numbers. */
+/* Clients and About share one section: proof first, then who we are. */
 const TrustIntro = () => (
-  <>
-    <section aria-label="Clients" className="pt-14 md:pt-20">
-      <p className="text-center text-sm text-foreground/55">
-        Trusted by <span className="font-semibold text-foreground">199+ brands</span> across 6 markets
+  <Section id="about" label="Clients and about Kola">
+    {/* Clients */}
+    <Reveal className="flex flex-col items-center text-center">
+      <p className="text-[12px] font-semibold uppercase leading-none tracking-[0.08em] text-foreground/55">
+        Trusted by growing businesses
       </p>
-      <div className="kola-marquee-wrap fade-edges mt-8 md:mt-10 overflow-hidden">
-        <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "45s" }}>
-          {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
-            <li key={i} className="flex h-24 md:h-28 w-40 md:w-52 shrink-0 items-center justify-center px-4">
-              <img
-                src={l.src}
-                alt={i < LOGOS.length ? l.alt : ""}
-                aria-hidden={i >= LOGOS.length}
-                loading="lazy"
-                className="h-full w-full object-contain brightness-0 opacity-60"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      <H2 className="mt-4">199+ founders and brands</H2>
+    </Reveal>
+    <div className="kola-marquee-wrap fade-edges mt-12 md:mt-14 -mx-5 md:-mx-8 overflow-hidden">
+      <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "45s" }}>
+        {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
+          <li key={i} className="flex h-24 w-40 md:h-28 md:w-52 shrink-0 items-center justify-center px-4">
+            <img
+              src={l.src}
+              alt={i < LOGOS.length ? l.alt : ""}
+              aria-hidden={i >= LOGOS.length}
+              loading="lazy"
+              className="h-full w-full object-contain brightness-0 opacity-70"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
 
-    <section id="about" className="py-24 md:py-36">
-      <Container>
-        <div className="flex flex-col items-center text-center">
-          <Reveal>
-            <Eyebrow>Who we are</Eyebrow>
-          </Reveal>
-          <ScrollText
-            text={STATEMENT}
-            className="mt-8 max-w-[1080px] font-display text-[clamp(1.75rem,3.6vw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-foreground"
-          />
-          <Reveal delay={0.1}>
-            <Link to="/about" className={`${btnSecondary} mt-10`}>
-              More about us
-              <ArrowRight size={15} className={arrowNudge} />
-            </Link>
-          </Reveal>
-        </div>
-
-        <Reveal className="mt-16 md:mt-24">
-          <dl className="r-20 grid grid-cols-2 lg:grid-cols-4 overflow-hidden bg-white border border-black/[0.06]">
+    {/* About */}
+    <div className="mt-24 md:mt-32">
+      <SectionHeader
+        eyebrow="About Kola"
+        title="A web and growth studio, built in Mumbai."
+        aside={
+          <Link to="/about" className={btn.outline}>
+            More about us
+            <BtnChip on="outline" />
+          </Link>
+        }
+      />
+      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16">
+        <ScrollText
+          text="We build your website, get it found on Google and AI search, and turn the traffic into customers. One team handles all of it, so nothing gets lost between agencies and you always know who to call."
+          className="font-display text-[clamp(1.5rem,2.6vw,2.125rem)] font-bold leading-[1.22] tracking-[-0.03em]"
+        />
+        <Reveal delay={0.1}>
+          <dl className="grid grid-cols-2 border-t border-foreground">
             {STATS.map((s, i) => (
               <div
                 key={s.label}
-                className={`p-6 sm:p-8 md:p-10 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${
-                  i === 2 ? "lg:border-l" : ""
-                } border-black/[0.06]`}
+                className={`border-b border-foreground/20 py-6 ${i % 2 === 1 ? "pl-6 border-l" : "pr-6"}`}
               >
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
                   <CountUp
                     value={s.value}
-                    className="block font-display text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums"
+                    className="block font-display text-[clamp(2.5rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums"
                   />
-                  <span className="mt-4 block text-sm leading-snug text-foreground/55">{s.label}</span>
+                  <Body className="mt-3 !text-[14px] !leading-[20px]">{s.label}</Body>
                 </dd>
               </div>
             ))}
           </dl>
         </Reveal>
-      </Container>
-    </section>
-  </>
+      </div>
+    </div>
+  </Section>
 );
 
 export default TrustIntro;

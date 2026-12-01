@@ -1,6 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { btn, BtnChip } from "@/components/home/ui";
 import ContactForm from "@/components/ContactForm";
 
 /*
@@ -27,7 +27,7 @@ const MAX_ANGLE = 1.2; // rad, hard stop when thrown
 const MARGIN_PX = 14; // cord must clear the text by this much before a phrase changes
 
 const HEADLINE =
-  "font-display font-bold text-center text-balance leading-[0.95] tracking-[-0.045em] " +
+  "font-display font-extrabold text-center text-balance leading-[0.95] tracking-[-0.05em] " +
   "text-[clamp(2.75rem,8vw,7.25rem)] max-w-[9ch] sm:max-w-[13ch]";
 
 type Sim = {
@@ -337,28 +337,20 @@ const PendulumHero = () => {
 
           {/* Sub-headline + CTAs */}
           <div className="absolute inset-x-0 bottom-0 h-[300px] sm:h-[236px] z-10 flex flex-col items-center justify-start text-center px-6 pt-2">
-            <p className="text-[15px] sm:text-base md:text-lg text-muted-foreground max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-7">
+            <p className="text-[16px] md:text-lg text-foreground/70 max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-7">
               WordPress, Shopify and custom-coded websites, SEO and AI search visibility, built to get you found and chosen.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto max-w-[320px] sm:max-w-none">
-              <button
-                type="button"
-                onClick={() => setContactOpen(true)}
-                className="r-20 group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium text-white bg-foreground hover:bg-foreground/85 transition-colors"
-              >
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <button type="button" onClick={() => setContactOpen(true)} className={btn.dark}>
                 Start your project
-                <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <BtnChip on="dark" />
               </button>
-              <Link
-                to="/projects"
-                className="r-20 inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-black/[0.08] bg-white text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
-              >
+              <Link to="/projects" className={btn.outline}>
                 View our work
-                <ArrowRight size={14} className="text-foreground/50" />
+                <BtnChip on="outline" />
               </Link>
             </div>
-            <p className="mt-6 md:mt-7 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground">
-              <span className="keep-round w-1.5 h-1.5 bg-foreground/60" />
+            <p className="mt-6 md:mt-7 text-[12px] font-semibold tracking-[0.08em] uppercase text-foreground/55">
               {EYEBROW}
             </p>
           </div>
