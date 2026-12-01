@@ -262,7 +262,7 @@ const BlogSection = () => {
         <div className="mb-8 md:mb-12">
           <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em]">
             <span className="text-muted-foreground font-medium">From our blog, </span>
-            <span className="text-foreground font-semibold">design insights.</span>
+            <span className="text-foreground font-semibold">growth insights.</span>
           </h2>
         </div>
 
