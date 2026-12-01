@@ -21,7 +21,7 @@ const PAIRS = [
 ];
 
 const EYEBROW = "199+ brands scaled across 6 markets";
-const PERIOD = 3.6; // seconds per full swing
+const PERIOD = 3.3; // seconds per full swing
 const K = (2 * Math.PI / PERIOD) ** 2;
 const MAX_ANGLE = 1.2; // rad, hard stop when thrown
 const MARGIN_PX = 18; // cord must clear the text by this much before a phrase changes
@@ -249,7 +249,7 @@ const PendulumHero = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <section aria-labelledby="hero-title" className="relative">
+      <section aria-labelledby="hero-title" className="relative pt-[100px] md:pt-[104px]">
         <h1 id="hero-title" className="sr-only">
           Kola Communications: websites, SEO and AI search for growing brands
         </h1>
@@ -257,7 +257,7 @@ const PendulumHero = () => {
         <div
           ref={stageRef}
           aria-hidden="true"
-          className="relative h-[min(80svh,780px)] min-h-[540px] overflow-hidden select-none"
+          className="relative h-[min(72svh,720px)] min-h-[480px] overflow-hidden select-none border-y border-black/10"
         >
           {/* Question layer (right of the cord) */}
           <div className="absolute inset-0 bg-background">
