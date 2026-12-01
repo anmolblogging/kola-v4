@@ -24,11 +24,11 @@ const EYEBROW = "199+ brands scaled across 6 markets";
 const PERIOD = 3.3; // seconds per full swing
 const K = (2 * Math.PI / PERIOD) ** 2;
 const MAX_ANGLE = 1.2; // rad, hard stop when thrown
-const MARGIN_PX = 18; // cord must clear the text by this much before a phrase changes
+const MARGIN_PX = 14; // cord must clear the text by this much before a phrase changes
 
 const HEADLINE =
   "font-display font-semibold text-center text-balance leading-[0.98] tracking-[-0.045em] " +
-  "text-[clamp(2.6rem,9vw,7rem)] max-w-[11ch] sm:max-w-[13ch]";
+  "text-[clamp(2.4rem,9vw,7rem)] max-w-[8ch] sm:max-w-[13ch]";
 
 type Sim = {
   theta: number;
@@ -84,11 +84,15 @@ const PendulumHero = () => {
     let need = 0;
     for (const el of [qTextRef.current, aTextRef.current]) {
       if (!el) continue;
-      const b = el.getBoundingClientRect();
-      const xs = [b.left - r.left - MARGIN_PX, b.right - r.left + MARGIN_PX];
-      const ys = [b.top - r.top, b.bottom - r.top];
-      for (const x of xs) for (const y of ys) {
-        need = Math.max(need, Math.abs(Math.atan2(x - s.px, y - s.py)));
+      // Measure the actual line boxes, not the (wider) element box
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      for (const b of Array.from(range.getClientRects())) {
+        const xs = [b.left - r.left - MARGIN_PX, b.right - r.left + MARGIN_PX];
+        const ys = [b.top - r.top, b.bottom - r.top];
+        for (const x of xs) for (const y of ys) {
+          need = Math.max(need, Math.abs(Math.atan2(x - s.px, y - s.py)));
+        }
       }
     }
     s.need = need;
@@ -146,6 +150,13 @@ const PendulumHero = () => {
     measure();
     s.theta = -s.target; // start at the left: the question is fully visible
     render();
+    // Text widths change once the web font loads
+    document.fonts?.ready.then(() => {
+      const wasAtStart = !s.started && !s.dragging;
+      measure();
+      if (wasAtStart) s.theta = -s.target;
+      render();
+    });
 
     let raf = 0;
     let last = performance.now();
