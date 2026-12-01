@@ -31,13 +31,13 @@ const TrustIntro = () => (
       <div className="kola-marquee-wrap fade-edges mt-8 md:mt-10 overflow-hidden">
         <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "45s" }}>
           {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
-            <li key={i} className="flex h-16 md:h-20 w-44 md:w-56 shrink-0 items-center justify-center px-6">
+            <li key={i} className="flex h-24 md:h-28 w-40 md:w-52 shrink-0 items-center justify-center px-4">
               <img
                 src={l.src}
                 alt={i < LOGOS.length ? l.alt : ""}
                 aria-hidden={i >= LOGOS.length}
                 loading="lazy"
-                className="max-h-14 md:max-h-[72px] w-auto max-w-full object-contain brightness-0 opacity-60"
+                className="h-full w-full object-contain brightness-0 opacity-60"
               />
             </li>
           ))}

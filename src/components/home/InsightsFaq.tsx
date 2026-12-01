@@ -24,9 +24,9 @@ const FAQS = [
 ];
 
 const Meta = ({ p }: { p: NormalizedPost }) => (
-  <p className="flex items-center gap-2 whitespace-nowrap text-[12px] text-foreground/50">
+  <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[12px] text-foreground/50">
     {p.categories[0] && (
-      <span className="r-20 min-w-0 truncate bg-[#f0f0f0] px-2.5 py-1 text-foreground/70">{p.categories[0]}</span>
+      <span className="r-20 max-w-full truncate whitespace-nowrap bg-[#f0f0f0] px-2.5 py-1 text-foreground/70">{p.categories[0]}</span>
     )}
     <time dateTime={p.date} className="shrink-0">
       {p.formattedDate}
