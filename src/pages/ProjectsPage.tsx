@@ -1,21 +1,13 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { useEffect, useState, useRef, useCallback, memo } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  AnimatePresence,
-} from "framer-motion";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Plus } from "lucide-react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { useEffect, useState, useCallback, memo } from "react";
+import { ArrowLeft, ArrowUpRight, Plus } from "lucide-react";
 
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import SectionDivider from "@/components/SectionDivider";
-import AnimatedHeading from "@/components/AnimatedHeading";
 import Loading from "@/components/Projectpageloader";
 import ContactForm from "@/components/ContactForm";
+import ProjectCTA from "@/components/ProjectCTA";
+import { Arrow, Chip, Container, H2, Reveal, Section, btn } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 /* ══════════════════════════════════════════
@@ -374,89 +366,32 @@ const useProjectSEO = (project: WPProject | null, img: string, plainDesc: string
   }, [project, img, plainDesc]);
 };
 
+
 /* ══════════════════════════════════════════
    UI PRIMITIVES
 ══════════════════════════════════════════ */
 
-const FadeUp = memo(({
-  children, delay = 0, className = "",
-}: {
-  children: React.ReactNode; delay?: number; className?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  return (
-    <motion.div ref={ref}
-      initial={{ opacity: 0, y: 22 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}>
-      {children}
-    </motion.div>
-  );
-});
+/* Long-form case-study text coming from WordPress */
+const PROSE =
+  "text-[16px] md:text-[17px] leading-[1.75] text-foreground/75 break-words " +
+  "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0 " +
+  "[&_p]:mb-5 " +
+  "[&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-[26px] [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-0.03em] [&_h2]:text-foreground " +
+  "[&_h4]:mt-8 [&_h4]:mb-3 [&_h4]:font-display [&_h4]:text-[20px] [&_h4]:font-medium [&_h4]:tracking-[-0.02em] [&_h4]:text-foreground " +
+  "[&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 " +
+  "[&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 " +
+  "[&_li]:marker:text-[hsl(var(--kola))] " +
+  "[&_strong]:font-semibold [&_strong]:text-foreground " +
+  "[&_a]:font-medium [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:no-underline " +
+  "[&_img]:my-6 [&_img]:h-auto [&_img]:max-w-full " +
+  "[&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[hsl(var(--kola))] [&_blockquote]:pl-5 [&_blockquote]:text-foreground " +
+  "[&_table]:my-6 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto";
 
-const LineReveal = memo(({
-  children, delay = 0, className = "",
-}: {
-  children: React.ReactNode; delay?: number; className?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  return (
-    <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div
-        initial={{ y: "100%" }}
-        animate={inView ? { y: 0 } : {}}
-        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-});
+const PILL =
+  "r-20 inline-flex h-8 shrink-0 items-center whitespace-nowrap bg-white px-3.5 text-[13px] font-medium text-foreground/70 card-shadow transition-colors duration-150 hover:text-kola";
 
 /* ══════════════════════════════════════════
-   DRAG CAROUSEL
-══════════════════════════════════════════ */
-
-const DragCarousel = memo(({
-  children, className = "",
-}: {
-  children: React.ReactNode; className?: string;
-}) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [dragLeft, setDragLeft] = useState(-800);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!trackRef.current || !containerRef.current) return;
-      const overflow = trackRef.current.scrollWidth - containerRef.current.offsetWidth;
-      setDragLeft(overflow > 0 ? -overflow : 0);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (containerRef.current) ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, [children]);
-
-  return (
-    <div ref={containerRef} className={className}
-      style={{ overflow: "hidden", marginLeft: "-1rem", marginRight: "-1rem" }}>
-      <motion.div ref={trackRef}
-        drag="x"
-        dragConstraints={{ left: dragLeft, right: 0 }}
-        dragElastic={0.08}
-        dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-        style={{ display: "flex", gap: "12px", paddingLeft: "1rem", paddingRight: "1rem", width: "max-content", cursor: "grab" }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-});
-
-/* ══════════════════════════════════════════
-   FAQ ACCORDION
+   FAQ ACCORDION (same rows as the homepage FAQ)
 ══════════════════════════════════════════ */
 
 const FaqAccordion = memo(({ items }: { items: FaqItem[] }) => {
@@ -467,42 +402,47 @@ const FaqAccordion = memo(({ items }: { items: FaqItem[] }) => {
   );
 
   return (
-    <div className="mt-1">
-      {items.map((item, i) => (
-        <div key={i}
-          className={`border-t border-black/[0.07] ${i === items.length - 1 ? "border-b" : ""}`}>
-          <button
-            onClick={() => toggle(i)}
-            className="w-full flex items-center justify-between gap-6 py-4 text-left group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black/20 rounded-sm"
-            aria-expanded={open === i}>
-            <span className={`text-[13.5px] leading-snug tracking-[-0.01em] transition-colors duration-200 ${open === i ? "text-black" : "text-black/58 group-hover:text-black/85"}`}>
-              {item.question}
-            </span>
-            <motion.span
-              animate={{ rotate: open === i ? 45 : 0 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="shrink-0 text-black/25 group-hover:text-black/50 transition-colors">
-              <Plus size={13} strokeWidth={1.4} />
-            </motion.span>
-          </button>
-          <AnimatePresence initial={false}>
-            {open === i && (
-              <motion.div key="answer"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden">
+    <ul className="flex flex-col gap-2">
+      {items.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <li key={i} className="r-20 bg-white card-shadow">
+            <h3>
+              <button
+                type="button"
+                onClick={() => toggle(i)}
+                aria-expanded={isOpen}
+                aria-controls={`project-faq-${i}`}
+                className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left text-[16px] font-medium leading-snug tracking-[-0.01em] md:px-6"
+              >
+                {item.question}
+                <span
+                  className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
+                    isOpen ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
+                  }`}
+                >
+                  <Plus size={16} />
+                </span>
+              </button>
+            </h3>
+            {/* Always in the DOM so search engines and AI tools can read it */}
+            <div
+              id={`project-faq-${i}`}
+              className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <div className={`overflow-hidden ${isOpen ? "" : "invisible"}`}>
                 <div
-                  className="pb-4 pr-8 text-[13px] text-black/45 leading-[1.8] tracking-[-0.005em] [&>p]:mb-2 last:[&>p]:mb-0"
+                  className="px-5 pb-5 pr-14 text-[15px] leading-[24px] text-foreground/65 md:px-6 md:pr-16 [&>p]:mb-2 [&>p:last-child]:mb-0 [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4"
                   dangerouslySetInnerHTML={{ __html: item.answer }}
                 />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
-    </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 });
 
@@ -513,132 +453,15 @@ const FaqAccordion = memo(({ items }: { items: FaqItem[] }) => {
 const ViewLiveButton = memo(({ href }: { href: string }) => {
   if (!href) return null;
   return (
-    <FadeUp delay={0.06}>
-      <div className="mt-10 mb-4">
-        <motion.a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial="rest"
-          whileHover="hover"
-          animate="rest"
-          className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-black text-white text-[13.5px] font-medium rounded-full shadow-sm hover:shadow-md hover:bg-black/90 transition-all duration-200 cursor-pointer"
-        >
-          <span>View live site</span>
-          <span className="relative w-3.5 h-3.5 overflow-hidden">
-            <motion.span
-              variants={{ rest: { x: 0, y: 0, opacity: 1 }, hover: { x: 14, y: -14, opacity: 0 } }}
-              transition={{ duration: 0.18 }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <ArrowUpRight size={14} strokeWidth={2} />
-            </motion.span>
-            <motion.span
-              variants={{ rest: { x: -14, y: 14, opacity: 0 }, hover: { x: 0, y: 0, opacity: 1 } }}
-              transition={{ duration: 0.18 }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <ArrowUpRight size={14} strokeWidth={2} />
-            </motion.span>
-          </span>
-        </motion.a>
-      </div>
-    </FadeUp>
+    <Reveal className="mt-10">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={btn.primary}>
+        View live site
+        <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </a>
+    </Reveal>
   );
 });
 
-/* ══════════════════════════════════════════
-   START A PROJECT CTA BLOCK
-══════════════════════════════════════════ */
-
-// const InlineProjectCTA = memo(({ onOpenContact }: { onOpenContact: () => void }) => {
-//   return (
-//     <FadeUp delay={0.05}>
-//       <div className="mt-16 pt-10 border-t border-black/[0.06]">
-//         <p className="text-sm tracking-[0.22em] uppercase font-semibold mb-5">
-//           Start a project
-//         </p>
-//         <p className="text-[21px] font-semibold tracking-[-0.03em] text-black leading-[1.18] mb-7 max-w-[300px]">
-//           Let's build something that works for you.
-//         </p>
-//         <motion.button
-//           onClick={onOpenContact}
-//           initial="rest"
-//           whileHover="hover"
-//           animate="rest"
-//           className="group relative overflow-hidden rounded-full p-4 inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white text-[13px] font-medium leading-none"
-//         >
-//           <span className="relative z-10 p-2">Start a Project</span>
-//           <motion.span
-//             variants={{ rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } }}
-//             transition={{ duration: 0.18 }}
-//             className="relative z-10"
-//           >
-//             <ArrowUpRight size={13} strokeWidth={1.8} />
-//           </motion.span>
-//           <motion.span
-//             variants={{ rest: { x: "-110%", opacity: 0 }, hover: { x: "210%", opacity: 0.12 } }}
-//             transition={{ duration: 0.45 }}
-//             className="absolute inset-0 bg-white skew-x-12 pointer-events-none"
-//           />
-//         </motion.button>
-//       </div>
-//     </FadeUp>
-//   );
-// });
-
-const InlineProjectCTA = memo(({ onOpenContact }: { onOpenContact: () => void }) => (
-  <FadeUp delay={0.05}>
-    {/* <div className="mt-16 pt-10 border-t border-black/[0.06]">
-      <p className="text-[10px] tracking-[0.22em] uppercase text-black/28 font-semibold mb-5">
-        Start a project
-      </p>
-      <p className="text-[21px] font-semibold tracking-[-0.03em] text-black leading-[1.18] mb-7 max-w-[300px]">
-        Let's build something that works for you.
-      </p>
-      <motion.button onClick={onOpenContact}
-        initial="rest" whileHover="hover" animate="rest"
-        className="group relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-[13px] font-medium leading-none">
-        <span className="relative z-10">Start a Project</span>
-        <motion.span variants={{ rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } }} transition={{ duration: 0.18 }} className="relative z-10">
-          <ArrowUpRight size={13} strokeWidth={1.8} />
-        </motion.span>
-        <motion.span
-          variants={{ rest: { x: "-110%", opacity: 0 }, hover: { x: "210%", opacity: 0.12 } }}
-          transition={{ duration: 0.45 }}
-          className="absolute inset-0 bg-white skew-x-12 pointer-events-none" />
-      </motion.button>
-    </div> */}
-        <div className="rounded-[22px] pt-10 mt-16 bg-black text-white p-6 md:p-8">
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="text-2xl font-semibold mb-3">
-                   Start a project
-                </h3>
-                <p className="text-sm text-white/70">
-                  Let's build something that works for you.
-                </p>
-              </div>
-            </div>
-
-            {/*  BUTTON BELOW  */}
-            <div className="flex justify-center mt-8">
-              <motion.button onClick={onOpenContact}
-        initial="rest" whileHover="hover" animate="rest"
-        className="group bg-white  relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-[13px] font-medium leading-none">
-        <span className="relative text-black z-10">Start a Project</span>
-        <motion.span variants={{ rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } }} transition={{ duration: 0.18 }} className="relative text-black z-10">
-          <ArrowUpRight size={13} strokeWidth={1.8} />
-        </motion.span>
-        <motion.span
-          variants={{ rest: { x: "-110%", opacity: 0 }, hover: { x: "210%", opacity: 0.12 } }}
-          transition={{ duration: 0.45 }}
-          className="absolute inset-0 bg-white skew-x-12 pointer-events-none" />
-      </motion.button>
-            </div>
-          </div>
-  </FadeUp>
-));
 /* ══════════════════════════════════════════
    CONTENT SECTION BLOCK
 ══════════════════════════════════════════ */
@@ -647,7 +470,6 @@ const ContentSectionBlock = memo(({
   section,
   delay = 0,
   isFirst = false,
-  liveUrl = "",
 }: {
   section: ContentSection;
   delay?: number;
@@ -659,40 +481,24 @@ const ContentSectionBlock = memo(({
   const hasHeading = section.heading.trim().length > 0;
 
   return (
-    <FadeUp delay={delay}>
-      <article className={`${isFirst ? "" : "mt-14"}`}>
+    <Reveal delay={Math.min(delay, 0.2)}>
+      <section className={isFirst ? "" : "mt-12 md:mt-14"}>
         {hasHeading && (
-          <LineReveal className="mb-5">
-            <h3 className="m-0 p-0 text-xl font-medium text-black leading-none">
-              {section.heading}
-            </h3>
-          </LineReveal>
+          <h2 className="mb-5 font-display text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[30px]">
+            {section.heading}
+          </h2>
         )}
 
         {isFAQ && faqItems.length > 0 ? (
           <FaqAccordion items={faqItems} />
         ) : (
           <div
-            className="
-              prose-section
-              text-[14.5px] text-black/55 leading-[1.9] tracking-[-0.01em]
-              [&>p]:block [&>p]:mb-5 [&>p:last-child]:mb-0
-              [&>p]:text-black/55
-              [&>ul]:mt-3 [&>ul]:mb-5 [&>ul]:space-y-2 [&>ul]:pl-0 [&>ul]:list-none
-              [&>ul>li]:flex [&>ul>li]:gap-2.5 [&>ul>li]:text-black/50
-              [&>ul>li]:before:content-['—'] [&>ul>li]:before:text-black/20
-              [&>ul>li]:before:shrink-0
-              [&>ol]:mt-3 [&>ol]:mb-5 [&>ol]:space-y-2 [&>ol]:pl-4
-              [&>ol>li]:text-black/50
-              [&_strong]:text-black/75 [&_strong]:font-medium
-              [&_a]:text-black [&_a]:underline [&_a]:underline-offset-2
-              [&_a:hover]:text-black/55
-            "
+            className={PROSE}
             dangerouslySetInnerHTML={{ __html: formatBodyHtml(section.bodyHtml) }}
           />
         )}
-      </article>
-    </FadeUp>
+      </section>
+    </Reveal>
   );
 });
 
@@ -700,28 +506,60 @@ const ContentSectionBlock = memo(({
    BLOG SIDEBAR CARD (NUMBERED ARTICLE)
 ══════════════════════════════════════════ */
 const BlogSidebarCard = memo(({ post, index }: { post: NormalizedBlog; index: number }) => {
-  const navigate = useNavigate();
   const num = String(index + 1).padStart(2, "0");
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      onClick={() => navigate(`/${post.slug}`)}
-      className="group cursor-pointer py-3 border-b border-black/[0.06] last:border-b-0 flex items-start gap-3.5 transition-colors"
-    >
-      <span className="text-[19px] font-semibold tracking-tight text-black/20 group-hover:text-black transition-colors shrink-0 select-none leading-none pt-0.5">
-        {num}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-[12.5px] font-medium text-black group-hover:text-black/55 transition-colors duration-200 leading-[1.35]">
+    <li className="border-b border-black/[0.06] last:border-b-0">
+      <Link to={`/${post.slug}`} className="group flex items-start gap-3.5 py-3.5">
+        <span
+          aria-hidden="true"
+          className="shrink-0 select-none pt-0.5 font-display text-[15px] font-medium leading-none text-kola"
+        >
+          {num}
+        </span>
+        <span className="min-w-0 flex-1 text-[14.5px] font-medium leading-[1.4] text-foreground/80 transition-colors duration-200 group-hover:text-kola">
           {post.title}
-        </p>
-      </div>
-    </motion.div>
+        </span>
+      </Link>
+    </li>
   );
 });
+
+/* ══════════════════════════════════════════
+   OTHER PROJECT CARD (same card as the homepage "Our work" grid)
+══════════════════════════════════════════ */
+const OtherProjectCard = memo(({ project, index }: { project: NormalizedProject; index: number }) => (
+  <Reveal delay={(index % 3) * 0.07} className="h-full min-w-0">
+    <Link
+      to={`/${project.slug}`}
+      className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
+    >
+      <div className="r-14 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+        <img
+          src={project.img}
+          alt={project.title}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+        />
+        <span
+          aria-hidden="true"
+          className="keep-round absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-white text-foreground opacity-0 transition-all duration-300 group-hover:opacity-100"
+        >
+          <ArrowUpRight size={17} />
+        </span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-5">
+        <h3 className="font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+        {project.category && (
+          <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
+            <span className="r-20 shrink-0 whitespace-nowrap bg-[#f3f3f5] px-2.5 py-1 text-[12px] font-medium text-foreground/65">
+              {project.category}
+            </span>
+          </div>
+        )}
+      </div>
+    </Link>
+  </Reveal>
+));
 
 /* ══════════════════════════════════════════
    PROJECT PAGE
@@ -748,13 +586,6 @@ const ProjectPage = () => {
   const [notFound, setNotFound] = useState(false);
   const [contactFormOpen, setContactFormOpen] = useState(false);
 
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
 
   const featuredImg =
     project?._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
@@ -831,11 +662,10 @@ const ProjectPage = () => {
 
   if (notFound || !project)
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-black/50 text-sm">Project not found.</p>
-        <button onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-sm text-black hover:text-black/60 transition-colors">
-          <ArrowLeft size={14} /> Go back
+      <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background px-5 text-center">
+        <p className="text-[16px] leading-[26px] text-foreground/65">Project not found.</p>
+        <button type="button" onClick={() => navigate(-1)} className={btn.dark}>
+          <ArrowLeft size={16} /> Go back
         </button>
       </div>
     );
@@ -906,333 +736,199 @@ const ProjectPage = () => {
   const displayTitle = decodeHtmlEntities(project.title.rendered);
   const hasFaqSection = sections.some((s) => /faq|frequently asked/i.test(s.heading));
 
+  const galleryImages = allImages.filter((img) => img && img !== "/placeholder.jpg" && img !== featuredImg);
+  const hasFeaturedImg = Boolean(featuredImg) && featuredImg !== "/placeholder.jpg";
+  const hasSidebar = latestBlogs.length > 0;
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <CustomCursor />
-      <div className="relative">
-        <ColumnGuides />
+      <ContactForm open={contactFormOpen} onClose={() => setContactFormOpen(false)} />
 
-        {/* ═══════════════ MAIN 2-COLUMN SECTION ═══════════════ */}
-        <section ref={heroRef} className="section-container pt-24 pb-28 relative z-10">
-          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_290px] items-start gap-8 lg:gap-14">
+      <main>
+        {/* ═══════════════ HERO ═══════════════ */}
+        <section className="pt-36 md:pt-44 pb-10 md:pb-14">
+          <Container>
+            <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+              {/* BACK */}
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="group mb-6 inline-flex items-center gap-2 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
+              >
+                <ArrowLeft size={15} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+                Back
+              </button>
 
-              {/* ── LEFT COLUMN ── */}
-              <div className="min-w-0">
+              <Chip>Case study</Chip>
 
-                {/* BACK */}
-                <FadeUp delay={0}>
-                  <motion.button onClick={() => navigate(-1)}
-                    initial="rest" whileHover="hover" animate="rest"
-                    className="mb-8 flex items-center gap-2 text-sm text-black/35 hover:text-black transition-colors">
-                    <span className="relative w-4 h-4 overflow-hidden">
-                      <motion.span
-                        variants={{ rest: { x: 0, y: 0, opacity: 1 }, hover: { x: -16, y: 16, opacity: 0 } }}
-                        className="absolute">
-                        <ArrowLeft size={14} />
-                      </motion.span>
-                      <motion.span
-                        variants={{ rest: { x: 16, y: -16, opacity: 0 }, hover: { x: 0, y: 0, opacity: 1 } }}
-                        className="absolute">
-                        <ArrowLeft size={14} />
-                      </motion.span>
-                    </span>
-                    Back
-                  </motion.button>
-                </FadeUp>
+              {/* TITLE */}
+              <h1 className="mt-6 font-display text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+                {displayTitle}
+              </h1>
 
-                {/* TITLE */}
-                <div className="mb-4">
-                  <AnimatedHeading
-                    lines={["", displayTitle]}
-                    className="md:hidden text-[clamp(2rem,8vw,2.8rem)] leading-[1.05] tracking-[-0.03em] font-semibold"
-                  />
-                  <AnimatedHeading
-                    lines={["", displayTitle]}
-                    className="hidden md:block text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.03em] font-semibold"
-                  />
-                </div>
+              {/* CATEGORIES (BELOW TITLE) */}
+              {categories.length > 0 && (
+                <ul className="mt-7 flex flex-wrap items-center justify-center gap-2">
+                  {categories.slice(0, 3).map((cat) => (
+                    <li key={cat.slug}>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/project-category/${encodeURIComponent(cat.slug)}`)}
+                        className={PILL}
+                      >
+                        {cat.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Reveal>
 
-                {/* CATEGORIES / TAGS (BELOW TITLE) */}
-                {categories.length > 0 && (
-                  <FadeUp delay={0.08}>
-                    <div className="flex flex-wrap gap-2 pb-6">
-                      {categories.slice(0, 3).map((cat) => (
-                        <motion.button
-                          key={cat.slug}
-                          type="button"
-                          onClick={() => navigate(`/project-category/${encodeURIComponent(cat.slug)}`)}
-                          whileHover={{ scale: 1.04 }}
-                          whileTap={{ scale: 0.96 }}
-                          transition={{ duration: 0.15 }}
-                          className="inline-block px-3 py-1 text-[11.5px] border border-black/[0.12] rounded-full text-black/40 tracking-wide hover:border-black/30 hover:text-black/70 hover:bg-black/[0.03] transition-colors duration-150 cursor-pointer"
-                        >
-                          {cat.name}
-                        </motion.button>
-                      ))}
-                    </div>
-                  </FadeUp>
-                )}
-
-                {/* DESKTOP HERO IMAGE */}
-                {featuredImg && featuredImg !== "/placeholder.jpg" && (
-                  <motion.div
-                    className="hidden md:block overflow-hidden mb-8 w-full rounded-2xl border border-black/[0.08]"
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <motion.img
+            {/* FEATURED IMAGE, 3:2 */}
+            {hasFeaturedImg && (
+              <Reveal delay={0.1} className="mx-auto mt-10 max-w-[1040px] md:mt-14">
+                <figure className="r-28 bg-white card-shadow p-2 md:p-2.5">
+                  <div className="r-20 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+                    <img
                       src={featuredImg}
                       alt={altText}
-                      style={{ y: imgY, scale: imgScale }}
-                      className="w-full h-[400px] lg:h-[460px] object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
                       loading="eager"
+                      onError={(e) => {
+                        (e.currentTarget.closest("figure") as HTMLElement | null)?.remove();
+                      }}
+                    />
+                  </div>
+                </figure>
+              </Reveal>
+            )}
+
+            {/* MORE IMAGES (phones): swipe sideways */}
+            {galleryImages.length > 0 && (
+              <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:hidden">
+                {galleryImages.map((src, i) => (
+                  <div
+                    key={src}
+                    className="r-14 relative aspect-[3/2] w-[78vw] shrink-0 snap-center overflow-hidden bg-[#e6e6e8]"
+                  >
+                    <img
+                      src={src}
+                      alt={`${displayTitle} ${i + 2}`}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
                       onError={(e) => {
                         (e.currentTarget.parentElement as HTMLElement)?.remove();
                       }}
                     />
-                  </motion.div>
-                )}
-
-                {/* MOBILE CAROUSEL */}
-                {allImages.filter((img) => img && img !== "/placeholder.jpg").length > 0 && (
-                  <div className="md:hidden mb-6">
-                    <DragCarousel>
-                      {allImages.filter((img) => img && img !== "/placeholder.jpg").map((src, i) => (
-                        <motion.div key={i}
-                          initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ delay: i * 0.07, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                          style={{ width: "82vw", flexShrink: 0 }}
-                          className="overflow-hidden rounded-[18px]">
-                          <img
-                            src={src}
-                            alt={`${displayTitle} ${i + 1}`}
-                            className="w-full h-[240px] object-cover"
-                            loading={i === 0 ? "eager" : "lazy"}
-                            onError={(e) => {
-                              (e.currentTarget.parentElement as HTMLElement)?.remove();
-                            }}
-                          />
-                        </motion.div>
-                      ))}
-                    </DragCarousel>
                   </div>
-                )}
-
-                {/* CONTENT SECTIONS */}
-                <div className="pt-2">
-                  {sections.length > 0 ? (
-                    sections.map((section, idx) => (
-                      <ContentSectionBlock
-                        key={`${section.heading}-${idx}`}
-                        section={section}
-                        delay={0.04 + idx * 0.06}
-                        isFirst={idx === 0}
-                        liveUrl={liveUrl}
-                      />
-                    ))
-                  ) : (
-                    <FadeUp delay={0.05}>
-                      <div
-                        className="text-[14.5px] text-black/55 leading-[1.9] [&>p]:mb-5 [&>p:last-child]:mb-0"
-                        dangerouslySetInnerHTML={{ __html: cleanedContent }}
-                      />
-                    </FadeUp>
-                  )}
-
-                  {liveUrl && (
-                    <ViewLiveButton href={liveUrl} />
-                  )}
-
-                  {/* TAGS AT END */}
-                  {tags.length > 0 && (
-                    <FadeUp delay={0.1}>
-                      <div className="mt-12 pt-8 border-t border-black/[0.07] mb-10">
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-black/40 font-semibold mb-3.5">
-                          Tags
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {tags.map((tag) => (
-                            <motion.button
-                              key={tag.slug}
-                              type="button"
-                              onClick={() =>
-                                navigate(`/project-tag/${encodeURIComponent(tag.slug)}`)
-                              }
-                              whileHover={{ scale: 1.04 }}
-                              whileTap={{ scale: 0.96 }}
-                              transition={{ duration: 0.15 }}
-                              className="inline-block px-3 py-1 text-[11.5px] border border-black/[0.1] rounded-full text-black/55 bg-black/[0.02] tracking-wide hover:border-black/25 hover:text-black hover:bg-black/[0.04] transition-colors duration-150 cursor-pointer"
-                            >
-                              #{tag.name}
-                            </motion.button>
-                          ))}
-                        </div>
-                      </div>
-                    </FadeUp>
-                  )}
-
-                  <div className="hidden md:block">
-                    <InlineProjectCTA onOpenContact={() => setContactFormOpen(true)} />
-                  </div>
-
-                  {/* ── MOBILE: other projects carousel FIRST ── */}
-                  {otherProjects.length > 0 && (
-                    <div className="md:hidden mt-14">
-                      <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold mb-5">
-                        Other Projects
-                      </p>
-                      <DragCarousel>
-                        {otherProjects.map((p, i) => (
-                          <motion.div key={p.slug}
-                            initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                            onClick={() => navigate(`/${p.slug}`)}
-                            style={{ width: "70vw", flexShrink: 0 }}
-                            className="cursor-pointer group flex items-center gap-4">
-                            <div className="relative overflow-hidden rounded-[8px] w-[80px] h-[80px] shrink-0">
-                              <img src={p.img} alt={p.title}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                loading="lazy" />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-[13px] font-medium text-black leading-snug group-hover:text-black/50 transition-colors">{p.title}</p>
-                              {p.category && (
-                                <span className="inline-block px-2.5 py-1 mt-1.5 text-[10.5px] border border-black/[0.1] rounded-full text-black/45 bg-black/[0.02]">{p.category}</span>
-                              )}
-                            </div>
-                          </motion.div>
-                        ))}
-                      </DragCarousel>
-                    </div>
-                  )}
-
-                  {/* ── MOBILE: Latest Articles Carousel SECOND ── */}
-                  {latestBlogs.length > 0 && (
-                    <div className="md:hidden mt-14">
-                      <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold mb-5">
-                        Latest Articles
-                      </p>
-                      <DragCarousel>
-                        {latestBlogs.map((p, i) => (
-                          <motion.div
-                            key={p.slug}
-                            initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              delay: i * 0.08,
-                              duration: 0.5,
-                              ease: [0.16, 1, 0.3, 1],
-                            }}
-                            onClick={() => navigate(`/${p.slug}`)}
-                            style={{ width: "68vw", flexShrink: 0 }}
-                            className="cursor-pointer group"
-                          >
-                            <div className="relative overflow-hidden rounded-2xl mb-3 h-[130px]">
-                              <img
-                                src={p.img}
-                                alt={p.title}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                loading="lazy"
-                              />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-                              <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100">
-                                <ArrowUpRight size={11} />
-                              </div>
-                            </div>
-                            <p className="text-[13px] font-medium text-black leading-snug group-hover:text-black/50 transition-colors mt-3">
-                              {p.title}
-                            </p>
-                          </motion.div>
-                        ))}
-                      </DragCarousel>
-                    </div>
-                  )}
-
-                  <div className="md:hidden mt-10">
-                    <InlineProjectCTA onOpenContact={() => setContactFormOpen(true)} />
-                  </div>
-                </div>
-
+                ))}
               </div>
+            )}
+          </Container>
+        </section>
 
-              {/* ── RIGHT COLUMN: STICKY SIDEBAR (FROM TOP OF PAGE) ── */}
-              {(otherProjects.length > 0 || latestBlogs.length > 0) && (
-                <aside className="hidden md:block sticky top-24 space-y-8 self-start pt-2">
-                  {/* 1. OTHER PROJECTS FIRST (TOP) - SHOWING 3 */}
-                  {otherProjects.length > 0 && (
-                    <div>
-                      <LineReveal className="mb-3">
-                        <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold">
-                          Other Projects
-                        </p>
-                      </LineReveal>
-                      <div className="flex flex-col">
-                        {otherProjects.slice(0, 3).map((p, i) => (
-                          <motion.div key={p.slug}
-                            initial={{ opacity: 0, y: 12 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                            onClick={() => navigate(`/${p.slug}`)}
-                            className="group cursor-pointer py-3 border-b border-black/[0.06] last:border-b-0 flex items-center gap-4">
-                            <div className="relative overflow-hidden rounded-[8px] w-[80px] h-[80px] shrink-0">
-                              <img src={p.img} alt={p.title}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                                loading="lazy" />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/8 transition-colors duration-300 rounded-[8px]" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-[12.5px] font-medium text-black group-hover:text-black/45 transition-colors duration-200 leading-snug">
-                                {p.title}
-                              </p>
-                              {p.category && (
-                                <span className="inline-block px-2.5 py-1 mt-1.5 text-[10.5px] border border-black/[0.1] rounded-full text-black/45 bg-black/[0.02]">{p.category}</span>
-                              )}
-                            </div>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+        {/* ═══════════════ CONTENT + SIDEBAR ═══════════════ */}
+        <section className="pb-10 md:pb-14">
+          <Container>
+            <div
+              className={
+                hasSidebar
+                  ? "grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)] lg:gap-16"
+                  : "mx-auto max-w-[760px]"
+              }
+            >
+              {/* ── CASE STUDY ── */}
+              <article className="min-w-0">
+                {sections.length > 0 ? (
+                  sections.map((section, idx) => (
+                    <ContentSectionBlock
+                      key={`${section.heading}-${idx}`}
+                      section={section}
+                      delay={0.04 + idx * 0.06}
+                      isFirst={idx === 0}
+                      liveUrl={liveUrl}
+                    />
+                  ))
+                ) : (
+                  <Reveal>
+                    <div className={PROSE} dangerouslySetInnerHTML={{ __html: cleanedContent }} />
+                  </Reveal>
+                )}
 
-                  {/* 2. LATEST ARTICLES SECOND - SHOWING 6 WITH BORDER */}
-                  {latestBlogs.length > 0 && (
-                    <div className="border border-black/[0.08] rounded-2xl p-5 bg-black/[0.015]">
-                      <LineReveal className="mb-3">
-                        <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/40 font-semibold">
-                          Latest Articles
-                        </p>
-                      </LineReveal>
-                      <div className="flex flex-col">
-                        {latestBlogs.slice(0, 6).map((post, i) => (
-                          <BlogSidebarCard key={post.slug} post={post} index={i} />
-                        ))}
-                      </div>
-                      <motion.button
-                        onClick={() => navigate("/blogs")}
-                        whileHover={{ x: 2 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                        className="mt-4 text-[11.5px] text-black/35 hover:text-black transition-colors flex items-center justify-between font-medium pt-3 border-t border-black/[0.06] w-full"
-                      >
-                        <span>View all articles</span>
-                        <ArrowUpRight size={11} />
-                      </motion.button>
-                    </div>
-                  )}
+                {liveUrl && <ViewLiveButton href={liveUrl} />}
+
+                {/* TAGS AT END (below the FAQs) */}
+                {tags.length > 0 && (
+                  <Reveal className="mt-12 border-t border-black/[0.07] pt-8">
+                    <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
+                      Tags
+                    </h2>
+                    <ul className="flex flex-wrap gap-2">
+                      {tags.map((tag) => (
+                        <li key={tag.slug}>
+                          <button
+                            type="button"
+                            onClick={() => navigate(`/project-tag/${encodeURIComponent(tag.slug)}`)}
+                            className={PILL}
+                          >
+                            #{tag.name}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                )}
+              </article>
+
+              {/* ── SIDEBAR: LATEST ARTICLES ── */}
+              {hasSidebar && (
+                <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start" aria-label="Latest articles">
+                  <div className="r-20 bg-white card-shadow p-5 md:p-6">
+                    <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
+                      Latest Articles
+                    </h2>
+                    <ul className="flex flex-col">
+                      {latestBlogs.slice(0, 6).map((post, i) => (
+                        <BlogSidebarCard key={post.slug} post={post} index={i} />
+                      ))}
+                    </ul>
+                    <Link
+                      to="/blogs"
+                      className="group mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/70 transition-colors hover:text-kola"
+                    >
+                      View all articles
+                      <Arrow />
+                    </Link>
+                  </div>
                 </aside>
               )}
-
             </div>
-          </div>
+          </Container>
         </section>
-      </div>
-      <ContactForm open={contactFormOpen} onClose={() => setContactFormOpen(false)} />
-      <CTAFooter />
+
+        {/* ═══════════════ OTHER PROJECTS ═══════════════ */}
+        {otherProjects.length > 0 && (
+          <Section label="Other projects">
+            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+              <H2>Other Projects</H2>
+              <Link to="/projects" className={btn.outline}>
+                View all projects
+                <Arrow />
+              </Link>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+              {otherProjects.slice(0, 3).map((p, i) => (
+                <OtherProjectCard key={p.slug} project={p} index={i} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        <ProjectCTA onStart={() => setContactFormOpen(true)} />
+      </main>
+
+      <CTAFooter hideHeading />
     </div>
   );
 };

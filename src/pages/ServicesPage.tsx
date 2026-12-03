@@ -1,13 +1,9 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
-  ArrowRight,
-  Calendar,
-  CheckCircle2,
+  Check,
   Plus,
-  Minus,
+  Quote,
   Code2,
   Search,
   Target,
@@ -21,12 +17,24 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { lenisInstance } from "@/App";
 
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
-import AnimatedHeading from "@/components/AnimatedHeading";
-import TestimonialBanner from "@/components/TestimonialBanner";
 import CTAFooter from "@/components/CTAFooter";
 import ContactForm from "@/components/ContactForm";
+import {
+  Arrow,
+  Body,
+  Card,
+  Chip,
+  CtaPanel,
+  H2,
+  Hi,
+  PageHero,
+  Reveal,
+  Section,
+  SectionHeader,
+  Tray,
+  btn,
+} from "@/components/home/ui";
 
 import {
   SiWordpress,
@@ -271,6 +279,67 @@ const serviceFaqs = [
   },
 ];
 
+const testimonials = [
+  {
+    quote:
+      "Working with Kola Communications has been a game-changer for our business. Their innovative approach to content and design helped us connect more deeply with our audience.",
+    name: "Dhairya Shah",
+    role: "Content & Design",
+  },
+  {
+    quote:
+      "From initial brand strategy to digital execution, Kola delivered beyond expectations. Our organic visibility and qualified leads skyrocketed within months.",
+    name: "Aakash Mehta",
+    role: "Head of Growth, Zenith Labs",
+  },
+  {
+    quote:
+      "The strategic clarity and design finesse Kola brings to the table are unmatched. They transformed our digital presence into our most powerful sales asset.",
+    name: "Priya Nair",
+    role: "Marketing Director, Horizon Media",
+  },
+];
+
+const engagementModels = [
+  {
+    kicker: "Continuous Scaling",
+    badge: "Most Popular",
+    title: "Monthly Growth Retainer",
+    desc: "A fully managed monthly engagement covering strategy, execution and reporting, so you can focus on running your business.",
+    features: [
+      "Dedicated account manager & weekly sprints",
+      "Full-stack web maintenance & CRO tuning",
+      "SEO, AEO & GEO for Google and AI search engines",
+      "Paid ads structuring & ROAS scaling",
+      "Monthly executive analytics reports",
+    ],
+    cta: "Inquire for Retainer",
+    dark: true,
+  },
+  {
+    kicker: "Fixed Scope",
+    badge: "Milestone Based",
+    title: "One-Time Project",
+    desc: "End-to-end execution for a specific website redesign, eCommerce migration, brand launch, or AI workflow. Ideal for businesses with a defined timeline and scope.",
+    features: [
+      "Clearly defined scope & fixed timeline",
+      "Dedicated project manager & milestone reviews",
+      "Complete code ownership, zero lock-in",
+      "Post-launch 30-day warranty & training",
+      "Strict adherence to budgets & deliverables",
+    ],
+    cta: "Request Project Proposal",
+    dark: false,
+  },
+];
+
+const scrollToId = (id: string) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (lenisInstance) lenisInstance.scrollTo(el, { offset: -100 });
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 /* ══════════════════════════════════════════
    COMPONENT
    ══════════════════════════════════════════ */
@@ -284,10 +353,7 @@ const ServicesPage = () => {
   useEffect(() => {
     if (!hash) return;
     const t = window.setTimeout(() => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (!el) return;
-      if (lenisInstance) lenisInstance.scrollTo(el, { offset: -100 });
-      else el.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToId(decodeURIComponent(hash.slice(1)));
     }, 350);
     return () => window.clearTimeout(t);
   }, [hash]);
@@ -327,348 +393,325 @@ const ServicesPage = () => {
       <CustomCursor />
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
+      <main className="overflow-x-clip">
+        {/* Hero */}
+        <PageHero
+          chip="Services"
+          title={
+            <>
+              Services that supercharge <Hi>your business growth.</Hi>
+            </>
+          }
+          intro="From high-performance websites and mobile apps to SEO, AEO and GEO, AI automation and performance marketing, everything we build is designed to deliver measurable business growth."
+        >
+          <button type="button" onClick={() => setContactOpen(true)} className={btn.primary}>
+            Book a Free Strategy Call
+            <Arrow />
+          </button>
+          <Link to="/projects" className={btn.outline}>
+            Explore Our Work
+            <Arrow />
+          </Link>
+        </PageHero>
 
-        {/* ══════════════════════════════════════════
-            HERO SECTION
-           ══════════════════════════════════════════ */}
-        <section className="pt-24 sm:pt-28 md:pt-32 lg:pt-44 pb-10 md:pb-14 lg:pb-24 section-container px-4 sm:px-6 md:px-8 lg:px-10">
-          <div className="max-w-[1400px] mx-auto">
-            {/* <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-muted/60 backdrop-blur-md text-xs font-medium mb-8">
-              <Sparkles size={13} className="text-primary" />
-              <span>Full-Spectrum Digital Services</span>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-muted-foreground">Built for Growth</span>
-            </div> */}
+        {/* Quick jump */}
+        <Section label="Jump to a service" className="!pt-0">
+          <Reveal>
+            <nav aria-label="Services on this page">
+              <ul className="mx-auto flex max-w-[980px] flex-wrap justify-center gap-2">
+                {detailedServices.map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <li key={s.id}>
+                      <a
+                        href={`#${s.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.history.replaceState(null, "", `#${s.id}`);
+                          scrollToId(s.id);
+                        }}
+                        className="r-20 inline-flex items-center gap-2 bg-white px-3.5 py-2 text-[13.5px] font-medium text-foreground/75 card-shadow transition-colors duration-200 hover:text-kola"
+                      >
+                        <Icon size={15} strokeWidth={1.8} className="text-kola" aria-hidden="true" />
+                        {s.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </Reveal>
+        </Section>
 
-            <AnimatedHeading
-              lines={["Services that supercharge", "your business growth."]}
-              className="
-                hidden md:block
-                text-[clamp(2.3rem,4.2vw,4.2rem)] lg:text-[clamp(2.6rem,5vw,4.2rem)]
-                leading-[1.05]
-                tracking-[-0.025em]
-                max-w-[850px]
-                mb-4 md:mb-6
-              "
-            />
-            <AnimatedHeading
-              lines={["Services that", "supercharge your", "business growth."]}
-              className="
-                md:hidden
-                text-[clamp(2rem,6vw,2.8rem)]
-                leading-[1.08]
-                tracking-[-0.025em]
-                mb-4
-              "
-            />
+        {/* Services */}
+        <Section id="all-services">
+          <SectionHeader
+            chip="What we do"
+            title={
+              <>
+                Engineered for <Hi>end-to-end execution.</Hi>
+              </>
+            }
+          />
 
-            <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.4fr_1fr] gap-6 md:gap-8 items-start pt-2 md:pt-4">
-              <p className="text-base md:text-[17px] lg:text-lg text-muted-foreground leading-relaxed">
-                From high-performance websites and mobile apps to SEO, AEO and GEO, AI automation and performance marketing, everything we build is designed to deliver measurable business growth.
-              </p>
-
-              <div className="flex flex-col sm:flex-row md:flex-col gap-3">
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-black text-white px-6 md:px-7 py-3 md:py-3.5 text-sm font-medium hover:opacity-90 transition shadow-md"
-                >
-                  <Calendar size={16} />
-                  Book a Free Strategy Call
-                </button>
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white text-black px-6 md:px-7 py-3 md:py-3.5 text-sm font-medium hover:bg-muted transition"
-                >
-                  Explore Our Work
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════
-            DEEP-DIVE SERVICES GRID
-           ══════════════════════════════════════════ */}
-        <section className="py-12 md:py-16 lg:py-20 border-t border-border bg-[#fafafa]">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <AnimatedHeading
-                lines={["Engineered for", "end-to-end execution."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+          <Tray>
+            <div className="flex flex-col gap-2 md:gap-3">
               {detailedServices.map((service, i) => {
                 const Icon = service.icon;
-                const isLastOdd = i === detailedServices.length - 1 && detailedServices.length % 2 === 1;
+                const flip = i % 2 === 1;
                 return (
-                  <div
-                    key={service.id}
-                    id={service.id}
-                    className={`scroll-mt-28 ${isLastOdd ? "md:col-span-2 xl:col-span-1" : ""} p-6 sm:p-8 md:p-10 rounded-3xl border border-border bg-white shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:border-black/30 transition-all`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center shadow-md">
-                          <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                  <Reveal key={service.id}>
+                    <article
+                      id={service.id}
+                      aria-labelledby={`${service.id}-title`}
+                      className="r-20 scroll-mt-28 grid grid-cols-1 gap-6 bg-white p-5 card-shadow sm:p-7 lg:grid-cols-2 lg:gap-10 lg:p-10"
+                    >
+                      <div className={`flex min-w-0 flex-col ${flip ? "lg:order-2" : ""}`}>
+                        <div className="flex items-center justify-between">
+                          <span className="r-14 flex h-12 w-12 items-center justify-center bg-kola-soft text-kola">
+                            <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                          </span>
+                          <span className="font-display text-[15px] font-medium tabular-nums text-foreground/40">
+                            {service.num} / {String(detailedServices.length).padStart(2, "0")}
+                          </span>
                         </div>
-                        <span className="text-xs font-mono font-bold text-muted-foreground">
-                          {service.num}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl md:text-2xl font-bold mb-2">{service.title}</h3>
-                      <p className="text-xs font-medium text-muted-foreground mb-4">
-                        {service.tagline}
-                      </p>
-                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                        {service.desc}
-                      </p>
-
-                      <div className="space-y-2.5 mb-8">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                          Key Deliverables:
-                        </p>
-                        {service.deliverables.map((item, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 text-xs text-muted-foreground">
-                            <CheckCircle2 size={15} className="text-black/60 shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-5 border-t border-gray-100 flex flex-wrap gap-1.5">
-                      {service.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[11px] font-medium bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md"
+                        <h3
+                          id={`${service.id}-title`}
+                          className="mt-6 font-display text-[26px] font-medium leading-[1.1] tracking-[-0.035em] md:text-[32px]"
                         >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                          {service.title}
+                        </h3>
+                        <p className="mt-2 text-[15px] font-medium leading-[23px] text-kola">{service.tagline}</p>
+                        <p className="mt-4 text-[15px] leading-[24px] text-foreground/65 md:text-[16px] md:leading-[26px]">
+                          {service.desc}
+                        </p>
+                        <ul className="mt-6 flex flex-wrap gap-1.5 lg:mt-auto lg:pt-6" aria-label="Tools and platforms">
+                          {service.tech.map((t) => (
+                            <li key={t} className="r-20 bg-[#f3f3f5] px-3 py-1 text-[12.5px] font-medium text-foreground/70">
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className={`r-14 min-w-0 bg-[#f6f6f8] p-5 sm:p-6 lg:p-7 ${flip ? "lg:order-1" : ""}`}>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
+                          Key Deliverables
+                        </p>
+                        <ul className="mt-4 flex flex-col">
+                          {service.deliverables.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-3 border-t border-black/[0.06] py-3 text-[15px] leading-[22px] text-foreground/80 first:border-t-0 first:pt-0 last:pb-0"
+                            >
+                              <span className="keep-round mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-kola text-white">
+                                <Check size={12} strokeWidth={3} aria-hidden="true" />
+                              </span>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  </Reveal>
                 );
               })}
             </div>
-          </div>
-        </section>
+          </Tray>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            INTERACTIVE TECH STACK
-           ══════════════════════════════════════════ */}
-        <section className="py-16 lg:py-24 section-container px-6 md:px-10">
-          <div className="max-w-[1400px] mx-auto text-center">
-
-            <AnimatedHeading
-              lines={["Technologies we build", "and scale with."]}
-              className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em] mb-12"
-            />
-
-            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 max-w-4xl mx-auto">
+        {/* Tech stack */}
+        <Section id="technologies">
+          <SectionHeader
+            chip="Tech stack"
+            title={
+              <>
+                Technologies we build <Hi>and scale with.</Hi>
+              </>
+            }
+          />
+          <Reveal>
+            <ul className="mx-auto flex max-w-[980px] flex-wrap justify-center gap-2 md:gap-2.5">
               {techStack.map(({ icon: Icon, name }) => (
-                <div
+                <li
                   key={name}
-                  className="
-                    flex items-center gap-2.5 px-4 py-2.5 rounded-xl
-                    border border-border bg-card
-                    shadow-[0_2px_8px_rgba(0,0,0,0.04)]
-                    hover:scale-105 hover:border-black/30 transition-all cursor-default
-                  "
+                  className="r-14 flex items-center gap-2.5 bg-white px-3.5 py-2.5 text-[13.5px] font-medium card-shadow"
                 >
-                  <Icon size={16} className="text-foreground" />
-                  <span className="text-xs font-semibold">{name}</span>
-                </div>
+                  <Icon size={16} className="text-foreground/80" aria-hidden="true" />
+                  {name}
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
+            </ul>
+          </Reveal>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            ENGAGEMENT MODELS (FROM PRICING)
-           ══════════════════════════════════════════ */}
-        <section className="py-20 border-t border-border bg-[#fafafa]">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-
-              <AnimatedHeading
-                lines={["Transparent ways", "to collaborate."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-              {/* Retainer Card */}
-              <div className="p-8 md:p-10 rounded-3xl border border-border bg-white shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Continuous Scaling
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold">
-                      Most Popular
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">Monthly Growth Retainer</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    A fully managed monthly engagement covering strategy, execution and reporting, so you can focus on running your business.
-                  </p>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      "Dedicated account manager & weekly sprints",
-                      "Full-stack web maintenance & CRO tuning",
-                      "SEO, AEO & GEO for Google and AI search engines",
-                      "Paid ads structuring & ROAS scaling",
-                      "Monthly executive analytics reports",
-                    ].map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 text-xs text-foreground">
-                        <CheckCircle2 size={16} className="text-black/60 shrink-0" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="w-full py-3.5 bg-black text-white rounded-full text-sm font-medium hover:opacity-90 transition shadow-md"
-                >
-                  Inquire for Retainer
-                </button>
-              </div>
-
-              {/* One-Time Project */}
-              <div className="p-8 md:p-10 rounded-3xl border border-border bg-white shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Fixed Scope
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold">
-                      Milestone Based
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">One-Time Project</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    End-to-end execution for a specific website redesign, eCommerce migration, brand launch, or AI workflow. Ideal for businesses with a defined timeline and scope.
-                  </p>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      "Clearly defined scope & fixed timeline",
-                      "Dedicated project manager & milestone reviews",
-                      "Complete code ownership, zero lock-in",
-                      "Post-launch 30-day warranty & training",
-                      "Strict adherence to budgets & deliverables",
-                    ].map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 text-xs text-foreground">
-                        <CheckCircle2 size={16} className="text-black/60 shrink-0" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="w-full py-3.5 border border-border bg-white text-black rounded-full text-sm font-medium hover:bg-muted transition"
-                >
-                  Request Project Proposal
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════
-            TESTIMONIAL BANNER
-           ══════════════════════════════════════════ */}
-        <TestimonialBanner />
-
-        {/* ══════════════════════════════════════════
-            SERVICES FAQ ACCORDION
-           ══════════════════════════════════════════ */}
-        <section className="py-24 section-container px-6 md:px-10">
-          <div className="max-w-[900px] mx-auto">
-            <div className="text-center max-w-xl mx-auto mb-14">
-
-              <AnimatedHeading
-                lines={["Frequently Asked", "Questions."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="space-y-3">
-              {serviceFaqs.map((faq, i) => {
-                const isOpen = openFaq === i;
-                return (
+        {/* Engagement models */}
+        <Section id="engagement">
+          <SectionHeader
+            chip="How we work together"
+            title={
+              <>
+                Transparent ways <Hi>to collaborate.</Hi>
+              </>
+            }
+          />
+          <Reveal>
+            <Tray>
+              <div className="grid grid-cols-1 gap-2 md:gap-3 lg:grid-cols-2">
+                {engagementModels.map((m) => (
                   <div
-                    key={i}
-                    className={`rounded-2xl border transition-all ${
-                      isOpen
-                        ? "border-gray-300 bg-[#f8f8f8]"
-                        : "border-border bg-card hover:bg-muted/40"
-                    }`}
+                    key={m.title}
+                    className={`r-20 flex flex-col p-6 sm:p-8 lg:p-10 ${m.dark ? "kola-panel text-white" : "bg-white card-shadow"}`}
                   >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : i)}
-                      className="w-full flex items-center justify-between p-5 text-left text-sm font-semibold"
-                    >
-                      <span>{faq.q}</span>
-                      <div className="w-7 h-7 rounded-full bg-white border border-border flex items-center justify-center shrink-0 ml-4">
-                        {isOpen ? <Minus size={14} /> : <Plus size={14} />}
-                      </div>
-                    </button>
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`text-[11px] font-semibold uppercase tracking-[0.1em] ${m.dark ? "text-white/60" : "text-foreground/55"}`}
+                      >
+                        {m.kicker}
+                      </span>
+                      <span
+                        className={`r-20 px-3 py-1 text-[12.5px] font-medium ${
+                          m.dark ? "bg-white/10 text-white/85" : "bg-[#f3f3f5] text-foreground/70"
+                        }`}
+                      >
+                        {m.badge}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 font-display text-[26px] font-medium leading-[1.1] tracking-[-0.035em] md:text-[32px]">
+                      {m.title}
+                    </h3>
+                    <p className={`mt-3 text-[15px] leading-[24px] ${m.dark ? "text-white/70" : "text-foreground/65"}`}>
+                      {m.desc}
+                    </p>
+                    <ul className="mb-8 mt-6 flex flex-col gap-3">
+                      {m.features.map((f) => (
+                        <li
+                          key={f}
+                          className={`flex items-start gap-3 text-[15px] leading-[22px] ${m.dark ? "text-white/90" : "text-foreground/80"}`}
                         >
-                          <p className="px-5 pb-5 text-xs md:text-sm text-muted-foreground leading-relaxed">
+                          <span
+                            className={`keep-round mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center ${
+                              m.dark ? "bg-white text-foreground" : "bg-kola text-white"
+                            }`}
+                          >
+                            <Check size={12} strokeWidth={3} aria-hidden="true" />
+                          </span>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => setContactOpen(true)}
+                      className={`${m.dark ? btn.light : btn.dark} mt-auto w-full sm:w-auto sm:self-start`}
+                    >
+                      {m.cta}
+                      <Arrow />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </Tray>
+          </Reveal>
+        </Section>
+
+        {/* Testimonials */}
+        <Section id="testimonials">
+          <SectionHeader
+            chip="Client voices"
+            title={
+              <>
+                What clients say <Hi>about working with us.</Hi>
+              </>
+            }
+          />
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 0.08} className="h-full">
+                <Card className="flex h-full flex-col p-6 md:p-7">
+                  <span className="r-12 flex h-10 w-10 items-center justify-center bg-kola-soft text-kola">
+                    <Quote size={18} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <blockquote className="mt-5 text-[16px] leading-[26px] text-foreground/80">"{t.quote}"</blockquote>
+                  <p className="mt-auto pt-6 text-[15px] font-medium leading-snug">
+                    {t.name}
+                    <span className="mt-0.5 block text-[13.5px] font-normal text-foreground/55">{t.role}</span>
+                  </p>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* FAQ */}
+        <Section id="faq">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-32 lg:self-start">
+              <Chip>FAQ</Chip>
+              <H2 className="mt-5">
+                Frequently Asked <Hi>Questions.</Hi>
+              </H2>
+              <Body className="mt-4 max-w-[38ch]">Can't find yours? Ask us directly and we'll get back to you.</Body>
+              <button type="button" onClick={() => setContactOpen(true)} className={`${btn.primary} mt-7`}>
+                Ask a question
+                <Arrow />
+              </button>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <ul className="flex flex-col gap-2">
+                {serviceFaqs.map((faq, i) => {
+                  const isOpen = openFaq === i;
+                  return (
+                    <li key={faq.q} className="r-20 bg-white card-shadow">
+                      <h3>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`services-faq-${i}`}
+                          onClick={() => setOpenFaq(isOpen ? null : i)}
+                          className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left text-[16px] font-medium leading-snug tracking-[-0.01em] md:px-6"
+                        >
+                          {faq.q}
+                          <span
+                            className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
+                              isOpen ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
+                            }`}
+                          >
+                            <Plus size={16} aria-hidden="true" />
+                          </span>
+                        </button>
+                      </h3>
+                      <div
+                        id={`services-faq-${i}`}
+                        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="px-5 pb-5 pr-14 text-[15px] leading-[24px] text-foreground/65 md:px-6 md:pr-16">
                             {faq.a}
                           </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Reveal>
           </div>
-        </section>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            FINAL CTA
-           ══════════════════════════════════════════ */}
-        <section className="py-16 border-t border-border text-black">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
+        {/* Closing call to action */}
+        <CtaPanel title="Ready to supercharge your digital growth?">
+          <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>
+            Schedule a Discovery Call
+            <Arrow />
+          </button>
+        </CtaPanel>
+      </main>
 
-              <AnimatedHeading
-                lines={["Ready to supercharge", "your digital growth?"]}
-                className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-            <button
-              onClick={() => setContactOpen(true)}
-              className="rounded-full bg-black text-white px-8 py-3.5 text-sm font-medium hover:opacity-90 transition whitespace-nowrap shadow-md"
-            >
-              Schedule a Discovery Call
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <CTAFooter />
+      <CTAFooter hideHeading />
     </div>
   );
 };

@@ -2,25 +2,22 @@ import {
   useState,
   useEffect,
   useCallback,
-  useRef,
   memo,
 } from "react";
-import { createPortal } from "react-dom";
 import { useSearchParams, useNavigate, Link, useLocation, useParams } from "react-router-dom";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
   X,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import AnimatedHeading from "@/components/AnimatedHeading";
+import ProjectCTA from "@/components/ProjectCTA";
+import { Container, Hi, PageHero, Reveal } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 /* ══════════════════════════════════════════
@@ -28,7 +25,7 @@ import { setCachedSlugType } from "./SlugResolver";
 ══════════════════════════════════════════ */
 
 const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
-const PER_PAGE = 8;
+const PER_PAGE = 9;
 
 /* ══════════════════════════════════════════
    TYPES
@@ -358,45 +355,7 @@ const useProjects = (
 };
 
 /* ══════════════════════════════════════════
-   GLITCH HOOK + OVERLAY
-══════════════════════════════════════════ */
-
-const useGlitch = () => {
-  const [glitching, setGlitching] = useState(false);
-  const trigger = useCallback(() => {
-    setGlitching(true);
-    setTimeout(() => setGlitching(false), 500);
-  }, []);
-  return { glitching, trigger };
-};
-
-const GlitchOverlay = memo(() => (
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: [0, 1, 0.4, 1, 0] }}
-    transition={{ duration: 0.5 }}
-    className="absolute inset-0 z-10 pointer-events-none overflow-hidden"
-  >
-    {[0, 1, 2].map((i) => (
-      <motion.div
-        key={i}
-        animate={{ x: [0, -6 + i * 4, 6 - i * 2, 0], opacity: [0, 0.6, 0.2, 0] }}
-        transition={{ duration: 0.3, delay: i * 0.05 }}
-        className="absolute inset-0"
-        style={{
-          background:
-            i === 0 ? "rgba(255,0,0,0.2)"
-            : i === 1 ? "rgba(0,255,0,0.15)"
-            : "rgba(0,150,255,0.2)",
-          mixBlendMode: "screen",
-        }}
-      />
-    ))}
-  </motion.div>
-));
-
-/* ══════════════════════════════════════════
-   PROJECT CARD SUBGRID
+   PROJECT CARD (same card as the homepage "Our work" grid)
 ══════════════════════════════════════════ */
 
 interface ProjectCardSubgridProps {
@@ -406,37 +365,51 @@ interface ProjectCardSubgridProps {
   onTagClick: (slug: string) => void;
 }
 
-const ProjectCardSubgrid = memo(({ project, index, onCategoryClick, onTagClick }: ProjectCardSubgridProps) => {
-  const { glitching, trigger } = useGlitch();
-  const [hovered, setHovered] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+const ProjectCardSubgrid = memo(({ project, index, onCategoryClick }: ProjectCardSubgridProps) => {
+  const hasHoverImg = Boolean(project.hoverImg) && project.hoverImg !== project.img;
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="group overflow-hidden rounded-xl border border-black/10 bg-white/5 backdrop-blur-xl relative flex flex-col h-full"
-      onMouseEnter={() => { setHovered(true); trigger(); }}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* HEADER */}
-      <div className="flex justify-between items-start p-3 sm:px-5 sm:py-4 gap-2 sm:gap-3">
-        {/* LEFT */}
-        <div className="min-w-0 flex-1 flex flex-col">
-          {/* TITLE */}
-          <Link
-            to={`/${project.slug}`}
-            className="text-[13px] sm:text-[15px] text-black font-medium leading-snug block hover:text-black/70 transition-colors truncate"
+    <Reveal delay={(index % 3) * 0.07} className="h-full min-w-0">
+      <article className="r-20 group relative flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]">
+        {/* IMAGE */}
+        <div className="r-14 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+          <img
+            src={project.img}
+            alt={project.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+          />
+          {hasHoverImg && (
+            <img
+              src={project.hoverImg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
+          )}
+          <span
+            aria-hidden="true"
+            className="keep-round absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-white text-foreground opacity-0 transition-all duration-300 group-hover:opacity-100"
           >
-            {project.title}
-          </Link>
+            <ArrowUpRight size={17} />
+          </span>
+        </div>
 
-          {/* CATEGORY BADGES */}
+        {/* TITLE + CATEGORIES */}
+        <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-5">
+          <h2 className="font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">
+            {/* The link stretches over the whole card */}
+            <Link
+              to={`/${project.slug}`}
+              className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-[20px] focus-visible:after:ring-2 focus-visible:after:ring-[hsl(246_76%_55%)]"
+            >
+              {project.title}
+            </Link>
+          </h2>
+
           {project.categories.length > 0 && (
-            <div className="no-scrollbar flex flex-nowrap gap-1 sm:gap-1.5 mt-1 sm:mt-2 overflow-x-auto">
+            <div className="no-scrollbar relative z-10 mt-3 flex flex-nowrap gap-1.5 overflow-x-auto">
               {project.categories.map((cat) => (
                 <button
                   key={`${cat.taxonomy || "cat"}-${cat.slug}`}
@@ -446,7 +419,7 @@ const ProjectCardSubgrid = memo(({ project, index, onCategoryClick, onTagClick }
                     e.stopPropagation();
                     onCategoryClick(cat.slug);
                   }}
-                  className="text-[10px] sm:text-xs px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-black/50 border border-black/10 whitespace-nowrap leading-snug hover:border-black/30 hover:text-black transition-colors duration-150 rounded-xl cursor-pointer shrink-0"
+                  className="r-20 shrink-0 cursor-pointer whitespace-nowrap bg-[#f3f3f5] px-2.5 py-1 text-[12px] font-medium text-foreground/65 transition-colors duration-150 hover:bg-kola-soft hover:text-kola"
                 >
                   {cat.name}
                 </button>
@@ -454,62 +427,8 @@ const ProjectCardSubgrid = memo(({ project, index, onCategoryClick, onTagClick }
             </div>
           )}
         </div>
-
-        {/* ARROW */}
-        <Link
-          to={`/${project.slug}`}
-          className="relative w-4 h-4 overflow-hidden shrink-0 mt-0.5 hidden sm:block"
-          tabIndex={-1}
-        >
-          <motion.span
-            animate={hovered ? { x: 16, y: -16, opacity: 0 } : { x: 0, y: 0, opacity: 1 }}
-            transition={{ duration: 0.18 }}
-            className="absolute"
-          >
-            <ArrowUpRight size={16} className="text-black/50" />
-          </motion.span>
-          <motion.span
-            animate={hovered ? { x: 0, y: 0, opacity: 1 } : { x: -16, y: 16, opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="absolute"
-          >
-            <ArrowUpRight size={16} className="text-black" />
-          </motion.span>
-        </Link>
-      </div>
-
-      {/* IMAGE */}
-      <Link
-        to={`/${project.slug}`}
-        style={{ textDecoration: "none" }}
-        className="mt-auto block flex-1"
-      >
-        <div className="relative w-full aspect-[3/2] overflow-hidden">
-          <motion.img
-            src={project.img}
-            alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover"
-            animate={{ opacity: hovered && glitching ? 0 : 1 }}
-          />
-
-          <motion.img
-            src={project.hoverImg}
-            alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover"
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{
-              opacity: hovered && !glitching ? 1 : 0,
-              scale: hovered ? 1 : 1.06
-            }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          <AnimatePresence>
-            {glitching && <GlitchOverlay />}
-          </AnimatePresence>
-        </div>
-      </Link>
-    </motion.div>
+      </article>
+    </Reveal>
   );
 });
 
@@ -517,215 +436,80 @@ const ProjectCardSubgrid = memo(({ project, index, onCategoryClick, onTagClick }
    SKELETON CARD
 ══════════════════════════════════════════ */
 
-const SkeletonCard = memo(({ index }: { index: number }) => (
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    transition={{ delay: index * 0.05, duration: 0.3 }}
-    className="border border-black/10 overflow-hidden rounded-xl flex flex-col"
-  >
-    <div className="p-3 sm:px-5 sm:py-4 border-b border-black/10 space-y-2">
-      <div className="h-3.5 sm:h-4 bg-black/[0.06] rounded-sm w-3/4 animate-pulse" />
-      <div className="flex gap-1.5">
-        {[60, 80, 70].map((w, i) => (
-          <div key={i} className="h-4 sm:h-5 bg-black/[0.04] rounded-full animate-pulse" style={{ width: w }} />
-        ))}
-      </div>
+const SkeletonCard = memo(({ index: _index }: { index: number }) => (
+  <div className="r-20 animate-pulse bg-white p-2.5" aria-hidden="true">
+    <div className="r-14 aspect-[3/2] bg-black/[0.05]" />
+    <div className="mx-3 mt-5 h-5 w-1/2 bg-black/[0.05]" />
+    <div className="mx-3 mb-3 mt-3 flex gap-1.5">
+      <div className="r-20 h-6 w-24 bg-black/[0.04]" />
+      <div className="r-20 h-6 w-16 bg-black/[0.04]" />
     </div>
-    <div className="aspect-[3/2] bg-black/[0.04] animate-pulse" />
-  </motion.div>
+  </div>
 ));
 
+const GRID = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 items-stretch";
+
 /* ══════════════════════════════════════════
-   FILTER TABS & BARS
+   FILTER TABS & BAR
 ══════════════════════════════════════════ */
 
 type FilterMode = "category" | "tag";
 
 const FilterModeTabs = memo(({ mode, onSwitch }: { mode: FilterMode; onSwitch: (m: FilterMode) => void }) => (
-  <div className="flex gap-1 p-1 bg-black/[0.04] rounded-full w-fit">
+  <div role="group" aria-label="Filter projects by" className="r-14 flex w-fit gap-1 bg-black/[0.05] p-1">
     {(["category", "tag"] as FilterMode[]).map((m) => (
-      <motion.button
+      <button
         key={m}
+        type="button"
+        aria-pressed={mode === m}
         onClick={() => onSwitch(m)}
-        whileTap={{ scale: 0.96 }}
-        className={`px-4 py-1.5 text-[12px] font-medium rounded-full transition-all duration-200 capitalize ${
-          mode === m ? "bg-white text-black shadow-sm" : "text-black/45 hover:text-black"
+        className={`r-12 h-9 px-4 text-[13.5px] font-medium transition-all duration-200 ${
+          mode === m ? "bg-white text-foreground card-shadow" : "text-foreground/55 hover:text-foreground"
         }`}
       >
         {m === "category" ? "Categories" : "Tags"}
-      </motion.button>
+      </button>
     ))}
   </div>
 ));
 
-interface DesktopFilterBarProps {
+interface FilterBarProps {
   items: WPTaxonomyItem[];
   activeSlug: string | null;
+  allLabel: string;
   onSelect: (slug: string | null) => void;
 }
 
-const DesktopFilterBar = memo(({ items, activeSlug, onSelect }: DesktopFilterBarProps) => {
+const pillClass = (active: boolean) =>
+  `r-20 h-9 shrink-0 whitespace-nowrap px-4 text-[13.5px] font-medium transition-all duration-200 ${
+    active
+      ? "bg-kola text-white shadow-[0_8px_20px_-8px_hsl(246_76%_55%/0.7)]"
+      : "bg-white text-foreground/70 card-shadow hover:text-kola"
+  }`;
+
+/* Pills: one sideways-scrolling row on phones, wrapping rows from tablet up */
+const FilterBar = memo(({ items, activeSlug, allLabel, onSelect }: FilterBarProps) => {
   if (!items.length) return null;
   return (
-    <div className="hidden md:flex flex-wrap gap-2">
-      <motion.button
-        onClick={() => onSelect(null)}
-        whileTap={{ scale: 0.95 }}
-        className={`px-4 py-1.5 text-[12px] font-medium border rounded-full transition-all duration-200 whitespace-nowrap ${
-          !activeSlug
-            ? "bg-black text-white border-black"
-            : "text-black/50 border-black/[0.12] hover:border-black/30 hover:text-black"
-        }`}
-      >
+    <div
+      role="group"
+      aria-label={allLabel}
+      className="no-scrollbar -mx-5 flex flex-nowrap gap-2 overflow-x-auto px-5 py-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0"
+    >
+      <button type="button" aria-pressed={!activeSlug} onClick={() => onSelect(null)} className={pillClass(!activeSlug)}>
         All
-      </motion.button>
+      </button>
       {items.map((item) => (
-        <motion.button
+        <button
           key={item.slug}
+          type="button"
+          aria-pressed={activeSlug === item.slug}
           onClick={() => onSelect(item.slug === activeSlug ? null : item.slug)}
-          whileTap={{ scale: 0.95 }}
-          className={`px-4 py-1.5 text-[12px] font-medium border rounded-full transition-all duration-200 whitespace-nowrap ${
-            activeSlug === item.slug
-              ? "bg-black text-white border-black"
-              : "text-black/50 border-black/[0.12] hover:border-black/30 hover:text-black"
-          }`}
+          className={pillClass(activeSlug === item.slug)}
         >
           {item.name}
-        </motion.button>
+        </button>
       ))}
-    </div>
-  );
-});
-
-interface MobileDropdownProps {
-  items: WPTaxonomyItem[];
-  activeSlug: string | null;
-  placeholder: string;
-  onSelect: (slug: string | null) => void;
-}
-
-const MobileDropdown = memo(({ items, activeSlug, placeholder, onSelect }: MobileDropdownProps) => {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
-
-  const syncRect = useCallback(() => {
-    if (triggerRef.current) setTriggerRect(triggerRef.current.getBoundingClientRect());
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    syncRect();
-    window.addEventListener("scroll", syncRect, true);
-    window.addEventListener("resize", syncRect);
-    return () => {
-      window.removeEventListener("scroll", syncRect, true);
-      window.removeEventListener("resize", syncRect);
-    };
-  }, [open, syncRect]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      const t = e.target as Node;
-      const panel = document.getElementById("pd-mobile-panel");
-      if (!triggerRef.current?.contains(t) && !panel?.contains(t)) {
-        setOpen(false);
-      }
-    };
-    const timer = setTimeout(() => document.addEventListener("mousedown", handler), 10);
-    return () => { clearTimeout(timer); document.removeEventListener("mousedown", handler); };
-  }, [open]);
-
-  const activeName = items.find((i) => i.slug === activeSlug)?.name ?? null;
-
-  const panel =
-    open && triggerRect
-      ? createPortal(
-          <AnimatePresence>
-            <motion.div
-              id="pd-mobile-panel"
-              key="pd-panel"
-              initial={{ opacity: 0, y: -6, scaleY: 0.95 }}
-              animate={{ opacity: 1, y: 0, scaleY: 1 }}
-              exit={{ opacity: 0, y: -4, scaleY: 0.97 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                position: "fixed",
-                top: triggerRect.bottom + 6,
-                left: triggerRect.left,
-                width: triggerRect.width,
-                zIndex: 99999,
-                transformOrigin: "top center",
-              }}
-              className="bg-white border border-black/[0.12] rounded-xl shadow-2xl overflow-hidden max-h-[60vh] overflow-y-auto"
-            >
-              <button
-                onClick={() => { onSelect(null); setOpen(false); }}
-                className={`w-full flex items-center justify-between px-4 py-3.5 text-[13px] border-b border-black/[0.07] transition-colors duration-100 ${
-                  !activeSlug
-                    ? "text-black font-semibold bg-black/[0.04]"
-                    : "text-black/55 hover:bg-black/[0.02] hover:text-black"
-                }`}
-              >
-                <span>{placeholder}</span>
-                {!activeSlug && <span className="w-1.5 h-1.5 rounded-full bg-black flex-shrink-0" />}
-              </button>
-
-              {items.map((item, i) => (
-                <button
-                  key={item.slug}
-                  onClick={() => { onSelect(item.slug === activeSlug ? null : item.slug); setOpen(false); }}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 text-[13px] transition-colors duration-100 ${
-                    i < items.length - 1 ? "border-b border-black/[0.05]" : ""
-                  } ${
-                    activeSlug === item.slug
-                      ? "text-black font-semibold bg-black/[0.04]"
-                      : "text-black/55 hover:bg-black/[0.02] hover:text-black"
-                  }`}
-                >
-                  <span>{item.name}</span>
-                  {activeSlug === item.slug && <span className="w-1.5 h-1.5 rounded-full bg-black flex-shrink-0" />}
-                </button>
-              ))}
-            </motion.div>
-          </AnimatePresence>,
-          document.body
-        )
-      : null;
-
-  return (
-    <div className="md:hidden">
-      <motion.button
-        ref={triggerRef}
-        onClick={() => { syncRect(); setOpen((o) => !o); }}
-        whileTap={{ scale: 0.98 }}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 border border-black/[0.15] rounded-lg text-[13px] bg-white shadow-sm"
-      >
-        <span className={activeSlug ? "text-black font-medium" : "text-black/45"}>
-          {activeName ?? placeholder}
-        </span>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          {activeSlug && (
-            <button
-              onClick={(e) => { e.stopPropagation(); onSelect(null); setOpen(false); }}
-              className="text-black/30 hover:text-black/60 transition-colors p-0.5"
-              aria-label="Clear filter"
-            >
-              <X size={12} strokeWidth={2} />
-            </button>
-          )}
-          <motion.span
-            animate={{ rotate: open ? 180 : 0 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ChevronDown size={14} className="text-black/40" />
-          </motion.span>
-        </div>
-      </motion.button>
-
-      {panel}
     </div>
   );
 });
@@ -741,11 +525,16 @@ const ActiveFilterBadge = memo(({ label, onClear }: { label: string; onClear: ()
     animate={{ opacity: 1, scale: 1, y: 0 }}
     exit={{ opacity: 0, scale: 0.9, y: -4 }}
     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-    className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-white text-[11.5px] rounded-full font-medium"
+    className="r-20 inline-flex max-w-full items-center gap-1.5 bg-kola-soft py-1 pl-3 pr-1.5 text-[12.5px] font-medium text-kola"
   >
-    <span>{label}</span>
-    <button onClick={onClear} className="hover:opacity-70 transition-opacity" aria-label="Remove filter">
-      <X size={10} strokeWidth={2} />
+    <span className="truncate">{label}</span>
+    <button
+      type="button"
+      onClick={onClear}
+      className="keep-round flex h-5 w-5 shrink-0 items-center justify-center transition-colors hover:bg-kola hover:text-white"
+      aria-label="Remove filter"
+    >
+      <X size={11} strokeWidth={2.2} />
     </button>
   </motion.div>
 ));
@@ -763,7 +552,8 @@ const ResultsCount = memo(({ total, loading, filterLabel }: {
       key={`${total}-${filterLabel}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="text-[11.5px] text-black/30 tracking-wide"
+      aria-live="polite"
+      className="text-[13px] text-foreground/55"
     >
       {total} {total === 1 ? "project" : "projects"}
       {filterLabel ? ` in "${filterLabel}"` : ""}
@@ -775,21 +565,23 @@ const ResultsCount = memo(({ total, loading, filterLabel }: {
    PAGINATION
 ══════════════════════════════════════════ */
 
-const PaginationBtn = memo(({ onClick, disabled, active, children }: {
-  onClick: () => void; disabled?: boolean; active?: boolean; children: React.ReactNode;
+const PaginationBtn = memo(({ onClick, disabled, active, label, children }: {
+  onClick: () => void; disabled?: boolean; active?: boolean; label?: string; children: React.ReactNode;
 }) => (
-  <motion.button
+  <button
+    type="button"
     onClick={onClick}
     disabled={disabled}
-    whileTap={!disabled ? { scale: 0.9 } : {}}
-    className={`inline-flex items-center justify-center w-9 h-9 text-sm border transition-colors duration-150 ${
+    aria-label={label}
+    aria-current={active ? "page" : undefined}
+    className={`r-12 inline-flex h-10 w-10 items-center justify-center text-[14px] font-medium transition-all duration-150 ${
       active
-        ? "border-black bg-black text-white"
-        : "border-black/10 text-black/60 hover:border-black/30 hover:text-black"
-    } disabled:opacity-30 disabled:cursor-not-allowed`}
+        ? "bg-kola text-white shadow-[0_8px_20px_-8px_hsl(246_76%_55%/0.7)]"
+        : "bg-white text-foreground/70 card-shadow hover:text-kola"
+    } disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-foreground/70`}
   >
     {children}
-  </motion.button>
+  </button>
 ));
 
 const Pagination = memo(({ page, totalPages, onPageChange }: {
@@ -806,28 +598,29 @@ const Pagination = memo(({ page, totalPages, onPageChange }: {
     return pages;
   };
   return (
-    <motion.div
+    <motion.nav
+      aria-label="Project pages"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="mt-16 flex items-center justify-center gap-2"
+      className="mt-10 flex flex-wrap items-center justify-center gap-2 md:mt-14"
     >
-      <PaginationBtn onClick={() => onPageChange(page - 1)} disabled={page === 1}>
-        <ChevronLeft size={14} />
+      <PaginationBtn onClick={() => onPageChange(page - 1)} disabled={page === 1} label="Previous page">
+        <ChevronLeft size={16} />
       </PaginationBtn>
       {getPages().map((p, i) =>
         p === "…" ? (
-          <span key={`e-${i}`} className="w-9 text-center text-black/30 text-sm">…</span>
+          <span key={`e-${i}`} className="w-6 text-center text-[14px] text-foreground/40" aria-hidden="true">…</span>
         ) : (
-          <PaginationBtn key={p} onClick={() => onPageChange(p as number)} active={p === page}>
+          <PaginationBtn key={p} onClick={() => onPageChange(p as number)} active={p === page} label={`Page ${p}`}>
             {p}
           </PaginationBtn>
         )
       )}
-      <PaginationBtn onClick={() => onPageChange(page + 1)} disabled={page === totalPages}>
-        <ChevronRight size={14} />
+      <PaginationBtn onClick={() => onPageChange(page + 1)} disabled={page === totalPages} label="Next page">
+        <ChevronRight size={16} />
       </PaginationBtn>
-    </motion.div>
+    </motion.nav>
   );
 });
 
@@ -842,17 +635,18 @@ const EmptyState = memo(({ filterLabel, onClear }: { filterLabel: string; onClea
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: -8 }}
     transition={{ duration: 0.4 }}
-    className="col-span-full py-24 flex flex-col items-center justify-center gap-4"
+    className="r-20 col-span-full flex flex-col items-center justify-center gap-5 bg-white card-shadow px-6 py-20 text-center"
   >
-    <p className="text-black/30 text-sm tracking-wide">
+    <p className="text-[16px] leading-[26px] text-foreground/65">
       No projects found for{" "}
-      <span className="text-black/60 font-medium">"{filterLabel}"</span>
+      <span className="font-medium text-foreground">"{filterLabel}"</span>
     </p>
     <button
+      type="button"
       onClick={onClear}
-      className="flex items-center gap-1.5 text-xs text-black/40 hover:text-black transition-colors"
+      className="r-14 inline-flex h-11 items-center gap-2 bg-foreground px-5 text-[14px] font-medium text-white transition-colors hover:bg-black"
     >
-      <X size={12} /> Clear filter
+      <X size={14} /> Clear filter
     </button>
   </motion.div>
 ));
@@ -993,8 +787,13 @@ const ProjectDisplay = () => {
 
   const gridKey = `${activeCategorySlug ?? ""}-${activeTagSlug ?? ""}-${page}`;
 
+  const clearActiveFilter = () => {
+    if (activeCategorySlug) handleCategorySelect(null);
+    else handleTagSelect(null);
+  };
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <Helmet>
         <title>Our Work | Kola Communications Project Portfolio</title>
         <meta name="description" content="Kola Communications portfolio — 100+ WordPress, Shopify and custom coded websites for brands in India, UK, USA, UAE and Australia. Plus SEO, AEO and lead gen." />
@@ -1007,88 +806,53 @@ const ProjectDisplay = () => {
         <link rel="canonical" href="https://kolacommunications.com/projects" />
       </Helmet>
       <CustomCursor />
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
 
+      <main>
         {/* ═══════════════ HEADER ═══════════════ */}
-        <section
-          id="projects-display"
-          className="section-container pt-28 pb-0 relative z-10"
-        >
-          <div className="max-w-[1400px] mx-auto px-4 md:px-10">
+        <PageHero
+          chip="Our work"
+          title={
+            <>
+              Projects <Hi>we're proud of.</Hi>
+            </>
+          }
+        />
 
-            <motion.button
-              onClick={() => navigate(-1)}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-10 flex items-center gap-2 text-sm text-black/35 hover:text-black transition-colors"
-            >
-              <ChevronLeft size={14} />
-              Back
-            </motion.button>
-
-            <AnimatedHeading
-              lines={["Projects", "we're proud of."]}
-              className="text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em] max-w-[640px] mb-10 md:mt-4"
-              stagger={0.07}
-              duration={0.7}
-              blur={10}
-            />
-
+        {/* ═══════════════ FILTERS ═══════════════ */}
+        <section id="projects-display" aria-label="Project filters" className="scroll-mt-28 pb-6 md:pb-8">
+          <Container>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-8 space-y-4"
+              className="flex flex-col items-center gap-3"
             >
               {/* Category / Tag Switcher */}
-              <div className="flex items-center justify-between">
-                <FilterModeTabs mode={filterMode} onSwitch={handleModeSwitch} />
+              <FilterModeTabs mode={filterMode} onSwitch={handleModeSwitch} />
+
+              {/* Filter pills */}
+              <div className="w-full min-w-0">
+                {filterMode === "category" ? (
+                  <FilterBar
+                    items={categories}
+                    activeSlug={activeCategorySlug}
+                    allLabel="All categories"
+                    onSelect={handleCategorySelect}
+                  />
+                ) : (
+                  <FilterBar
+                    items={tags}
+                    activeSlug={activeTagSlug}
+                    allLabel="All tags"
+                    onSelect={handleTagSelect}
+                  />
+                )}
               </div>
 
-              {/* Desktop Filter Pills */}
-              {filterMode === "category" ? (
-                <DesktopFilterBar
-                  items={categories}
-                  activeSlug={activeCategorySlug}
-                  onSelect={handleCategorySelect}
-                />
-              ) : (
-                <DesktopFilterBar
-                  items={tags}
-                  activeSlug={activeTagSlug}
-                  onSelect={handleTagSelect}
-                />
-              )}
-
-              {/* Mobile Filter Dropdown */}
-              {filterMode === "category" ? (
-                <MobileDropdown
-                  items={categories}
-                  activeSlug={activeCategorySlug}
-                  placeholder="All categories"
-                  onSelect={handleCategorySelect}
-                />
-              ) : (
-                <MobileDropdown
-                  items={tags}
-                  activeSlug={activeTagSlug}
-                  placeholder="All tags"
-                  onSelect={handleTagSelect}
-                />
-              )}
-
-              <div className="flex items-center gap-3 min-h-[24px]">
+              <div className="flex min-h-[28px] max-w-full flex-wrap items-center justify-center gap-3">
                 <AnimatePresence>
                   {activeFilterLabel && (
-                    <ActiveFilterBadge
-                      label={activeFilterLabel}
-                      onClear={() => {
-                        if (activeCategorySlug) handleCategorySelect(null);
-                        else handleTagSelect(null);
-                      }}
-                    />
+                    <ActiveFilterBadge label={activeFilterLabel} onClear={clearActiveFilter} />
                   )}
                 </AnimatePresence>
                 <ResultsCount
@@ -1098,12 +862,12 @@ const ProjectDisplay = () => {
                 />
               </div>
             </motion.div>
-          </div>
+          </Container>
         </section>
 
         {/* ═══════════════ GRID ═══════════════ */}
-        <section className="section-container pt-2 pb-28 relative z-10">
-          <div className="max-w-[1400px] mx-auto px-4 md:px-10">
+        <section aria-label="Projects" className="pb-10 md:pb-14">
+          <Container>
             <AnimatePresence mode="wait">
               <motion.div
                 key={gridKey}
@@ -1111,26 +875,22 @@ const ProjectDisplay = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col gap-4"
               >
                 {loading ? (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <div className={GRID} aria-busy="true" aria-label="Loading projects">
                     {Array.from({ length: PER_PAGE }).map((_, i) => (
                       <SkeletonCard key={i} index={i} />
                     ))}
                   </div>
                 ) : projects.length === 0 && (activeCategorySlug || activeTagSlug) ? (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <div className={GRID}>
                     <EmptyState
                       filterLabel={activeFilterLabel ?? "selected filter"}
-                      onClear={() => {
-                        if (activeCategorySlug) handleCategorySelect(null);
-                        else handleTagSelect(null);
-                      }}
+                      onClear={clearActiveFilter}
                     />
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+                  <div className={GRID}>
                     {projects.map((project, i) => (
                       <ProjectCardSubgrid
                         key={project.slug}
@@ -1146,11 +906,13 @@ const ProjectDisplay = () => {
             </AnimatePresence>
 
             <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
-          </div>
+          </Container>
         </section>
-      </div>
 
-      <CTAFooter />
+        <ProjectCTA />
+      </main>
+
+      <CTAFooter hideHeading />
     </div>
   );
 };

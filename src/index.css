@@ -145,14 +145,7 @@
   50% { transform: translateY(-10px); }
 }
 
-/* ── Design: square corners everywhere ──────────────────────────
-   Overrides every Tailwind rounded-* class and inline borderRadius.
-   Add the "keep-round" class to anything that must stay circular
-   (e.g. people's photos). */
-*, *::before, *::after {
-  border-radius: 0 !important;
-}
-
+/* Always-circular helper (avatars, dots, round buttons). */
 .keep-round {
   border-radius: 9999px !important;
 }
@@ -161,9 +154,8 @@
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Homepage runs on a light grey page; white cards and the near-black
-   bands sit on top of it. Scoped so other pages keep their off-white. */
-.home-grey {
+/* Site theme: light grey page, white cards, near-black panels, one indigo accent. */
+body {
   --background: 0 0% 94%;
   --foreground: 240 10% 8%;
   --border: 0 0% 86%;
@@ -175,8 +167,8 @@
   font-family: "Inter", sans-serif;
   color: hsl(var(--foreground));
 }
-/* Homepage headings: Inter Tight, medium weight, tight tracking */
-.home-grey h1, .home-grey h2, .home-grey h3, .home-grey h4, .home-grey .font-display {
+/* Headings: Inter Tight, medium weight, tight tracking */
+body h1, body h2, body h3, body h4, body .font-display {
   font-family: "Inter Tight", "Inter", sans-serif;
 }
 .text-kola { color: hsl(var(--kola)); }

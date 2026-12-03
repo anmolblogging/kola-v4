@@ -1,19 +1,11 @@
 import { useState, useEffect, useCallback, useRef, memo } from "react";
-import { createPortal } from "react-dom";
 import { useSearchParams, useNavigate, useParams, useLocation, Link } from "react-router-dom";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import AnimatedHeading from "@/components/AnimatedHeading";
+import { Arrow, CtaPanel, Hi, PageHero, Section, btn } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
@@ -388,109 +380,86 @@ interface BlogCardProps {
 }
 
 const BlogCard = memo(({ post, index, onCategoryClick }: BlogCardProps) => {
-  const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
-    <div className="h-full block">
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 28 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ delay: index * 0.07, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="group overflow-hidden rounded-xl border border-black/10 bg-white h-full flex flex-col transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:border-black/20"
-      >
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: (index % 3) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="h-full"
+    >
+      <article className="r-20 group relative flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]">
         {/* Image */}
-        <Link to={`/${post.slug}`} className="relative overflow-hidden aspect-[16/10] bg-black/[0.03] block">
-          <motion.img
+        <div className="r-14 relative aspect-[16/10] overflow-hidden bg-[#e6e6e8]">
+          <img
             src={post.img}
             alt={post.imgAlt}
-            className="w-full h-full object-cover"
-            animate={{ scale: hovered ? 1.05 : 1 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
           />
-          <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100 shadow-sm">
-            <ArrowUpRight size={13} className="text-black" />
-          </div>
-        </Link>
+        </div>
 
         {/* Content */}
-        <div className="p-6 flex flex-col flex-1 justify-between">
-          <div>
-            {post.categories.length > 0 && (
-              <div className="flex gap-1.5 flex-wrap mb-3">
-                {post.categories.map((cat) => (
-                  <button key={`cat-${cat.slug || cat.name}`}
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onCategoryClick(cat);
-                    }}
-                    className="text-[10.5px] px-2.5 py-0.5 rounded-full border border-black/10 text-black/45 tracking-wide bg-black/[0.02] hover:border-black/30 hover:text-black transition-colors cursor-pointer"
-                  >
-                    {cat.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <Link to={`/${post.slug}`} className="block">
-              <h3 className={`text-[17px] font-semibold leading-snug tracking-[-0.02em] mb-2.5 transition-colors duration-200 line-clamp-2 ${hovered ? "text-black/65" : "text-black"}`}>
-                {post.title}
-              </h3>
+        <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+          <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-foreground/55">
+            {post.categories.map((cat) => (
+              <button
+                key={`cat-${cat.slug || cat.name}`}
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onCategoryClick(cat);
+                }}
+                className="r-20 relative z-10 max-w-[60%] truncate bg-kola-soft px-2.5 py-1 font-medium text-kola transition-colors hover:bg-kola hover:text-white"
+              >
+                {cat.name}
+              </button>
+            ))}
+            <time dateTime={post.date} className="shrink-0">
+              {post.formattedDate}
+            </time>
+          </div>
+          <h3 className="mt-3 font-display text-[20px] font-medium leading-[1.25] tracking-[-0.025em] line-clamp-3">
+            {/* Stretched link: the whole card opens the article */}
+            <Link to={`/${post.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+              {post.title}
             </Link>
-            {post.excerpt && (
-              <p className="text-[13px] text-black/50 leading-relaxed line-clamp-2 mb-4">
-                {post.excerpt}
-              </p>
-            )}
-          </div>
-
-          <div className="pt-3 border-t border-black/[0.06] text-[11.5px] text-black/35 mt-auto">
-            <span>{post.formattedDate}</span>
-          </div>
+          </h3>
+          {post.excerpt && (
+            <p className="mt-2.5 text-[14px] leading-[22px] text-foreground/60 line-clamp-2">{post.excerpt}</p>
+          )}
+          <span
+            aria-hidden="true"
+            className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-foreground/70 transition-colors group-hover:text-kola"
+          >
+            Read article
+            <Arrow />
+          </span>
         </div>
-      </motion.div>
-    </div>
+      </article>
+    </motion.div>
   );
 });
 
-interface BlogCardRowProps {
-  pair: NormalizedPost[];
-  rowIndex: number;
-  onCategoryClick: (item: PostTaxonomyItem) => void;
-}
-
-const BlogCardRow = memo(({ pair, rowIndex, onCategoryClick }: BlogCardRowProps) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {pair.map((post, i) => (
-      <BlogCard key={post.slug} post={post} index={rowIndex * 2 + i}
-        onCategoryClick={onCategoryClick}
-      />
-    ))}
-  </div>
-));
+const GRID = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5";
 
 const SkeletonCard = memo(({ index }: { index: number }) => (
-  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
     transition={{ delay: index * 0.05, duration: 0.3 }}
-    className="border border-black/10 rounded-xl overflow-hidden bg-white flex flex-col">
-    <div className="p-5 border-b border-black/10 space-y-2">
-      <div className="h-4 bg-black/[0.06] rounded-sm w-3/4 animate-pulse" />
-      <div className="flex gap-2">
-        <div className="h-3.5 bg-black/[0.04] rounded-sm w-16 animate-pulse" />
-        <div className="h-3.5 bg-black/[0.04] rounded-sm w-12 animate-pulse" />
-      </div>
-    </div>
-    <div className="aspect-[16/9] bg-black/[0.04] animate-pulse" />
-    <div className="p-3 border-t border-black/10 flex justify-between">
-      <div className="h-3 bg-black/[0.04] rounded-sm w-16 animate-pulse" />
-      <div className="h-3 bg-black/[0.04] rounded-sm w-16 animate-pulse" />
-    </div>
+    className="r-20 animate-pulse bg-white p-2.5"
+    aria-hidden="true"
+  >
+    <div className="r-14 aspect-[16/10] bg-black/[0.05]" />
+    <div className="mx-2.5 mt-5 h-4 w-28 bg-black/[0.05]" />
+    <div className="mx-2.5 mt-3 h-6 w-5/6 bg-black/[0.05]" />
+    <div className="mx-2.5 mt-2 h-6 w-2/3 bg-black/[0.05]" />
+    <div className="mx-2.5 mt-6 mb-3 h-4 w-24 bg-black/[0.05]" />
   </motion.div>
 ));
 
@@ -501,16 +470,19 @@ const SkeletonCard = memo(({ index }: { index: number }) => (
 type FilterMode = "category" | "tag";
 
 const FilterModeTabs = memo(({ mode, onSwitch }: { mode: FilterMode; onSwitch: (m: FilterMode) => void }) => (
-  <div className="flex gap-1 p-1 bg-black/[0.04] rounded-full w-fit">
+  <div role="group" aria-label="Filter by" className="r-14 flex w-fit gap-1 bg-white p-1 card-shadow">
     {(["category", "tag"] as FilterMode[]).map((m) => (
-      <motion.button key={m}
+      <button
+        key={m}
+        type="button"
+        aria-pressed={mode === m}
         onClick={() => onSwitch(m)}
-        whileTap={{ scale: 0.96 }}
-        className={`px-4 py-1.5 text-[12px] font-medium rounded-full transition-all duration-200 capitalize ${
-          mode === m ? "bg-white text-black shadow-sm" : "text-black/45 hover:text-black"
-        }`}>
+        className={`r-12 h-9 px-4 text-[14px] font-medium transition-colors duration-200 ${
+          mode === m ? "bg-foreground text-white" : "text-foreground/60 hover:text-foreground"
+        }`}
+      >
         {m === "category" ? "Categories" : "Tags"}
-      </motion.button>
+      </button>
     ))}
   </div>
 ));
@@ -522,163 +494,53 @@ interface TaxonomyFilterBarProps {
   onSelect: (item: WPTaxonomyItem | null) => void;
 }
 
-const DesktopFilterBar = memo(({ items, activeId, activeSlug, onSelect }: TaxonomyFilterBarProps) => {
+const pill = (active: boolean) =>
+  `r-20 inline-flex h-9 shrink-0 items-center whitespace-nowrap px-4 text-[14px] font-medium transition-colors duration-200 ${
+    active ? "bg-kola text-white" : "bg-white text-foreground/70 card-shadow hover:text-kola"
+  }`;
+
+/* One row of pills: scrolls sideways on phones, wraps on larger screens */
+const FilterBar = memo(({ items, activeId, activeSlug, onSelect }: TaxonomyFilterBarProps) => {
   if (!items.length) return null;
   return (
-    <div className="hidden md:flex flex-wrap gap-2">
-      <motion.button onClick={() => onSelect(null)} whileTap={{ scale: 0.95 }}
-        className={`px-4 py-1.5 text-[12px] font-medium border rounded-full transition-all duration-200 whitespace-nowrap ${(!activeId && !activeSlug) ? "bg-black text-white border-black" : "text-black/50 border-black/[0.12] hover:border-black/30 hover:text-black"}`}>
+    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+      <button type="button" aria-pressed={!activeId && !activeSlug} onClick={() => onSelect(null)} className={pill(!activeId && !activeSlug)}>
         All
-      </motion.button>
+      </button>
       {items.map((item) => {
-        const isActive = (activeId && item.id === activeId) || (activeSlug && item.slug.toLowerCase() === activeSlug.toLowerCase());
+        const isActive = !!((activeId && item.id === activeId) || (activeSlug && item.slug.toLowerCase() === activeSlug.toLowerCase()));
         return (
-          <motion.button key={item.id}
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={isActive}
             onClick={() => onSelect(isActive ? null : item)}
-            whileTap={{ scale: 0.95 }}
-            className={`px-4 py-1.5 text-[12px] font-medium border rounded-full transition-all duration-200 whitespace-nowrap ${isActive ? "bg-black text-white border-black" : "text-black/50 border-black/[0.12] hover:border-black/30 hover:text-black"}`}>
+            className={pill(isActive)}
+          >
             {item.name}
-          </motion.button>
+          </button>
         );
       })}
     </div>
   );
 });
 
-interface MobileDropdownProps {
-  items: WPTaxonomyItem[];
-  activeId: number | null;
-  activeSlug: string | null;
-  placeholder: string;
-  onSelect: (item: WPTaxonomyItem | null) => void;
-}
-
-const MobileDropdown = memo(({ items, activeId, activeSlug, placeholder, onSelect }: MobileDropdownProps) => {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
-
-  const syncRect = useCallback(() => {
-    if (triggerRef.current) setTriggerRect(triggerRef.current.getBoundingClientRect());
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    syncRect();
-    window.addEventListener("scroll", syncRect, true);
-    window.addEventListener("resize", syncRect);
-    return () => { window.removeEventListener("scroll", syncRect, true); window.removeEventListener("resize", syncRect); };
-  }, [open, syncRect]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      const t = e.target as Node;
-      const panel = document.getElementById("bd-mobile-panel");
-      if (!triggerRef.current?.contains(t) && !panel?.contains(t)) setOpen(false);
-    };
-    const timer = setTimeout(() => document.addEventListener("mousedown", handler), 10);
-    return () => { clearTimeout(timer); document.removeEventListener("mousedown", handler); };
-  }, [open]);
-
-  const activeItem = items.find((i) => (activeId && i.id === activeId) || (activeSlug && i.slug.toLowerCase() === activeSlug.toLowerCase()));
-
-  const panel =
-    open && triggerRect
-      ? createPortal(
-          <AnimatePresence>
-            <motion.div
-              id="bd-mobile-panel"
-              key="bd-panel"
-              initial={{ opacity: 0, y: -6, scaleY: 0.95 }}
-              animate={{ opacity: 1, y: 0, scaleY: 1 }}
-              exit={{ opacity: 0, y: -4, scaleY: 0.97 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                position: "fixed",
-                top: triggerRect.bottom + 6,
-                left: triggerRect.left,
-                width: triggerRect.width,
-                zIndex: 99999,
-                transformOrigin: "top center",
-              }}
-              className="bg-white border border-black/[0.12] rounded-xl shadow-2xl overflow-hidden max-h-[60vh] overflow-y-auto"
-            >
-              <button
-                onClick={() => { onSelect(null); setOpen(false); }}
-                className={`w-full flex items-center justify-between px-4 py-3.5 text-[13px] border-b border-black/[0.07] transition-colors duration-100 ${
-                  !activeItem
-                    ? "text-black font-semibold bg-black/[0.04]"
-                    : "text-black/55 hover:bg-black/[0.02] hover:text-black"
-                }`}
-              >
-                <span>{placeholder}</span>
-                {!activeItem && <span className="w-1.5 h-1.5 rounded-full bg-black flex-shrink-0" />}
-              </button>
-
-              {items.map((item, i) => {
-                const isSelected = activeItem?.id === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => { onSelect(isSelected ? null : item); setOpen(false); }}
-                    className={`w-full flex items-center justify-between px-4 py-3.5 text-[13px] transition-colors duration-100 ${
-                      i < items.length - 1 ? "border-b border-black/[0.05]" : ""
-                    } ${
-                      isSelected
-                        ? "text-black font-semibold bg-black/[0.04]"
-                        : "text-black/55 hover:bg-black/[0.02] hover:text-black"
-                    }`}
-                  >
-                    <span>{item.name}</span>
-                    {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-black flex-shrink-0" />}
-                  </button>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>,
-          document.body
-        )
-      : null;
-
-  return (
-    <div className="md:hidden">
-      <motion.button
-        ref={triggerRef}
-        onClick={() => { syncRect(); setOpen((o) => !o); }}
-        whileTap={{ scale: 0.98 }}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 border border-black/[0.15] rounded-lg text-[13px] bg-white shadow-sm"
-      >
-        <span className={activeItem ? "text-black font-medium" : "text-black/45"}>
-          {activeItem?.name ?? placeholder}
-        </span>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          {activeItem && (
-            <button
-              onClick={(e) => { e.stopPropagation(); onSelect(null); setOpen(false); }}
-              className="text-black/30 hover:text-black/60 transition-colors p-0.5"
-              aria-label="Clear filter"
-            >
-              <X size={12} strokeWidth={2} />
-            </button>
-          )}
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-            <ChevronDown size={14} className="text-black/40" />
-          </motion.span>
-        </div>
-      </motion.button>
-      {panel}
-    </div>
-  );
-});
-
 const ActiveFilterBadge = memo(({ name, onClear }: { name: string; onClear: () => void }) => (
-  <motion.div initial={{ opacity: 0, scale: 0.9, y: -4 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-    exit={{ opacity: 0, scale: 0.9, y: -4 }} transition={{ duration: 0.2 }}
-    className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-white text-[11.5px] rounded-full font-medium">
-    <span>{name}</span>
-    <button onClick={onClear} className="hover:opacity-70 transition-opacity" aria-label="Remove filter">
-      <X size={10} strokeWidth={2} />
+  <motion.div
+    initial={{ opacity: 0, scale: 0.9, y: -4 }}
+    animate={{ opacity: 1, scale: 1, y: 0 }}
+    exit={{ opacity: 0, scale: 0.9, y: -4 }}
+    transition={{ duration: 0.2 }}
+    className="r-20 inline-flex max-w-full items-center gap-1.5 bg-kola-soft py-1 pl-3 pr-1.5 text-[13px] font-medium text-kola"
+  >
+    <span className="truncate">{name}</span>
+    <button
+      type="button"
+      onClick={onClear}
+      className="keep-round flex h-5 w-5 shrink-0 items-center justify-center transition-colors hover:bg-kola hover:text-white"
+      aria-label="Remove filter"
+    >
+      <X size={12} strokeWidth={2} />
     </button>
   </motion.div>
 ));
@@ -689,22 +551,28 @@ const ResultsCount = memo(({ total, loading, label }: {
   if (loading) return null;
   return (
     <motion.p key={`${total}-${label}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-      className="text-[11.5px] text-black/30 tracking-wide">
+      className="text-[13px] text-foreground/55">
       {total} {total === 1 ? "article" : "articles"}
       {label ? ` in "${label}"` : ""}
     </motion.p>
   );
 });
 
-const PaginationBtn = memo(({ onClick, disabled, active, children }: {
-  onClick: () => void; disabled?: boolean; active?: boolean; children: React.ReactNode;
+const PaginationBtn = memo(({ onClick, disabled, active, label, children }: {
+  onClick: () => void; disabled?: boolean; active?: boolean; label?: string; children: React.ReactNode;
 }) => (
-  <motion.button onClick={onClick} disabled={disabled} whileTap={!disabled ? { scale: 0.9 } : {}}
-    className={`inline-flex items-center justify-center w-9 h-9 text-sm border transition-colors duration-150 ${
-      active ? "border-black bg-black text-white" : "border-black/10 text-black/60 hover:border-black/30 hover:text-black"
-    } disabled:opacity-30 disabled:cursor-not-allowed`}>
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    aria-label={label}
+    aria-current={active ? "page" : undefined}
+    className={`r-12 inline-flex h-10 min-w-10 items-center justify-center px-2 text-[14px] font-medium transition-colors duration-150 ${
+      active ? "bg-foreground text-white" : "bg-white text-foreground/70 card-shadow hover:text-kola"
+    } disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-foreground/70`}
+  >
     {children}
-  </motion.button>
+  </button>
 ));
 
 const Pagination = memo(({ page, totalPages, onPageChange }: {
@@ -721,32 +589,45 @@ const Pagination = memo(({ page, totalPages, onPageChange }: {
     return pages;
   };
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }} className="mt-16 flex items-center justify-center gap-2">
-      <PaginationBtn onClick={() => onPageChange(page - 1)} disabled={page === 1}>
-        <ChevronLeft size={14} />
+    <motion.nav
+      aria-label="Pagination"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="mt-10 flex flex-wrap items-center justify-center gap-1.5 md:mt-14 md:gap-2"
+    >
+      <PaginationBtn onClick={() => onPageChange(page - 1)} disabled={page === 1} label="Previous page">
+        <ChevronLeft size={16} />
       </PaginationBtn>
       {getPages().map((p, i) =>
         p === "…" ? (
-          <span key={`e-${i}`} className="w-9 text-center text-black/30 text-sm">…</span>
+          <span key={`e-${i}`} className="w-6 text-center text-[14px] text-foreground/40">…</span>
         ) : (
-          <PaginationBtn key={p} onClick={() => onPageChange(p as number)} active={p === page}>
+          <PaginationBtn key={p} onClick={() => onPageChange(p as number)} active={p === page} label={`Page ${p}`}>
             {p}
           </PaginationBtn>
         )
       )}
-      <PaginationBtn onClick={() => onPageChange(page + 1)} disabled={page === totalPages}>
-        <ChevronRight size={14} />
+      <PaginationBtn onClick={() => onPageChange(page + 1)} disabled={page === totalPages} label="Next page">
+        <ChevronRight size={16} />
       </PaginationBtn>
-    </motion.div>
+    </motion.nav>
   );
 });
 
 const EmptyState = memo(({ label, onClear }: { label: string; onClear: () => void }) => (
-  <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-    className="col-span-full py-24 flex flex-col items-center justify-center gap-4">
-    <p className="text-black/30 text-sm tracking-wide">No articles in <span className="text-black/60 font-medium">"{label}"</span></p>
-    <button onClick={onClear} className="flex items-center gap-1.5 text-xs text-black/40 hover:text-black transition-colors"><X size={12} /> Clear filter</button>
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0 }}
+    className="r-20 flex flex-col items-center justify-center gap-5 bg-white px-6 py-20 text-center card-shadow"
+  >
+    <p className="text-[16px] text-foreground/65">
+      No articles in <span className="font-medium text-foreground">"{label}"</span>
+    </p>
+    <button type="button" onClick={onClear} className={btn.dark}>
+      <X size={16} /> Clear filter
+    </button>
   </motion.div>
 ));
 
@@ -925,13 +806,10 @@ const BlogDisplay = () => {
 
   const gridKey = `${filterMode}-${activeCategoryId ?? activeCategorySlug ?? "all"}-${activeTagId ?? activeTagSlug ?? "all"}-${page}`;
 
-  const postRows = Array.from(
-    { length: Math.ceil(posts.length / 2) },
-    (_, i) => posts.slice(i * 2, i * 2 + 2)
-  );
+  const clearFilter = () => (filterMode === "tag" ? handleTagSelect(null) : handleCategorySelect(null));
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Helmet>
         <title>Digital Marketing Insights | Kola Communications Blog</title>
         <meta name="description" content="Kola Communications blog covers website development, SEO, AEO, WordPress, Shopify, social media, content writing and AI tools for businesses growing online." />
@@ -939,113 +817,89 @@ const BlogDisplay = () => {
         <link rel="canonical" href="https://kolacommunications.com/blogs" />
       </Helmet>
       <CustomCursor />
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
 
-        {/* ═══════ HEADER ═══════ */}
-        <section id="blog-display" className="section-container pt-28 pb-0 relative z-10">
-          <div className="max-w-[1400px] mx-auto px-4 md:px-10">
-            <motion.button onClick={() => navigate(-1)}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-10 flex items-center gap-2 text-sm text-black/35 hover:text-black transition-colors">
-              <ChevronLeft size={14} /> Back
-            </motion.button>
+      {/* ═══════ HEADER ═══════ */}
+      <PageHero
+        chip="Blog"
+        title={
+          <>
+            Articles & <Hi>design insights.</Hi>
+          </>
+        }
+      />
 
-            <AnimatedHeading lines={["Articles &", "design insights."]}
-              className="text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em] max-w-[640px] mb-10 md:mt-4"
-              stagger={0.07} duration={0.7} blur={10} />
+      {/* ═══════ FILTERS + GRID ═══════ */}
+      <Section id="blog-display" label="Articles" className="scroll-mt-24 !pt-0">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6 flex flex-col gap-4 md:mb-8"
+        >
+          <FilterModeTabs mode={filterMode} onSwitch={handleFilterModeSwitch} />
 
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.18, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-8 space-y-4">
+          {filterMode === "category" ? (
+            <FilterBar
+              items={categories}
+              activeId={activeCategoryId}
+              activeSlug={activeCategorySlug}
+              onSelect={handleCategorySelect}
+            />
+          ) : (
+            <FilterBar
+              items={tags}
+              activeId={activeTagId}
+              activeSlug={activeTagSlug}
+              onSelect={handleTagSelect}
+            />
+          )}
 
-              <div className="flex items-center justify-between">
-                <FilterModeTabs mode={filterMode} onSwitch={handleFilterModeSwitch} />
-              </div>
-
-              {/* Desktop filter bar */}
-              {filterMode === "category" ? (
-                <DesktopFilterBar
-                  items={categories}
-                  activeId={activeCategoryId}
-                  activeSlug={activeCategorySlug}
-                  onSelect={handleCategorySelect}
-                />
-              ) : (
-                <DesktopFilterBar
-                  items={tags}
-                  activeId={activeTagId}
-                  activeSlug={activeTagSlug}
-                  onSelect={handleTagSelect}
-                />
-              )}
-
-              {/* Mobile dropdown */}
-              {filterMode === "category" ? (
-                <MobileDropdown
-                  items={categories}
-                  activeId={activeCategoryId}
-                  activeSlug={activeCategorySlug}
-                  placeholder="All categories"
-                  onSelect={handleCategorySelect}
-                />
-              ) : (
-                <MobileDropdown
-                  items={tags}
-                  activeId={activeTagId}
-                  activeSlug={activeTagSlug}
-                  placeholder="All tags"
-                  onSelect={handleTagSelect}
-                />
-              )}
-
-              {/* Active badge + count */}
-              <div className="flex items-center gap-3 min-h-[24px]">
-                <AnimatePresence>
-                  {activeFilterLabel && (
-                    <ActiveFilterBadge
-                      name={activeFilterLabel}
-                      onClear={() => filterMode === "tag" ? handleTagSelect(null) : handleCategorySelect(null)}
-                    />
-                  )}
-                </AnimatePresence>
-                <ResultsCount total={totalItems} loading={loading} label={activeFilterLabel} />
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ═══════ GRID ═══════ */}
-        <section className="section-container pt-2 pb-28 relative z-10">
-          <div className="max-w-[1400px] mx-auto px-4 md:px-10">
-            <AnimatePresence mode="wait">
-              <motion.div key={gridKey}
-                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}
-                className="flex flex-col gap-4">
-                {loading ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {Array.from({ length: PER_PAGE }).map((_, i) => <SkeletonCard key={i} index={i} />)}
-                  </div>
-                ) : posts.length === 0 && activeFilterLabel ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <EmptyState label={activeFilterLabel} onClear={() => filterMode === "tag" ? handleTagSelect(null) : handleCategorySelect(null)} />
-                  </div>
-                ) : (
-                  postRows.map((pair, rowIdx) => (
-                    <BlogCardRow key={rowIdx} pair={pair} rowIndex={rowIdx}
-                      onCategoryClick={handleCardCategoryClick}
-                    />
-                  ))
-                )}
-              </motion.div>
+          {/* Active badge + count */}
+          <div className="flex min-h-[28px] flex-wrap items-center gap-3" aria-live="polite">
+            <AnimatePresence>
+              {activeFilterLabel && <ActiveFilterBadge name={activeFilterLabel} onClear={clearFilter} />}
             </AnimatePresence>
-            <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
+            <ResultsCount total={totalItems} loading={loading} label={activeFilterLabel} />
           </div>
-        </section>
-      </div>
-      <CTAFooter />
+        </motion.div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={gridKey}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+          >
+            {loading ? (
+              <div className={GRID} aria-busy="true">
+                {Array.from({ length: PER_PAGE }).map((_, i) => <SkeletonCard key={i} index={i} />)}
+              </div>
+            ) : posts.length === 0 && activeFilterLabel ? (
+              <EmptyState label={activeFilterLabel} onClear={clearFilter} />
+            ) : (
+              <div className={GRID}>
+                {posts.map((post, i) => (
+                  <BlogCard key={post.slug} post={post} index={i} onCategoryClick={handleCardCategoryClick} />
+                ))}
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+        <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
+      </Section>
+
+      <CtaPanel
+        title="Let's build something worth finding."
+        text="Tell us about your business, your goals and your timeline. We'll come back with a clear plan, not a sales pitch."
+      >
+        <Link to="/contact" className={btn.light}>
+          Start your project
+          <Arrow />
+        </Link>
+      </CtaPanel>
+
+      <CTAFooter hideHeading />
     </div>
   );
 };

@@ -1,17 +1,11 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect, useState, useRef, memo } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-} from "framer-motion";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import ColumnGuides from "@/components/ColumnGuides";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import SectionDivider from "@/components/SectionDivider";
 import ContactForm from "@/components/ContactForm";
+import { Arrow, Container, CtaPanel, H2, Reveal, Section, btn } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
@@ -242,71 +236,6 @@ const useBlogSEO = (post: WPPost | null, img: string, plainDesc: string) => {
 };
 
 /* ══════════════════════════════════════════
-   UI PRIMITIVES
-══════════════════════════════════════════ */
-const FadeUp = memo(({ children, delay = 0, className = "" }: {
-  children: React.ReactNode; delay?: number; className?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 22 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-});
-const LineReveal = memo(({ children, delay = 0, className = "" }: {
-  children: React.ReactNode; delay?: number; className?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  return (
-    <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div initial={{ y: "100%" }} animate={inView ? { y: 0 } : {}}
-        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-});
-
-/* ══════════════════════════════════════════
-   DRAG CAROUSEL
-══════════════════════════════════════════ */
-const DragCarousel = memo(({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [dragLeft, setDragLeft] = useState(-800);
-  useEffect(() => {
-    const measure = () => {
-      if (!trackRef.current || !containerRef.current) return;
-      const overflow = trackRef.current.scrollWidth - containerRef.current.offsetWidth;
-      setDragLeft(overflow > 0 ? -overflow : 0);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (containerRef.current) ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, [children]);
-  return (
-    <div ref={containerRef} className={className} style={{ overflow: "hidden", marginLeft: "-1rem", marginRight: "-1rem" }}>
-      <motion.div ref={trackRef} drag="x"
-        dragConstraints={{ left: dragLeft, right: 0 }}
-        dragElastic={0.08} dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-        style={{ display: "flex", gap: "12px", paddingLeft: "1rem", paddingRight: "1rem", width: "max-content", cursor: "grab" }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-});
-
-/* ══════════════════════════════════════════
    READING PROGRESS BAR
 ══════════════════════════════════════════ */
 const ReadingProgressBar = () => {
@@ -321,149 +250,142 @@ const ReadingProgressBar = () => {
     return () => window.removeEventListener("scroll", update);
   }, []);
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-black/[0.05]">
-      <div className="h-full bg-black transition-[width] duration-100" style={{ width: `${progress}%` }} />
+    <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-black/[0.05]" aria-hidden="true">
+      <div className="h-full bg-kola transition-[width] duration-100" style={{ width: `${progress}%` }} />
     </div>
   );
 };
 
 /* ══════════════════════════════════════════
-   INLINE CTA
-══════════════════════════════════════════ */
-const InlineCTA = memo(({ onOpenContact }: { onOpenContact: () => void }) => (
-  <FadeUp delay={0.05}>
-    {/* <div className="mt-16 pt-10 border-t border-black/[0.06]">
-      <p className="text-[10px] tracking-[0.22em] uppercase text-black/28 font-semibold mb-5">
-        Start a project
-      </p>
-      <p className="text-[21px] font-semibold tracking-[-0.03em] text-black leading-[1.18] mb-7 max-w-[300px]">
-        Let's build something that works for you.
-      </p>
-      <motion.button onClick={onOpenContact}
-        initial="rest" whileHover="hover" animate="rest"
-        className="group relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-[13px] font-medium leading-none">
-        <span className="relative z-10">Start a Project</span>
-        <motion.span variants={{ rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } }} transition={{ duration: 0.18 }} className="relative z-10">
-          <ArrowUpRight size={13} strokeWidth={1.8} />
-        </motion.span>
-        <motion.span
-          variants={{ rest: { x: "-110%", opacity: 0 }, hover: { x: "210%", opacity: 0.12 } }}
-          transition={{ duration: 0.45 }}
-          className="absolute inset-0 bg-white skew-x-12 pointer-events-none" />
-      </motion.button>
-    </div> */}
-        <div className="rounded-[22px] pt-10 mt-16 bg-black text-white p-6 md:p-8">
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="text-2xl font-semibold mb-3">
-                   Start a project
-                </h3>
-                <p className="text-sm text-white/70">
-                  Let's build something that works for you.
-                </p>
-              </div>
-            </div>
-
-            {/*  BUTTON BELOW  */}
-            <div className="flex justify-center mt-8">
-              <motion.button onClick={onOpenContact}
-        initial="rest" whileHover="hover" animate="rest"
-        className="group bg-white  relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-[13px] font-medium leading-none">
-        <span className="relative text-black z-10">Start a Project</span>
-        <motion.span variants={{ rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } }} transition={{ duration: 0.18 }} className="relative text-black z-10">
-          <ArrowUpRight size={13} strokeWidth={1.8} />
-        </motion.span>
-        <motion.span
-          variants={{ rest: { x: "-110%", opacity: 0 }, hover: { x: "210%", opacity: 0.12 } }}
-          transition={{ duration: 0.45 }}
-          className="absolute inset-0 bg-white skew-x-12 pointer-events-none" />
-      </motion.button>
-            </div>
-          </div>
-  </FadeUp>
-));
-
-/* ══════════════════════════════════════════
    LOADING SKELETON
 ══════════════════════════════════════════ */
 const BlogPageSkeleton = () => (
-  <div className="min-h-screen bg-white animate-pulse">
-    <div className="max-w-[1400px] mx-auto px-4 md:px-10 pt-24 pb-28">
-      <div className="h-4 w-12 bg-black/[0.06] rounded mb-10" />
-      <div className="w-full h-[480px] bg-black/[0.05] rounded-[20px] mb-10" />
-      <div className="flex gap-2 mb-5">
-        {[80, 100, 70, 90].map((w, i) => <div key={i} className="h-5 bg-black/[0.04] rounded-full" style={{ width: w }} />)}
+  <div className="min-h-screen animate-pulse" aria-busy="true">
+    <Container className="pt-36 md:pt-44 pb-20">
+      <div className="mx-auto flex max-w-[860px] flex-col items-center">
+        <div className="r-20 h-7 w-28 bg-black/[0.06]" />
+        <div className="r-12 mt-6 h-10 w-full bg-black/[0.06] md:h-14" />
+        <div className="r-12 mt-3 h-10 w-2/3 bg-black/[0.05] md:h-14" />
+        <div className="r-12 mt-6 h-4 w-40 bg-black/[0.05]" />
       </div>
-      <div className="h-9 w-3/4 bg-black/[0.06] rounded mb-3" />
-      <div className="h-9 w-1/2 bg-black/[0.05] rounded mb-8" />
-      <div className="h-px bg-black/[0.05] mb-12" />
-      <div className="space-y-3">
-        {[100, 95, 88, 100, 92, 60].map((w, i) => (
-          <div key={i} className="h-3.5 bg-black/[0.04] rounded" style={{ width: `${w}%` }} />
-        ))}
+      <div className="r-20 mx-auto mt-10 aspect-[16/10] w-full max-w-[1100px] bg-black/[0.05] md:mt-14 md:aspect-[2/1]" />
+      <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-[minmax(0,760px)_300px] lg:justify-center lg:gap-8">
+        <div className="r-28 bg-white px-5 py-8 md:px-12 md:py-12">
+          <div className="space-y-4">
+            {[100, 95, 88, 100, 92, 60, 100, 84, 96, 40].map((w, i) => (
+              <div key={i} className="r-12 h-4 bg-black/[0.05]" style={{ width: `${w}%` }} />
+            ))}
+          </div>
+        </div>
+        <div className="r-20 hidden h-[340px] bg-white lg:block" />
       </div>
-    </div>
+    </Container>
   </div>
 );
 
 /* ══════════════════════════════════════════
-   PROJECT SIDEBAR CARD  (matches ProjectPage style exactly)
+   PROJECT SIDEBAR CARD
 ══════════════════════════════════════════ */
-const ProjectSidebarCard = memo(({ project, index }: { project: NormalizedProject; index: number }) => {
-  const navigate = useNavigate();
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      onClick={() => navigate(`/project/${project.slug}`)}
-      className="group cursor-pointer py-3 border-b border-black/[0.06] last:border-b-0 flex items-center gap-4"
+const ProjectSidebarCard = memo(({ project, index }: { project: NormalizedProject; index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: index * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+  >
+    <Link
+      to={`/project/${project.slug}`}
+      className="r-14 group flex items-center gap-3.5 p-2 transition-colors duration-200 hover:bg-[#f3f3f5]"
     >
-      <div className="relative overflow-hidden rounded-[8px] w-[80px] h-[80px] shrink-0">
-        <img src={project.img} alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-          loading="lazy" />
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/8 transition-colors duration-300 rounded-[8px]" />
+      <div className="r-12 relative h-[72px] w-[72px] shrink-0 overflow-hidden bg-[#e6e6e8]">
+        <img
+          src={project.img}
+          alt={project.title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+          loading="lazy"
+        />
       </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-[12.5px] font-medium text-black group-hover:text-black/45 transition-colors duration-200 leading-snug">
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-[15px] font-medium leading-snug tracking-[-0.01em] transition-colors duration-200 group-hover:text-kola">
           {project.title}
         </p>
         {project.category && (
-          <span className="inline-block px-2.5 py-1 mt-1.5 text-[10.5px] border border-black/[0.1] rounded-full text-black/45 bg-black/[0.02]">{project.category}</span>
+          <span className="r-20 mt-1.5 inline-block max-w-full truncate bg-kola-soft px-2.5 py-1 text-[12px] font-medium text-kola">
+            {project.category}
+          </span>
         )}
       </div>
-    </motion.div>
-  );
-});
+    </Link>
+  </motion.div>
+));
 
 /* ══════════════════════════════════════════
-   RELATED SIDEBAR CARD (NUMBERED ARTICLE)
+   RELATED ARTICLE CARD (same card as the homepage and the blog listing)
 ══════════════════════════════════════════ */
-const RelatedSidebarCard = memo(({ post, index }: { post: NormalizedRelated; index: number }) => {
-  const navigate = useNavigate();
-  const num = String(index + 1).padStart(2, "0");
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      onClick={() => navigate(`/${post.slug}`)}
-      className="group cursor-pointer py-3 border-b border-black/[0.06] last:border-b-0 flex items-start gap-3.5 transition-colors"
+const RelatedCard = memo(({ post, index }: { post: NormalizedRelated; index: number }) => (
+  <Reveal delay={(index % 3) * 0.08} className="h-full">
+    <Link
+      to={`/${post.slug}`}
+      className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
     >
-      <span className="text-[19px] font-semibold tracking-tight text-black/20 group-hover:text-black transition-colors shrink-0 select-none leading-none pt-0.5">
-        {num}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-[12.5px] font-medium text-black group-hover:text-black/55 transition-colors duration-200 leading-[1.35]">
-          {post.title}
-        </p>
+      <div className="r-14 relative aspect-[16/10] overflow-hidden bg-[#e6e6e8]">
+        <img
+          src={post.img}
+          alt={post.title}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+        />
       </div>
-    </motion.div>
-  );
-});
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+        <p className="flex items-center gap-2 text-[12.5px] text-foreground/55">
+          {post.categories[0] && (
+            <span className="r-20 max-w-[60%] truncate bg-kola-soft px-2.5 py-1 font-medium text-kola">{post.categories[0]}</span>
+          )}
+          <span className="shrink-0">{post.formattedDate}</span>
+        </p>
+        <h3 className="mt-3 font-display text-[20px] font-medium leading-[1.25] tracking-[-0.025em] line-clamp-3">
+          {post.title}
+        </h3>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-foreground/70 transition-colors group-hover:text-kola">
+          Read article
+          <Arrow />
+        </span>
+      </div>
+    </Link>
+  </Reveal>
+));
+
+/* Typography for the article HTML that comes from WordPress */
+const ARTICLE_STYLES = `
+  blog-content min-w-0 break-words
+  text-[17px] md:text-[18px] leading-[1.75] text-foreground/80
+  [&>*:first-child]:mt-0
+  [&_h1]:text-[clamp(1.75rem,3.2vw,2.25rem)] [&_h1]:font-medium [&_h1]:text-foreground [&_h1]:leading-[1.15] [&_h1]:tracking-[-0.03em] [&_h1]:mt-12 [&_h1]:mb-5
+  [&_h2]:text-[clamp(1.5rem,2.8vw,1.875rem)] [&_h2]:font-medium [&_h2]:text-foreground [&_h2]:leading-[1.2] [&_h2]:tracking-[-0.03em] [&_h2]:mt-12 [&_h2]:mb-4
+  [&_h3]:text-[clamp(1.25rem,2.2vw,1.4rem)] [&_h3]:font-medium [&_h3]:text-foreground [&_h3]:leading-[1.25] [&_h3]:tracking-[-0.025em] [&_h3]:mt-10 [&_h3]:mb-3
+  [&_h4]:text-[18px] [&_h4]:font-medium [&_h4]:text-foreground [&_h4]:leading-snug [&_h4]:tracking-[-0.02em] [&_h4]:mt-8 [&_h4]:mb-2
+  [&_p]:mb-6 [&_p:last-child]:mb-0
+  [&_a]:text-[hsl(var(--kola))] [&_a]:underline-offset-4 [&_a]:decoration-1 [&_a:hover]:underline [&_a]:break-words
+  [&_strong]:text-foreground [&_strong]:font-semibold
+  [&_em]:italic
+  [&_blockquote]:border-l-[3px] [&_blockquote]:border-[hsl(var(--kola))] [&_blockquote]:bg-[hsl(var(--kola-soft))] [&_blockquote]:rounded-r-[14px] [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:my-8 [&_blockquote]:text-foreground/80
+  [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-6 [&_ul]:space-y-2.5
+  [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-6 [&_ol]:space-y-2.5
+  [&_li]:pl-1 [&_li::marker]:text-[hsl(var(--kola))]
+  [&_li_ul]:my-2.5 [&_li_ol]:my-2.5
+  [&_img]:rounded-[14px] [&_img]:max-w-full [&_img]:h-auto [&_img]:my-8 [&_img]:mx-auto [&_img]:block
+  [&_figure]:my-8 [&_figure]:max-w-full [&_figure_img]:my-0
+  [&_figcaption]:text-[13px] [&_figcaption]:leading-[20px] [&_figcaption]:text-foreground/55 [&_figcaption]:text-center [&_figcaption]:mt-3
+  [&_iframe]:max-w-full [&_iframe]:rounded-[14px] [&_video]:max-w-full [&_video]:rounded-[14px]
+  [&_hr]:border-black/[0.08] [&_hr]:my-10
+  [&_pre]:bg-[#0d0d14] [&_pre]:text-white/90 [&_pre]:rounded-[14px] [&_pre]:p-5 [&_pre]:overflow-x-auto [&_pre]:my-8 [&_pre]:text-[14px] [&_pre]:leading-[1.6]
+  [&_code]:bg-black/[0.05] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-[6px] [&_code]:text-[0.88em]
+  [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-[inherit]
+  [&_table]:block [&_table]:w-full [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:my-8 [&_table]:text-[15px] [&_table]:leading-[1.55] [&_table]:border-collapse
+  [&_figure_table]:my-0
+  [&_th]:text-left [&_th]:px-3.5 [&_th]:py-3 [&_th]:bg-[#f3f3f5] [&_th]:font-medium [&_th]:text-foreground [&_th]:min-w-[120px]
+  [&_td]:px-3.5 [&_td]:py-3 [&_td]:border-b [&_td]:border-black/[0.06] [&_td]:align-top [&_td]:min-w-[120px]
+`;
 
 /* ══════════════════════════════════════════
    BLOG PAGE  ←  default export
@@ -625,10 +547,10 @@ const BlogPage = () => {
 
   if (loading) return <BlogPageSkeleton />;
   if (notFound || !post) return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-      <p className="text-black/50 text-sm">Article not found.</p>
-      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-black hover:text-black/60 transition-colors">
-        <ArrowLeft size={14} /> Go back
+    <div className="flex min-h-screen flex-col items-center justify-center gap-5 px-5 pt-36 pb-20 text-center">
+      <p className="text-[16px] text-foreground/65">Article not found.</p>
+      <button type="button" onClick={() => navigate(-1)} className={btn.dark}>
+        <ArrowLeft size={16} /> Go back
       </button>
     </div>
   );
@@ -649,284 +571,160 @@ const BlogPage = () => {
   const showAuthor   = authorName && authorName.toLowerCase() !== "admin";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <ReadingProgressBar />
       <CustomCursor />
-      <div className="relative">
-        <ColumnGuides />
 
-        {/* ═══════════════ MAIN 2-COLUMN SECTION ═══════════════ */}
-        <section ref={heroRef} className="section-container pt-24 pb-28 relative z-10">
-          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_290px] items-start gap-8 lg:gap-14">
+      <article>
+        {/* ═══════════════ HERO ═══════════════ */}
+        <header ref={heroRef} className="pt-36 md:pt-44">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto flex max-w-[860px] flex-col items-center text-center"
+            >
+              {/* BACK BUTTON */}
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="group mb-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
+              >
+                <ArrowLeft size={15} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+                Back
+              </button>
 
-              {/* ── LEFT COLUMN: ARTICLE CONTENT ── */}
-              <div className="min-w-0">
+              {/* CATEGORIES */}
+              {categories.length > 0 && (
+                <div className="mb-5 flex flex-wrap justify-center gap-2">
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={`/category/${cat.slug || cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                      className="r-20 bg-kola-soft px-3 py-1.5 text-[12.5px] font-medium leading-none text-kola transition-colors hover:bg-kola hover:text-white"
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-                {/* BACK BUTTON */}
-                <FadeUp delay={0}>
-                  <motion.button onClick={() => navigate(-1)} initial="rest" whileHover="hover" animate="rest"
-                    className="mb-8 flex items-center gap-2 text-sm text-black/35 hover:text-black transition-colors">
-                    <span className="relative w-4 h-4 overflow-hidden">
-                      <motion.span variants={{ rest: { x: 0, y: 0, opacity: 1 }, hover: { x: -16, y: 16, opacity: 0 } }} className="absolute"><ArrowLeft size={14} /></motion.span>
-                      <motion.span variants={{ rest: { x: 16, y: -16, opacity: 0 }, hover: { x: 0, y: 0, opacity: 1 } }} className="absolute"><ArrowLeft size={14} /></motion.span>
-                    </span>
-                    Back
-                  </motion.button>
-                </FadeUp>
+              {/* TITLE */}
+              <h1 className="w-full font-display text-[clamp(2rem,4.6vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.04em] text-balance break-words">
+                {displayTitle}
+              </h1>
 
-                {/* TITLE */}
-                <motion.div className="mb-4 w-full"
-                  initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}>
-                  <h1 className="text-[clamp(1.75rem,3.8vw,2.8rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-black break-words hyphens-auto">
-                    {displayTitle}
-                  </h1>
-                </motion.div>
-
-                {/* CATEGORIES */}
-                {categories.length > 0 && (
-                  <FadeUp delay={0.12}>
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {categories.map((cat) => (
-                        <Link key={cat.id}
-                          to={`/category/${cat.slug || cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                          style={{ textDecoration: "none" }}>
-                          <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={{ duration: 0.15 }}
-                            className="inline-block px-3 py-1 text-[11.5px] border border-black/[0.12] rounded-full text-black/40 tracking-wide hover:border-black/30 hover:text-black/70 transition-colors duration-150 cursor-pointer">
-                            {cat.name}
-                          </motion.span>
-                        </Link>
-                      ))}
-                    </div>
-                  </FadeUp>
+              {/* META */}
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14px] text-foreground/55">
+                <time dateTime={post.date}>{formattedDate}</time>
+                {showAuthor && (
+                  <><span className="keep-round h-1 w-1 shrink-0 bg-foreground/30" aria-hidden="true" /><span>By {authorName}</span></>
                 )}
+              </div>
+            </motion.div>
 
-                {/* META */}
-                <FadeUp delay={0.16}>
-                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 pb-6 text-[12px] text-black/35">
-                    <span>{formattedDate}</span>
-                    {showAuthor && (
-                      <><span className="w-1 h-1 rounded-full bg-black/20 shrink-0" /><span>By {authorName}</span></>
-                    )}
-                  </div>
-                </FadeUp>
+            {/* HERO IMAGE */}
+            <motion.div
+              className="r-20 mx-auto mt-10 aspect-[16/10] w-full max-w-[1100px] overflow-hidden bg-[#e6e6e8] card-shadow md:mt-14 md:aspect-[2/1]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.img
+                src={featuredImg}
+                alt={altText}
+                style={{ y: imgY, scale: imgScale }}
+                className="h-full w-full object-cover"
+                loading="eager"
+              />
+            </motion.div>
+          </Container>
+        </header>
 
-                {/* DESKTOP HERO IMAGE */}
-                <motion.div className="hidden md:block overflow-hidden rounded-2xl mb-10 w-full border border-black/[0.08]"
-                  initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
-                  <motion.img src={featuredImg} alt={altText}
-                    style={{ y: imgY, scale: imgScale }}
-                    className="w-full h-[400px] lg:h-[460px] object-cover" loading="eager" />
-                </motion.div>
+        {/* ═══════════════ ARTICLE + SIDEBAR ═══════════════ */}
+        <section className="pt-8 pb-10 md:pt-10 md:pb-14">
+          <Container>
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,760px)_300px] lg:justify-center lg:gap-8">
 
-                {/* MOBILE HERO IMAGE */}
-                <motion.div className="md:hidden overflow-hidden rounded-[18px] mb-8"
-                  initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-                  <img src={featuredImg} alt={altText} className="w-full h-[240px] object-cover" loading="eager" />
-                </motion.div>
-
+              {/* ── ARTICLE CARD ── */}
+              <div className="r-28 min-w-0 bg-white px-5 py-8 card-shadow md:px-12 md:py-12">
                 {/* ARTICLE BODY */}
-                <FadeUp delay={0.05}>
-                  <div
-                    ref={contentRef}
-                    className="
-                      blog-content
-                      text-[15px] text-black/60 leading-[1.88] tracking-[-0.01em]
-                      [&_h1]:text-[clamp(1.5rem,3vw,2rem)] [&_h1]:font-semibold [&_h1]:text-black [&_h1]:leading-tight [&_h1]:tracking-[-0.025em] [&_h1]:mt-10 [&_h1]:mb-5
-                      [&_h2]:text-[clamp(1.25rem,2.5vw,1.6rem)] [&_h2]:font-semibold [&_h2]:text-black [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2]:mt-10 [&_h2]:mb-4
-                      [&_h3]:text-[17px] [&_h3]:font-semibold [&_h3]:text-black [&_h3]:leading-snug [&_h3]:tracking-[-0.015em] [&_h3]:mt-8 [&_h3]:mb-3
-                      [&_h4]:text-[15px] [&_h4]:font-semibold [&_h4]:text-black/80 [&_h4]:mt-6 [&_h4]:mb-2
-                      [&_p]:mb-5 [&_p:last-child]:mb-0 [&_p]:text-black/58
-                      [&_a]:text-black [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-black/55 [&_a]:transition-colors
-                      [&_strong]:text-black/80 [&_strong]:font-semibold
-                      [&_em]:italic [&_em]:text-black/55
-                      [&_blockquote]:border-l-2 [&_blockquote]:border-black/20 [&_blockquote]:pl-5 [&_blockquote]:my-6 [&_blockquote]:text-black/50 [&_blockquote]:italic
-                      [&_ul]:mt-3 [&_ul]:mb-5 [&_ul]:space-y-2.5 [&_ul]:pl-0 [&_ul]:list-none
-                      [&_ul>li]:flex [&_ul>li]:gap-3 [&_ul>li]:text-black/55
-                      [&_ul>li]:before:content-['—'] [&_ul>li]:before:text-black/20 [&_ul>li]:before:shrink-0
-                      [&_ol]:mt-3 [&_ol]:mb-5 [&_ol]:space-y-2.5 [&_ol]:pl-5
-                      [&_ol>li]:text-black/55
-                      [&_img]:rounded-[12px] [&_img]:w-full [&_img]:max-h-[480px] [&_img]:my-8 [&_img]:object-cover [&_img]:block
-                      [&_figure]:my-8 [&_figure]:max-w-full [&_figure_img]:max-h-[480px] [&_figure_img]:object-cover
-                      [&_figcaption]:text-[12px] [&_figcaption]:text-black/35 [&_figcaption]:text-center [&_figcaption]:mt-2
-                      [&_hr]:border-black/[0.08] [&_hr]:my-10
-                      [&_pre]:bg-black/[0.04] [&_pre]:rounded-[8px] [&_pre]:p-5 [&_pre]:overflow-x-auto [&_pre]:my-6 [&_pre]:text-[13px]
-                      [&_code]:bg-black/[0.05] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[13px] [&_code]:text-black/70
-                      [&_table]:w-full [&_table]:my-6 [&_table]:text-[13.5px]
-                      [&_th]:text-left [&_th]:pb-2 [&_th]:border-b [&_th]:border-black/10 [&_th]:font-medium [&_th]:text-black/60
-                      [&_td]:py-2.5 [&_td]:border-b [&_td]:border-black/[0.06] [&_td]:text-black/55
-                    "
-                    dangerouslySetInnerHTML={{ __html: post.content.rendered }}
-                  />
-                </FadeUp>
+                <div
+                  ref={contentRef}
+                  className={ARTICLE_STYLES}
+                  dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+                />
 
                 {/* TAGS AT END OF ARTICLE */}
                 {articleTags.length > 0 && (
-                  <FadeUp delay={0.1}>
-                    <div className="mt-12 pt-8 border-t border-black/[0.07] mb-10">
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-black/40 font-semibold mb-3.5">
-                        Tags
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {articleTags.map((tag) => (
-                          <Link
-                            key={tag}
-                            to={`/tag/${encodeURIComponent(tag.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
-                            style={{ textDecoration: "none" }}
-                          >
-                            <motion.span
-                              whileHover={{ scale: 1.04 }}
-                              whileTap={{ scale: 0.96 }}
-                              transition={{ duration: 0.15 }}
-                              className="inline-block px-3 py-1 text-[11.5px] border border-black/[0.1] rounded-full text-black/55 bg-black/[0.02] tracking-wide hover:border-black/25 hover:text-black hover:bg-black/[0.04] transition-colors duration-150 cursor-pointer"
-                            >
-                              #{tag}
-                            </motion.span>
-                          </Link>
-                        ))}
-                      </div>
+                  <div className="mt-10 border-t border-black/[0.07] pt-8 md:mt-12">
+                    <p className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
+                      Tags
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {articleTags.map((tag) => (
+                        <Link
+                          key={tag}
+                          to={`/tag/${encodeURIComponent(tag.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}
+                          className="r-20 bg-[#f3f3f5] px-3 py-1.5 text-[13px] font-medium leading-none text-foreground/70 transition-colors hover:bg-kola-soft hover:text-kola"
+                        >
+                          #{tag}
+                        </Link>
+                      ))}
                     </div>
-                  </FadeUp>
-                )}
-
-                <InlineCTA onOpenContact={() => setContactOpen(true)} />
-
-                {/* ── MOBILE: Our Projects Carousel FIRST ── */}
-                {sidebarProjects.length > 0 && (
-                  <div className="md:hidden mt-14">
-                    <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold mb-5">
-                      Our Projects
-                    </p>
-                    <DragCarousel>
-                      {sidebarProjects.map((p, i) => (
-                        <motion.div key={p.slug}
-                          initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                          onClick={() => navigate(`/${p.slug}`)}
-                          style={{ width: "62vw", flexShrink: 0 }}
-                          className="cursor-pointer group">
-                          <div className="relative overflow-hidden rounded-2xl mb-3 h-[130px]">
-                            <img src={p.img} alt={p.title}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              loading="lazy" />
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-                            <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100">
-                              <ArrowUpRight size={11} />
-                            </div>
-                          </div>
-                          <p className="text-[13px] font-medium text-black leading-snug group-hover:text-black/50 transition-colors">{p.title}</p>
-                          {p.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 mt-1.5">
-                              {p.tags.slice(0, 2).map((t) => (
-                                <span
-                                  key={t}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    navigate(`/project-tag/${encodeURIComponent(t.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`);
-                                  }}
-                                  className="inline-block px-2 py-0.5 text-[10.5px] border border-black/[0.1] rounded-full text-black/45 hover:border-black/30 hover:text-black hover:bg-black/[0.04] transition-colors cursor-pointer"
-                                >
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </motion.div>
-                      ))}
-                    </DragCarousel>
                   </div>
                 )}
-
-                {/* ── MOBILE: Related Articles Carousel SECOND ── */}
-                {related.length > 0 && (
-                  <div className="md:hidden mt-14">
-                    <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold mb-5">
-                      Related Articles
-                    </p>
-                    <DragCarousel>
-                      {related.map((p, i) => (
-                        <motion.div key={p.slug}
-                          initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                          onClick={() => navigate(`/${p.slug}`)}
-                          style={{ width: "68vw", flexShrink: 0 }}
-                          className="cursor-pointer group">
-                          <div className="relative overflow-hidden rounded-2xl mb-3 h-[130px]">
-                            <img src={p.img} alt={p.title}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              loading="lazy" />
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-                            <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100">
-                              <ArrowUpRight size={11} />
-                            </div>
-                          </div>
-                          <p className="text-[13px] font-medium text-black leading-snug group-hover:text-black/50 transition-colors line-clamp-2">{p.title}</p>
-                          <p className="text-[11px] text-black/30 mt-0.5">{p.formattedDate}</p>
-                        </motion.div>
-                      ))}
-                    </DragCarousel>
-                  </div>
-                )}
-
               </div>
 
-              {/* ── RIGHT COLUMN: STICKY SIDEBAR (FROM TOP OF PAGE) ── */}
-              {(sidebarProjects.length > 0 || related.length > 0) && (
-                <aside className="hidden md:block sticky top-24 space-y-8 self-start pt-2">
-                  {/* 1. PROJECTS FIRST (TOP) - SHOWING 3 */}
-                  {sidebarProjects.length > 0 && (
-                    <div>
-                      <LineReveal className="mb-3">
-                        <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/28 font-semibold">
-                          Our Projects
-                        </p>
-                      </LineReveal>
-                      <div className="flex flex-col">
-                        {sidebarProjects.slice(0, 3).map((project, i) => (
-                          <ProjectSidebarCard key={project.slug} project={project} index={i} />
-                        ))}
-                      </div>
+              {/* ── SIDEBAR: sticky on desktop, stacked under the article on smaller screens ── */}
+              {sidebarProjects.length > 0 && (
+                <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Our Projects">
+                  <div className="r-20 bg-white p-3 card-shadow">
+                    <p className="px-2 pb-2 pt-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
+                      Our Projects
+                    </p>
+                    <div className="flex flex-col sm:grid sm:grid-cols-2 lg:flex">
+                      {sidebarProjects.slice(0, 3).map((project, i) => (
+                        <ProjectSidebarCard key={project.slug} project={project} index={i} />
+                      ))}
                     </div>
-                  )}
-
-                  {/* 2. RELATED ARTICLES SECOND - SHOWING 6 WITH BORDER */}
-                  {related.length > 0 && (
-                    <div className="border border-black/[0.08] rounded-2xl p-5 bg-black/[0.015]">
-                      <LineReveal className="mb-3">
-                        <p className="text-[10.5px] uppercase tracking-[0.2em] text-black/40 font-semibold">
-                          Related Articles
-                        </p>
-                      </LineReveal>
-                      <div className="flex flex-col">
-                        {related.slice(0, 6).map((p, i) => (
-                          <RelatedSidebarCard key={p.slug} post={p} index={i} />
-                        ))}
-                      </div>
-                      <motion.button
-                        onClick={() => navigate("/blogs")}
-                        whileHover={{ x: 2 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                        className="mt-4 text-[11.5px] text-black/35 hover:text-black transition-colors flex items-center justify-between font-medium pt-3 border-t border-black/[0.06] w-full">
-                        <span>View all articles</span>
-                        <ArrowUpRight size={11} />
-                      </motion.button>
-                    </div>
-                  )}
+                  </div>
                 </aside>
               )}
 
             </div>
-          </div>
+          </Container>
         </section>
-      </div>
+      </article>
+
+      {/* ═══════════════ RELATED ARTICLES ═══════════════ */}
+      {related.length > 0 && (
+        <Section label="Related Articles">
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+            <H2>Related Articles</H2>
+            <Link to="/blogs" className={btn.dark}>
+              View all articles
+              <Arrow />
+            </Link>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {related.slice(0, 6).map((p, i) => (
+              <RelatedCard key={p.slug} post={p} index={i} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <CtaPanel title="Let's build something that works for you.">
+        <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>
+          Start a Project
+          <Arrow />
+        </button>
+      </CtaPanel>
 
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
-      <CTAFooter />
+      <CTAFooter hideHeading />
     </div>
   );
 };

@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState, memo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, Check, Plus, Minus, Image as ImageIcon } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, Check, Plus, Image as ImageIcon } from "lucide-react";
 import LegacyProjectPage from "./ProjectsPage";
 import NotFound from "./NotFound";
 import Loading from "@/components/Projectpageloader";
 import ContactForm from "@/components/ContactForm";
 import CTAFooter from "@/components/CTAFooter";
-import ColumnGuides from "@/components/ColumnGuides";
+import CustomCursor from "@/components/CustomCursor";
+import ProjectCTA from "@/components/ProjectCTA";
+import { Arrow, Container, H2, Reveal, Section, btn } from "@/components/home/ui";
 
 /* ══════════════════════════════════════════
    Project case-study page, driven by the ACF "Projects" field group.
@@ -100,51 +102,67 @@ const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-
 
 /* ─── small UI pieces ─── */
 const SectionRow = ({ label, children, id }: { label: string; children: React.ReactNode; id?: string }) => (
-  <section id={id} className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4 lg:gap-16 py-10 md:py-14 border-t border-border">
-    <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground lg:pt-2">{label}</p>
+  <section
+    id={id}
+    className="grid scroll-mt-28 grid-cols-1 gap-4 border-t border-black/[0.07] py-10 md:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12"
+  >
+    <p className="flex items-center gap-2 self-start text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-foreground/60 lg:pt-2.5">
+      <span className="keep-round h-1.5 w-1.5 bg-kola" aria-hidden="true" />
+      {label}
+    </p>
     <div className="min-w-0">{children}</div>
   </section>
 );
 
 const Prose = ({ html }: { html: string }) => (
   <div
-    className="max-w-[760px] text-[16px] md:text-[17px] leading-[1.75] text-black/70 space-y-5 [&_strong]:text-black [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_h3]:text-black [&_h3]:font-semibold"
+    className="max-w-[760px] space-y-5 break-words text-[16px] leading-[1.75] text-foreground/75 md:text-[17px] [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:font-medium [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_li]:marker:text-[hsl(var(--kola))] [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:font-medium [&_h3]:tracking-[-0.02em] [&_h3]:text-foreground [&_img]:h-auto [&_img]:max-w-full"
     dangerouslySetInnerHTML={{ __html: html }}
   />
 );
 
+const PILL =
+  "r-20 inline-flex h-8 items-center whitespace-nowrap bg-white px-3.5 text-[13px] font-medium text-foreground/70 card-shadow";
+
 const Faq = memo(({ items }: { items: { q: string; a: string }[] }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="max-w-[820px] border-t border-border">
+    <ul className="flex max-w-[820px] flex-col gap-2">
       {items.map((f, i) => {
         const on = open === i;
         return (
-          <div key={f.q} className="border-b border-border">
-            <button
-              type="button"
-              aria-expanded={on}
-              onClick={() => setOpen(on ? null : i)}
-              className="w-full flex items-start justify-between gap-6 py-5 text-left"
-            >
-              <h3 className="text-[16px] md:text-[17px] font-medium leading-snug">{f.q}</h3>
-              <span className="shrink-0 w-7 h-7 border border-black/15 flex items-center justify-center mt-0.5">
-                {on ? <Minus size={14} /> : <Plus size={14} />}
-              </span>
-            </button>
+          <li key={f.q} className="r-20 bg-white card-shadow">
+            <h3>
+              <button
+                type="button"
+                aria-expanded={on}
+                aria-controls={`case-faq-${i}`}
+                onClick={() => setOpen(on ? null : i)}
+                className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left text-[16px] font-medium leading-snug tracking-[-0.01em] md:px-6"
+              >
+                {f.q}
+                <span
+                  className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
+                    on ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
+                  }`}
+                >
+                  <Plus size={16} />
+                </span>
+              </button>
+            </h3>
             {/* Always in the DOM so search engines and AI tools can read it */}
-            <motion.div
-              initial={false}
-              animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
+            <div
+              id={`case-faq-${i}`}
+              className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
-              <p className="pb-6 pr-12 text-[15px] leading-[1.7] text-black/65">{f.a}</p>
-            </motion.div>
-          </div>
+              <div className="overflow-hidden">
+                <p className="px-5 pb-5 pr-14 text-[15px] leading-[24px] text-foreground/65 md:px-6 md:pr-16">{f.a}</p>
+              </div>
+            </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 });
 
@@ -237,211 +255,238 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
         {heroImg && <meta property="og:image" content={heroImg} />}
         <script type="application/ld+json">{jsonLd}</script>
       </Helmet>
+      <CustomCursor />
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
-
-        <article className="section-container px-4 sm:px-6 md:px-8 lg:px-10 pt-28 md:pt-36 lg:pt-40">
-          {/* ═══ HERO: title left, image right ═══ */}
-          <header className={`grid grid-cols-1 ${heroImg || SHOW_IMAGE_PLACEHOLDERS ? "lg:grid-cols-[1.05fr_0.95fr]" : ""} gap-10 lg:gap-14 items-center pb-10 md:pb-14`}>
-            <div>
-              <nav aria-label="Breadcrumb" className="mb-8 md:mb-10">
-                <Link to="/projects" className="inline-flex items-center gap-2 text-[13px] text-black/50 hover:text-black transition-colors">
-                  <ArrowLeft size={14} /> All projects
-                </Link>
-              </nav>
-
-              {services.length > 0 && (
-                <ul className="flex flex-wrap gap-2 mb-5 md:mb-6">
-                  {services.map((s) => (
-                    <li key={s} className="border border-black/10 bg-white px-3 py-1 text-[12px] text-black/60">{s}</li>
-                  ))}
-                </ul>
-              )}
-
-              <h1 className="text-[clamp(2.5rem,5.5vw,4.6rem)] font-semibold leading-[0.98] tracking-[-0.035em] mb-5 md:mb-6">{name}</h1>
-              {a.tagline && (
-                <p className="max-w-[640px] text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.3] tracking-[-0.015em] text-muted-foreground font-medium mb-8 md:mb-10">
-                  {a.tagline}
-                </p>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                {a.website_url && (
-                  <a
-                    href={a.website_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2.5 bg-black text-white px-6 py-3.5 text-[14px] font-medium hover:bg-black/85 transition-colors"
+      <main>
+        <article>
+          {/* ═══ HERO: title, then the 3:2 featured image ═══ */}
+          <header className="pt-36 md:pt-44 pb-10 md:pb-14">
+            <Container>
+              <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+                <nav aria-label="Breadcrumb" className="mb-6">
+                  <Link
+                    to="/projects"
+                    className="group inline-flex items-center gap-2 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
                   >
-                    Visit {site || "website"}
-                    <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setContactOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 border border-black/15 bg-white px-6 py-3.5 text-[14px] font-medium hover:border-black/40 transition-colors"
-                >
-                  Start a similar project
-                </button>
-              </div>
-            </div>
+                    <ArrowLeft size={15} className="transition-transform duration-300 group-hover:-translate-x-0.5" /> All projects
+                  </Link>
+                </nav>
 
-            {(heroImg || SHOW_IMAGE_PLACEHOLDERS) && (
-              <figure className="border border-border bg-white">
-                {heroImg ? (
-                  <img src={heroImg} alt={`${name} website designed by Kola Communications`} className="w-full aspect-[3/2] object-cover block" />
-                ) : (
-                  <ImagePlaceholder label="Featured image" size="1536 × 1024" className="aspect-[3/2] w-full" />
+                {services.length > 0 && (
+                  <ul className="flex flex-wrap items-center justify-center gap-2">
+                    {services.map((s) => (
+                      <li key={s} className={PILL}>{s}</li>
+                    ))}
+                  </ul>
                 )}
-              </figure>
-            )}
+
+                <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+                  {name}
+                </h1>
+                {a.tagline && (
+                  <p className="mt-5 max-w-[58ch] text-[16px] leading-[26px] text-foreground/65 md:text-[18px] md:leading-[29px]">
+                    {a.tagline}
+                  </p>
+                )}
+
+                <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+                  {a.website_url && (
+                    <a href={a.website_url} target="_blank" rel="noopener noreferrer" className={`${btn.primary} max-w-full`}>
+                      <span className="truncate">Visit {site || "website"}</span>
+                      <ArrowUpRight size={16} className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  )}
+                  <button type="button" onClick={() => setContactOpen(true)} className={btn.outline}>
+                    Start a similar project
+                  </button>
+                </div>
+              </Reveal>
+
+              {(heroImg || SHOW_IMAGE_PLACEHOLDERS) && (
+                <Reveal delay={0.1} className="mx-auto mt-10 max-w-[1040px] md:mt-14">
+                  <figure className="r-28 bg-white card-shadow p-2 md:p-2.5">
+                    {heroImg ? (
+                      <div className="r-20 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+                        <img
+                          src={heroImg}
+                          alt={`${name} website designed by Kola Communications`}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <ImagePlaceholder label="Featured image" size="1536 × 1024" className="r-20 aspect-[3/2] w-full" />
+                    )}
+                  </figure>
+                </Reveal>
+              )}
+            </Container>
           </header>
 
-          {/* ═══ KEY DETAILS ═══ */}
-          {details.length > 0 && (
-            <dl className={`grid grid-cols-2 ${LG_COLS[Math.min(details.length, 4)]} gap-px bg-border border border-border mb-10 md:mb-14`}>
-              {details.map((d) => (
-                <div key={d.label} className="bg-white p-5 md:p-7">
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-2 md:mb-3">{d.label}</dt>
-                  <dd className="text-[15px] md:text-[17px] font-medium leading-snug">{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {/* ═══ BODY ═══ */}
-          <div>
-            {(a.about_client || overview) && (
-              <SectionRow label="Overview">
-                {a.about_client && (
-                  <p className="max-w-[820px] text-[19px] md:text-[22px] leading-[1.5] tracking-[-0.01em] text-black mb-6">{a.about_client}</p>
-                )}
-                {overview && <Prose html={overview} />}
-              </SectionRow>
-            )}
-
-            {a.brief && (
-              <SectionRow label="The brief">
-                <h2 className="sr-only">The brief</h2>
-                <p className="max-w-[760px] text-[16px] md:text-[17px] leading-[1.75] text-black/70">{a.brief}</p>
-              </SectionRow>
-            )}
-
-            {a.approach && (
-              <SectionRow label="Our approach">
-                {a.approach_heading && (
-                  <h2 className="max-w-[760px] text-[24px] md:text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] mb-6">{a.approach_heading}</h2>
-                )}
-                <Prose html={a.approach} />
-              </SectionRow>
-            )}
-
-            {deliverables.length > 0 && (
-              <SectionRow label="What we delivered">
-                <h2 className="sr-only">What we delivered</h2>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 max-w-[900px]">
-                  {deliverables.map((d) => (
-                    <li key={d} className="flex items-start gap-3 py-3.5 border-b border-border text-[15px] md:text-[16px]">
-                      <Check size={17} className="shrink-0 mt-0.5" />
-                      <span>{d}</span>
-                    </li>
+          <Container>
+            {/* ═══ KEY DETAILS ═══ */}
+            {details.length > 0 && (
+              <Reveal>
+                <dl className={`grid grid-cols-2 ${LG_COLS[Math.min(details.length, 4)]} mb-10 gap-3 md:mb-14 md:gap-4`}>
+                  {details.map((d) => (
+                    <div key={d.label} className="r-20 min-w-0 bg-white card-shadow p-5 md:p-6">
+                      <dt className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55 md:mb-3">{d.label}</dt>
+                      <dd className="break-words font-display text-[16px] font-medium leading-snug tracking-[-0.01em] md:text-[18px]">{d.value}</dd>
+                    </div>
                   ))}
-                </ul>
-              </SectionRow>
+                </dl>
+              </Reveal>
             )}
 
-            {results.length > 0 && (
-              <SectionRow label="Results">
-                <h2 className="sr-only">Results</h2>
-                <ul className={`grid grid-cols-1 ${results.length > 1 ? "sm:grid-cols-2" : ""} gap-px bg-border border border-border max-w-[900px]`}>
-                  {results.map((r) => (
-                    <li key={r} className="bg-black text-white p-6 md:p-8 text-[20px] md:text-[24px] font-semibold leading-snug tracking-[-0.01em]">{r}</li>
-                  ))}
-                </ul>
-              </SectionRow>
-            )}
-
-            {faqs.length > 0 && (
-              <SectionRow label="FAQs" id="faqs">
-                <h2 className="sr-only">Frequently asked questions</h2>
-                <Faq items={faqs} />
-              </SectionRow>
-            )}
-
-            {tags.length > 0 && (
-              <SectionRow label="Tags">
-                <h2 className="sr-only">Project tags</h2>
-                <ul className="flex flex-wrap gap-2 max-w-[900px]">
-                  {tags.map((t) => (
-                    <li key={t.slug}>
-                      <Link
-                        to={`/projects?tag=${encodeURIComponent(t.slug)}`}
-                        className="inline-flex items-center border border-black/10 bg-white px-3.5 py-1.5 text-[13px] text-black/70 hover:border-black/40 hover:text-black transition-colors"
-                      >
-                        {t.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </SectionRow>
-            )}
-          </div>
-
-          {/* ═══ CTA ═══ */}
-          <section className="my-12 md:my-20 bg-black text-white p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-end">
+            {/* ═══ BODY ═══ */}
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/50 mb-3">Work with us</p>
-              <h2 className="text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.02em] max-w-[720px]">
-                Planning something like {name}? Let's talk.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="group inline-flex items-center justify-center gap-2.5 bg-white text-black px-7 py-4 text-[14px] font-medium hover:bg-white/90 transition-colors"
-            >
-              Start your project <ArrowUpRight size={16} />
-            </button>
-          </section>
+              {(a.about_client || overview) && (
+                <SectionRow label="Overview">
+                  {a.about_client && (
+                    <p className="mb-6 max-w-[820px] font-display text-[20px] font-medium leading-[1.4] tracking-[-0.02em] text-foreground md:text-[24px]">{a.about_client}</p>
+                  )}
+                  {overview && <Prose html={overview} />}
+                </SectionRow>
+              )}
 
-          {/* ═══ MORE PROJECTS ═══ */}
-          {more.length > 0 && (
-            <section className="pb-16 md:pb-24">
-              <div className="flex items-end justify-between gap-4 mb-6 md:mb-8">
-                <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.02em]">More projects</h2>
-                <Link to="/projects" className="inline-flex items-center gap-1.5 text-[14px] font-medium hover:underline">
-                  View all <ArrowUpRight size={15} />
-                </Link>
-              </div>
-              <ul className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
-                {more.map((p) => {
-                  const pname = p.acf?.project_name || decode(p.title.rendered);
-                  const img = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
-                  return (
-                    <li key={p.id} className="bg-white">
-                      <Link to={`/${p.slug}`} className="group flex flex-col h-full p-6 md:p-7 hover:bg-black/[0.02] transition-colors">
-                        {img && <img src={img} alt={pname} loading="lazy" className="aspect-[3/2] w-full object-cover border border-border mb-5" />}
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <h3 className="text-[17px] font-semibold mb-1">{pname}</h3>
-                            {p.acf?.industry && <p className="text-[13px] text-black/50">{p.acf.industry}</p>}
-                          </div>
-                          <ArrowUpRight size={17} className="shrink-0 text-black/30 group-hover:text-black transition-colors" />
+              {a.brief && (
+                <SectionRow label="The brief">
+                  <h2 className="sr-only">The brief</h2>
+                  <p className="max-w-[760px] text-[16px] leading-[1.75] text-foreground/75 md:text-[17px]">{a.brief}</p>
+                </SectionRow>
+              )}
+
+              {a.approach && (
+                <SectionRow label="Our approach">
+                  {a.approach_heading && (
+                    <h2 className="mb-6 max-w-[760px] font-display text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[32px]">{a.approach_heading}</h2>
+                  )}
+                  <Prose html={a.approach} />
+                </SectionRow>
+              )}
+
+              {deliverables.length > 0 && (
+                <SectionRow label="What we delivered">
+                  <h2 className="sr-only">What we delivered</h2>
+                  <ul className="grid max-w-[900px] grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
+                    {deliverables.map((d) => (
+                      <li key={d} className="r-14 flex items-start gap-3 bg-white card-shadow px-4 py-3.5 text-[15px] leading-[24px] md:text-[16px]">
+                        <span className="keep-round mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-kola-soft text-kola" aria-hidden="true">
+                          <Check size={13} strokeWidth={2.5} />
+                        </span>
+                        <span className="min-w-0">{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </SectionRow>
+              )}
+
+              {results.length > 0 && (
+                <SectionRow label="Results">
+                  <h2 className="sr-only">Results</h2>
+                  <ul className={`grid max-w-[900px] grid-cols-1 gap-3 ${results.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                    {results.map((r) => (
+                      <li key={r} className="r-20 kola-panel p-6 font-display text-[20px] font-medium leading-snug tracking-[-0.02em] text-white md:p-8 md:text-[24px]">{r}</li>
+                    ))}
+                  </ul>
+                </SectionRow>
+              )}
+
+              {faqs.length > 0 && (
+                <SectionRow label="FAQs" id="faqs">
+                  <h2 className="sr-only">Frequently asked questions</h2>
+                  <Faq items={faqs} />
+                </SectionRow>
+              )}
+
+              {/* Tags sit below the FAQs */}
+              {tags.length > 0 && (
+                <SectionRow label="Tags">
+                  <h2 className="sr-only">Project tags</h2>
+                  <ul className="flex max-w-[900px] flex-wrap gap-2">
+                    {tags.map((t) => (
+                      <li key={t.slug}>
+                        <Link
+                          to={`/projects?tag=${encodeURIComponent(t.slug)}`}
+                          className={`${PILL} transition-colors duration-150 hover:text-kola`}
+                        >
+                          {t.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </SectionRow>
+              )}
+            </div>
+          </Container>
+        </article>
+
+        {/* ═══ MORE PROJECTS ═══ */}
+        {more.length > 0 && (
+          <Section label="More projects">
+            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+              <H2>More projects</H2>
+              <Link to="/projects" className={btn.outline}>
+                View all
+                <Arrow />
+              </Link>
+            </Reveal>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+              {more.map((p, i) => {
+                const pname = p.acf?.project_name || decode(p.title.rendered);
+                const img = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+                return (
+                  <li key={p.id} className="min-w-0">
+                    <Reveal delay={(i % 3) * 0.07} className="h-full">
+                      <Link
+                        to={`/${p.slug}`}
+                        className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
+                      >
+                        <div className="r-14 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+                          {img && (
+                            <img
+                              src={img}
+                              alt={pname}
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+                            />
+                          )}
+                          <span
+                            aria-hidden="true"
+                            className="keep-round absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-white text-foreground opacity-0 transition-all duration-300 group-hover:opacity-100"
+                          >
+                            <ArrowUpRight size={17} />
+                          </span>
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-5">
+                          <h3 className="font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{pname}</h3>
+                          {p.acf?.industry && (
+                            <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
+                              <span className="r-20 shrink-0 whitespace-nowrap bg-[#f3f3f5] px-2.5 py-1 text-[12px] font-medium text-foreground/65">
+                                {p.acf.industry}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
-        </article>
-      </div>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
 
-      <CTAFooter />
+        {/* ═══ CTA ═══ */}
+        <ProjectCTA
+          chip="Work with us"
+          title={<>Planning something like {name}? Let's talk.</>}
+          buttonLabel="Start your project"
+          onStart={() => setContactOpen(true)}
+        />
+      </main>
+
+      <CTAFooter hideHeading />
     </div>
   );
 };

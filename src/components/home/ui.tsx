@@ -81,6 +81,60 @@ export const SectionHeader = ({
   </Reveal>
 );
 
+/* Top of every inside page: clears the fixed menu bar, then chip → h1 → intro */
+export const PageHero = ({
+  chip,
+  title,
+  intro,
+  children,
+}: {
+  chip: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  children?: ReactNode;
+}) => (
+  <section className="pt-36 md:pt-44 pb-10 md:pb-14">
+    <Container>
+      <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+        <Chip>{chip}</Chip>
+        <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+          {title}
+        </h1>
+        {intro && <Body className="mt-5 max-w-[58ch] md:text-[18px] md:leading-[29px]">{intro}</Body>}
+        {children && <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>}
+      </Reveal>
+    </Container>
+  </section>
+);
+
+/* Dark closing call-to-action panel used at the bottom of pages */
+export const CtaPanel = ({
+  chip = "Start a project",
+  title,
+  text,
+  children,
+}: {
+  chip?: string;
+  title: ReactNode;
+  text?: ReactNode;
+  children?: ReactNode;
+}) => (
+  <Section className="!pb-20 md:!pb-28">
+    <Reveal>
+      <div className="r-28 kola-panel flex flex-col items-center px-6 py-16 text-center text-white md:px-16 md:py-24">
+        <Chip dark>{chip}</Chip>
+        <H2 className="mt-5 max-w-[18ch] !text-[clamp(2.25rem,5.2vw,4rem)]">{title}</H2>
+        {text && (
+          <Body dark className="mt-5 max-w-[48ch]">
+            {text}
+          </Body>
+        )}
+        {children && <div className="mt-9 flex flex-col gap-3 sm:flex-row">{children}</div>}
+      </div>
+    </Reveal>
+  </Section>
+);
+
 /* Soft grey tray that groups white cards */
 export const Tray = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <div className={`r-28 border border-black/[0.05] bg-black/[0.035] p-2 md:p-3 ${className}`}>{children}</div>
