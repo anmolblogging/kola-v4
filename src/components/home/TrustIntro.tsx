@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Check, Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Target } from "lucide-react";
-import { Arrow, Card, Chip, CountUp, Reveal, ScrollText, Section, Tray, btn } from "./ui";
+import { Check } from "lucide-react";
+import { Arrow, Chip, CountUp, Reveal, ScrollText, Section, btn } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -11,9 +11,13 @@ const LOGOS = [
   { src: "/logos/premier-league-news-now.svg", alt: "Premier League News Now" },
 ];
 
-const MARKETS = ["India", "Australia", "United Kingdom", "UAE", "United States", "Europe"];
-const SERVICE_ICONS = [Globe, Search, Target, Magnet, Bot, Megaphone, PenLine, Palette, Smartphone];
 const VALUES = ["Results driven", "Innovation first", "Client centric", "Quality in the details"];
+
+const FACTS = [
+  { value: "199+", label: "Brands served", detail: "Built, ranked and grown by one team." },
+  { value: "6", label: "Markets", detail: "India, Australia, the UK, the UAE, the US and Europe." },
+  { value: "9", label: "Services", detail: "Website, search, ads, content and automation, with one point of contact." },
+];
 
 const TrustIntro = () => (
   <>
@@ -36,100 +40,58 @@ const TrustIntro = () => (
       </div>
     </section>
 
-    {/* About: statement, then a bento of facts */}
+    {/* About: open, editorial. Statement on the left, three plain facts on the right. No cards. */}
     <Section id="about">
-      <div className="mx-auto flex max-w-[980px] flex-col items-center text-center">
-        <Reveal>
-          <Chip>About Kola</Chip>
-        </Reveal>
-        <ScrollText
-          className="mt-6 font-display text-[clamp(1.75rem,3.9vw,3rem)] font-medium leading-[1.14] tracking-[-0.035em]"
-          parts={[
-            { t: "Kola is a Mumbai-based web and growth studio. We build your website," },
-            { t: "get it found on Google and AI search,", accent: true },
-            { t: "and turn that traffic" },
-            { t: "into customers.", accent: true },
-          ]}
-        />
-      </div>
-
-      <Tray className="mt-10 md:mt-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3">
-          {/* Headline stat */}
-          <Reveal className="md:row-span-2">
-            <div className="r-20 kola-panel flex h-full min-h-[300px] flex-col justify-between p-7 md:p-8 text-white">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/60">Since day one</p>
-              <div>
-                <CountUp
-                  value="199+"
-                  className="block font-display text-[clamp(4.5rem,9vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] tabular-nums"
-                />
-                <p className="mt-4 max-w-[22ch] text-[17px] leading-snug text-white/75">
-                  brands built, ranked and grown by one team.
-                </p>
-                <Link to="/about" className={`${btn.light} mt-7`}>
-                  More about us
-                  <Arrow />
-                </Link>
-              </div>
-            </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20">
+        <div>
+          <Reveal>
+            <Chip>About Kola</Chip>
           </Reveal>
-
-          {/* Markets */}
-          <Reveal delay={0.06}>
-            <Card className="flex h-full flex-col p-7 md:p-8">
-              <CountUp value="6" className="font-display text-[56px] font-medium leading-none tracking-[-0.05em]" />
-              <p className="mt-2 text-[15px] text-foreground/60">markets we work across</p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
-                {MARKETS.map((m) => (
-                  <li key={m} className="r-20 bg-[#f3f3f5] px-2.5 py-1 text-[12.5px] font-medium text-foreground/75">
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-
-          {/* Services */}
-          <Reveal delay={0.12}>
-            <Card className="flex h-full flex-col p-7 md:p-8">
-              <CountUp value="9" className="font-display text-[56px] font-medium leading-none tracking-[-0.05em]" />
-              <p className="mt-2 text-[15px] text-foreground/60">services, one point of contact</p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-6" aria-hidden="true">
-                {SERVICE_ICONS.map((Icon, i) => (
-                  <li key={i} className="r-12 flex h-9 w-9 items-center justify-center bg-kola-soft text-kola">
-                    <Icon size={17} strokeWidth={1.9} />
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-
-          {/* Values */}
-          <Reveal delay={0.18} className="md:col-span-2">
-            <Card className="flex h-full flex-col gap-6 p-7 md:p-8 sm:flex-row sm:items-center sm:justify-between">
-              <div className="max-w-[30ch]">
-                <h3 className="font-display text-[22px] font-medium leading-tight tracking-[-0.03em]">How we work with you</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-foreground/60">
-                  Detail-obsessed, with transparent communication at every step.
-                </p>
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-                {VALUES.map((v) => (
-                  <li key={v} className="flex items-center gap-2.5 text-[15px] font-medium">
-                    <span className="keep-round flex h-5 w-5 shrink-0 items-center justify-center bg-kola text-white">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+          <ScrollText
+            className="mt-6 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.16] tracking-[-0.035em]"
+            parts={[
+              { t: "Kola is a Mumbai-based web and growth studio. We build your website," },
+              { t: "get it found on Google and AI search,", accent: true },
+              { t: "and turn that traffic" },
+              { t: "into customers.", accent: true },
+            ]}
+          />
+          <Reveal delay={0.1}>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5">
+              {VALUES.map((v) => (
+                <li key={v} className="flex items-center gap-2 text-[15px] font-medium text-foreground/75">
+                  <Check size={15} strokeWidth={2.5} className="text-kola" />
+                  {v}
+                </li>
+              ))}
+            </ul>
+            <Link to="/about" className={`${btn.dark} mt-9`}>
+              More about us
+              <Arrow />
+            </Link>
           </Reveal>
         </div>
-      </Tray>
-    </Section>
 
+        <Reveal delay={0.1}>
+          <dl className="border-t border-foreground/15">
+            {FACTS.map((f) => (
+              <div key={f.label} className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-6 border-b border-foreground/15 py-7 md:py-8">
+                <dd className="order-1">
+                  <CountUp
+                    value={f.value}
+                    className="block font-display text-[clamp(3.25rem,6.5vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.06em] tabular-nums"
+                  />
+                </dd>
+                <dt className="order-2">
+                  <span className="block font-display text-[19px] font-medium leading-snug tracking-[-0.02em]">{f.label}</span>
+                  <span className="mt-1.5 block text-[14.5px] leading-[22px] text-foreground/60">{f.detail}</span>
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </Section>
   </>
 );
 
