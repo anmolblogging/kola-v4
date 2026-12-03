@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { WP_API_BASE } from "@/components/ProjectsSection";
 import { POST_FIELDS, normalizePost, type NormalizedPost, type WPPost } from "@/components/BlogSection";
 import ContactForm from "@/components/ContactForm";
-import { Body, Eyebrow, H2, Reveal, Section, SectionHeader, TextLink, btn, BtnChip } from "./ui";
+import { Arrow, Body, Chip, H2, Hi, Reveal, Section, SectionHeader, Tray, btn } from "./ui";
 
 const FAQS = [
   {
@@ -47,30 +47,32 @@ const InsightsFaq = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* Insights: same card pattern as the work grid */}
-      <Section id="insights" className="!pt-0">
+      {/* Insights */}
+      <Section id="insights">
         <SectionHeader
-          eyebrow="Insights"
-          title="Notes on websites, search and growth."
-          aside={
-            <Link to="/blogs">
-              <TextLink>Read the blog</TextLink>
-            </Link>
+          chip="Insights"
+          title={
+            <>
+              Notes on websites, <Hi>search and growth.</Hi>
+            </>
           }
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {loading
             ? [0, 1, 2].map((i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="r-14 aspect-[16/10] bg-foreground/[0.06]" />
-                  <div className="mt-5 h-5 w-24 bg-foreground/[0.06]" />
-                  <div className="mt-3 h-6 w-3/4 bg-foreground/[0.06]" />
+                <div key={i} className="r-20 animate-pulse bg-white p-2.5">
+                  <div className="r-14 aspect-[16/10] bg-black/[0.05]" />
+                  <div className="mx-2.5 mt-5 h-4 w-24 bg-black/[0.05]" />
+                  <div className="mx-2.5 mt-3 mb-3 h-6 w-3/4 bg-black/[0.05]" />
                 </div>
               ))
             : posts.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 0.08} className={`h-full ${i === 2 ? "sm:hidden lg:block" : ""}`}>
-                  <Link to={`/${p.slug}`} className="group flex h-full flex-col">
-                    <div className="r-14 relative aspect-[16/10] overflow-hidden border border-foreground bg-[#ddd]">
+                  <Link
+                    to={`/${p.slug}`}
+                    className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
+                  >
+                    <div className="r-14 relative aspect-[16/10] overflow-hidden bg-[#e6e6e8]">
                       <img
                         src={p.img}
                         alt={p.imgAlt}
@@ -78,57 +80,64 @@ const InsightsFaq = () => {
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                       />
                     </div>
-                    <p className="mt-5 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55">
-                      {p.categories[0] && <span className="truncate">{p.categories[0]}</span>}
-                      {p.categories[0] && <span aria-hidden="true">·</span>}
-                      <time dateTime={p.date} className="shrink-0">
-                        {p.formattedDate}
-                      </time>
-                    </p>
-                    <h3 className="mt-3 font-display text-[22px] font-bold leading-[1.2] tracking-[-0.03em] line-clamp-3">
-                      {p.title}
-                    </h3>
-                    <span className="mt-auto pt-4 flex items-center justify-between border-b border-foreground/20 pb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/55 transition-colors group-hover:text-foreground">
-                      Read article
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                    </span>
+                    <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                      <p className="flex items-center gap-2 text-[12.5px] text-foreground/55">
+                        {p.categories[0] && (
+                          <span className="r-20 max-w-[60%] truncate bg-kola-soft px-2.5 py-1 font-medium text-kola">{p.categories[0]}</span>
+                        )}
+                        <time dateTime={p.date} className="shrink-0">
+                          {p.formattedDate}
+                        </time>
+                      </p>
+                      <h3 className="mt-3 font-display text-[20px] font-medium leading-[1.25] tracking-[-0.025em] line-clamp-3">
+                        {p.title}
+                      </h3>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-foreground/70 transition-colors group-hover:text-kola">
+                        Read article
+                        <Arrow />
+                      </span>
+                    </div>
                   </Link>
                 </Reveal>
               ))}
         </div>
+        <Reveal className="mt-8 flex justify-center">
+          <Link to="/blogs" className={btn.dark}>
+            Read the blog
+            <Arrow />
+          </Link>
+        </Reveal>
       </Section>
 
-      {/* FAQ: heading on the left, hairline list on the right */}
-      <Section id="faq" className="!pt-0">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16">
-          <Reveal className="lg:sticky lg:top-32 lg:self-start">
-            <Eyebrow>FAQ</Eyebrow>
-            <H2 className="mt-4">Frequently asked questions</H2>
-            <Body className="mt-5 max-w-[36ch]">Can't find your answer? Ask us directly and we'll get back to you.</Body>
-            <button type="button" onClick={() => setContactOpen(true)} className={`${btn.dark} mt-8`}>
-              Ask a question
-              <BtnChip on="dark" />
-            </button>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <ul className="border-t border-foreground">
+      {/* FAQ: one centred column */}
+      <Section id="faq">
+        <SectionHeader
+          chip="FAQ"
+          title={
+            <>
+              Questions, <Hi>answered.</Hi>
+            </>
+          }
+        />
+        <Reveal>
+          <Tray className="mx-auto max-w-[820px]">
+            <ul className="flex flex-col gap-2">
               {FAQS.map((f, i) => {
                 const isOpen = open === i;
                 return (
-                  <li key={f.q} className="border-b border-foreground/20">
+                  <li key={f.q} className="r-20 bg-white card-shadow">
                     <h3>
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={`faq-${i}`}
                         onClick={() => setOpen(isOpen ? -1 : i)}
-                        className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold leading-[24px] tracking-[-0.01em]"
+                        className="flex w-full items-center justify-between gap-5 px-5 py-4 md:px-6 text-left text-[16px] font-medium leading-snug tracking-[-0.01em]"
                       >
                         {f.q}
                         <span
-                          className={`keep-round flex h-9 w-9 shrink-0 items-center justify-center border border-foreground transition-all duration-300 ${
-                            isOpen ? "rotate-45 bg-foreground text-[#ebebeb]" : ""
+                          className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
+                            isOpen ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
                           }`}
                         >
                           <Plus size={16} />
@@ -142,44 +151,34 @@ const InsightsFaq = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <Body className="pb-5 pr-14">{f.a}</Body>
+                        <p className="px-5 pb-5 pr-14 md:px-6 md:pr-16 text-[15px] leading-[24px] text-foreground/65">{f.a}</p>
                       </div>
                     </div>
                   </li>
                 );
               })}
             </ul>
-          </Reveal>
-        </div>
+          </Tray>
+        </Reveal>
       </Section>
 
       {/* Closing call to action */}
-      <Section className="!pt-0">
+      <Section className="!pb-20 md:!pb-28">
         <Reveal>
-          <div className="r-20 bg-foreground px-6 py-16 sm:px-12 md:px-16 md:py-20 text-[#ebebeb]">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 lg:items-end">
-              <div>
-                <Eyebrow dark>Contact</Eyebrow>
-                <H2 className="mt-4 max-w-[14ch]">Let's build something worth finding.</H2>
-              </div>
-              <div>
-                <Body dark>
-                  Tell us about your business, your goals and your timeline. We'll come back with a clear plan, not a
-                  sales pitch.
-                </Body>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>
-                    Start your project
-                    <BtnChip on="light" />
-                  </button>
-                  <a
-                    href="mailto:business@kolacommunications.com"
-                    className="r-20 inline-flex h-12 items-center border border-white/25 px-5 text-[15px] font-semibold transition-colors hover:border-white"
-                  >
-                    Email us
-                  </a>
-                </div>
-              </div>
+          <div className="r-28 kola-panel flex flex-col items-center px-6 py-16 text-center text-white md:px-16 md:py-24">
+            <Chip dark>Start a project</Chip>
+            <H2 className="mt-5 max-w-[16ch] !text-[clamp(2.4rem,5.6vw,4.5rem)]">Let's build something worth finding.</H2>
+            <Body dark className="mt-5 max-w-[46ch]">
+              Tell us about your business, your goals and your timeline. We'll come back with a clear plan, not a sales pitch.
+            </Body>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>
+                Start your project
+                <Arrow />
+              </button>
+              <a href="mailto:business@kolacommunications.com" className={btn.ghostDark}>
+                Email us
+              </a>
             </div>
           </div>
         </Reveal>

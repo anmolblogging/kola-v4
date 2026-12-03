@@ -4,7 +4,7 @@ import {
   SiGooglesearchconsole, SiGoogletagmanager, SiSemrush, SiMeta, SiHubspot, SiZapier, SiCanva,
   SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
-import { Body, Reveal, Section, SectionHeader } from "./ui";
+import { Hi, Reveal, Section, SectionHeader, Tray } from "./ui";
 
 const PLATFORMS = [
   { icon: SiWordpress, name: "WordPress" },
@@ -56,45 +56,58 @@ const VOICES = [
 
 const PlatformsVoices = () => (
   <>
-    <Section id="platforms" className="!pt-0">
+    <Section id="platforms">
       <SectionHeader
-        eyebrow="Platforms & tools"
-        title="The platforms we work with every day."
-        aside={
-          <Body>
-            We pick the stack that suits your business, not the one we happen to know. These are the tools behind the
-            sites, stores and campaigns we run.
-          </Body>
+        chip="Platforms & tools"
+        title={
+          <>
+            The platforms we work with <Hi>every day.</Hi>
+          </>
         }
+        intro="We pick the stack that suits your business, not the one we happen to know."
       />
       <Reveal>
-        <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-          {PLATFORMS.map(({ icon: Icon, name }) => (
-            <li
-              key={name}
-              className="r-14 group flex flex-col items-center justify-center gap-3 border border-foreground/15 px-2 py-6 md:py-7 text-center transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-[#ebebeb]"
-            >
-              <Icon size={28} aria-hidden="true" />
-              <span className="text-[13px] md:text-[14px] font-semibold leading-tight">{name}</span>
-            </li>
-          ))}
-        </ul>
+        <Tray>
+          <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 md:gap-3">
+            {PLATFORMS.map(({ icon: Icon, name }) => (
+              <li
+                key={name}
+                className="r-20 group flex flex-col items-center justify-center gap-3 bg-white card-shadow px-2 py-6 md:py-7 text-center transition-transform duration-300 hover:-translate-y-1"
+              >
+                <Icon size={28} aria-hidden="true" className="text-foreground/80 transition-colors duration-300 group-hover:text-kola" />
+                <span className="text-[13px] md:text-[14px] font-medium leading-tight text-foreground/75">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </Tray>
       </Reveal>
     </Section>
 
-    <Section id="testimonials" className="!pt-0">
-      <SectionHeader eyebrow="Client words" title="What it's like to work with us." />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <Section id="testimonials">
+      <SectionHeader
+        chip="Client words"
+        title={
+          <>
+            What it's like <Hi>to work with us.</Hi>
+          </>
+        }
+      />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
         {VOICES.map((v, i) => (
           <Reveal key={v.name} delay={i * 0.08} className="h-full">
-            <figure className="r-20 flex h-full flex-col border border-foreground p-8">
-              <span className="font-display text-[56px] font-extrabold leading-[0.5]" aria-hidden="true">
+            <figure className="r-20 flex h-full flex-col bg-white card-shadow p-7 md:p-8">
+              <span className="font-display text-[64px] font-semibold leading-[0.5] text-kola" aria-hidden="true">
                 &ldquo;
               </span>
-              <blockquote className="mt-6 mb-8 text-[18px] font-medium leading-[28px] tracking-[-0.01em]">{v.quote}</blockquote>
-              <figcaption className="mt-auto border-t border-foreground/20 pt-5">
-                <span className="block text-[15px] font-bold">{v.name}</span>
-                <span className="mt-0.5 block text-[14px] text-foreground/60">{v.role}</span>
+              <blockquote className="mt-5 mb-8 text-[17px] leading-[27px] tracking-[-0.01em] text-foreground/85">{v.quote}</blockquote>
+              <figcaption className="mt-auto flex items-center gap-3 border-t border-black/[0.06] pt-5">
+                <span className="keep-round flex h-10 w-10 shrink-0 items-center justify-center bg-kola-soft text-[13px] font-semibold text-kola">
+                  {v.name.split(" ").map((w) => w[0]).join("")}
+                </span>
+                <span>
+                  <span className="block text-[15px] font-semibold">{v.name}</span>
+                  <span className="block text-[13px] text-foreground/55">{v.role}</span>
+                </span>
               </figcaption>
             </figure>
           </Reveal>

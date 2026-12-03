@@ -1,6 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { btn, BtnChip } from "@/components/home/ui";
+import { btn, Arrow } from "@/components/home/ui";
 import ContactForm from "@/components/ContactForm";
 
 /*
@@ -27,7 +27,7 @@ const MAX_ANGLE = 1.2; // rad, hard stop when thrown
 const MARGIN_PX = 14; // cord must clear the text by this much before a phrase changes
 
 const HEADLINE =
-  "font-display font-extrabold text-center text-balance leading-[0.95] tracking-[-0.05em] " +
+  "font-display font-semibold text-center text-balance leading-[0.98] tracking-[-0.05em] " +
   "text-[clamp(2.75rem,8vw,7.25rem)] max-w-[9ch] sm:max-w-[13ch]";
 
 type Sim = {
@@ -85,9 +85,11 @@ const PendulumHero = () => {
     const zoneTop = zoneRef.current ? zoneRef.current.getBoundingClientRect().top - r.top : r.height * 0.55;
     s.L = zoneTop + (small ? 20 : 26) - s.py;
 
+    // Measure EVERY phrase (hidden copies laid out exactly like the live ones), not just the two
+    // on screen. The swing is then always wide enough for the longest phrase, so a phrase that
+    // swaps in behind the cord can never stick out past it.
     let need = 0;
-    for (const el of [qTextRef.current, aTextRef.current]) {
-      if (!el) continue;
+    for (const el of Array.from(stage.querySelectorAll<HTMLElement>("[data-ghost]"))) {
       // Measure the actual line boxes, not the (wider) element box
       const range = document.createRange();
       range.selectNodeContents(el);
@@ -285,14 +287,14 @@ const PendulumHero = () => {
 
         <div
           ref={stageRef}
-          className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none border-b border-border bg-background"
+          className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none bg-background"
         >
           {/* Question (right of the cord) and answer (left of it), each clipped every frame.
               Same stack in both: headline sits right above the tile zone, like a sign on a rope. */}
           <div ref={questionRef} className="absolute inset-0" aria-hidden="true">
             <div className="absolute inset-0 flex flex-col">
               <div className="flex-1 flex items-end justify-center px-5">
-                <span ref={qTextRef} className={`${HEADLINE} text-muted-foreground`}>{PAIRS[qi].q}</span>
+                <span ref={qTextRef} className={`${HEADLINE} text-foreground/35`}>{PAIRS[qi].q}</span>
               </div>
               <div ref={zoneRef} className="h-[96px] sm:h-[112px] shrink-0" />
               <div className="h-[300px] sm:h-[236px] shrink-0" />
@@ -311,6 +313,19 @@ const PendulumHero = () => {
               <div className="h-[96px] sm:h-[112px] shrink-0" />
               <div className="h-[300px] sm:h-[236px] shrink-0" />
             </div>
+          </div>
+
+          {/* Hidden copies of every phrase, used only to measure how far the cord must swing */}
+          <div className="absolute inset-0 invisible pointer-events-none" aria-hidden="true">
+            {PAIRS.flatMap((p) => [p.q, p.a]).map((text) => (
+              <div key={text} className="absolute inset-0 flex flex-col">
+                <div className="flex-1 flex items-end justify-center px-5">
+                  <span data-ghost className={HEADLINE}>{text}</span>
+                </div>
+                <div className="h-[96px] sm:h-[112px] shrink-0" />
+                <div className="h-[300px] sm:h-[236px] shrink-0" />
+              </div>
+            ))}
           </div>
 
           {/* Cord */}
@@ -337,20 +352,20 @@ const PendulumHero = () => {
 
           {/* Sub-headline + CTAs */}
           <div className="absolute inset-x-0 bottom-0 h-[300px] sm:h-[236px] z-10 flex flex-col items-center justify-start text-center px-6 pt-2">
-            <p className="text-[16px] md:text-lg text-foreground/70 max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-7">
+            <p className="text-[16px] md:text-lg text-foreground/60 max-w-[34ch] sm:max-w-[560px] leading-[1.6] mb-6 md:mb-7">
               WordPress, Shopify and custom-coded websites, SEO and AI search visibility, built to get you found and chosen.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-3">
-              <button type="button" onClick={() => setContactOpen(true)} className={btn.dark}>
+              <button type="button" onClick={() => setContactOpen(true)} className={btn.primary}>
                 Start your project
-                <BtnChip on="dark" />
+                <Arrow />
               </button>
               <Link to="/projects" className={btn.outline}>
                 View our work
-                <BtnChip on="outline" />
               </Link>
             </div>
-            <p className="mt-6 md:mt-7 text-[12px] font-semibold tracking-[0.08em] uppercase text-foreground/55">
+            <p className="mt-6 md:mt-7 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.08em] uppercase text-foreground/50">
+              <span className="keep-round h-1.5 w-1.5 bg-kola" />
               {EYEBROW}
             </p>
           </div>

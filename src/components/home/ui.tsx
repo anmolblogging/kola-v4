@@ -3,15 +3,14 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
 /* ─────────────────────────────────────────────────────────────
-   Homepage design system. Every section is built from these, so
-   spacing and type are identical everywhere:
+   Homepage design system (light, card-based, one indigo accent).
 
-   • Section padding   96px mobile / 128px desktop, top and bottom
-   • Container         1200px max, 20px / 32px side gutters
-   • Header            eyebrow → 16px → heading → 56px → content
-   • Heading           Archivo 800, one size for every section
-   • Body              16px / 26px at 72% ink
-   • Surfaces          flat; 1px ink borders, 16px radius
+   • Section    80px mobile / 112px desktop padding, top and bottom
+   • Container  1200px max, 20px / 32px gutters
+   • Header     centred: chip → 20px → heading → 16px → intro → 56px → content
+   • Heading    Inter Tight 500, one size everywhere, accent on key words
+   • Cards      white, 20px radius, soft shadow; grouped in a 28px "tray"
+   • Accent     Kola indigo, used for buttons, key words and small marks
    ───────────────────────────────────────────────────────────── */
 
 export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -21,68 +20,74 @@ export const Container = ({ children, className = "" }: { children: ReactNode; c
 export const Section = ({
   id,
   children,
-  dark = false,
   className = "",
   label,
 }: {
   id?: string;
   children: ReactNode;
-  dark?: boolean;
   className?: string;
   label?: string;
 }) => (
-  <section
-    id={id}
-    aria-label={label}
-    className={`py-24 md:py-32 ${dark ? "bg-foreground text-[#ebebeb]" : ""} ${className}`}
-  >
+  <section id={id} aria-label={label} className={`py-10 md:py-14 ${className}`}>
     <Container>{children}</Container>
   </section>
 );
 
-export const Eyebrow = ({ children, dark = false }: { children: string; dark?: boolean }) => (
-  <p className={`text-[12px] font-semibold uppercase leading-none tracking-[0.08em] ${dark ? "text-white/50" : "text-foreground/55"}`}>
+export const Chip = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
+  <p
+    className={`r-20 inline-flex items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.1em] ${
+      dark ? "bg-white/10 text-white/80" : "bg-white text-foreground/70 card-shadow"
+    }`}
+  >
+    <span className={`keep-round h-1.5 w-1.5 ${dark ? "bg-white" : "bg-kola"}`} aria-hidden="true" />
     {children}
   </p>
 );
 
 export const H2 = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <h2
-    className={`font-display text-[clamp(2.25rem,4.6vw,3.5rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-balance ${className}`}
+    className={`font-display text-[clamp(2rem,4.4vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.04em] text-balance ${className}`}
   >
     {children}
   </h2>
 );
 
-/* eyebrow + heading on the left, optional text or button on the right; always 56px above the content */
+/* Accent word(s) inside a heading */
+export const Hi = ({ children }: { children: ReactNode }) => <span className="text-kola">{children}</span>;
+
+export const Body = ({ children, className = "", dark = false }: { children: ReactNode; className?: string; dark?: boolean }) => (
+  <p className={`text-[16px] leading-[26px] ${dark ? "text-white/65" : "text-foreground/65"} ${className}`}>{children}</p>
+);
+
 export const SectionHeader = ({
-  eyebrow,
+  chip,
   title,
-  aside,
+  intro,
   dark = false,
-  center = false,
 }: {
-  eyebrow: string;
+  chip: string;
   title: ReactNode;
-  aside?: ReactNode;
+  intro?: ReactNode;
   dark?: boolean;
-  center?: boolean;
 }) => (
-  <Reveal
-    className={`mb-12 md:mb-14 flex flex-col gap-6 ${
-      center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between md:gap-12"
-    }`}
-  >
-    <div className={center ? "flex flex-col items-center" : "max-w-[720px]"}>
-      <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-      <H2 className="mt-4">{title}</H2>
-    </div>
-    {aside && <div className={center ? "" : "md:max-w-[380px] md:shrink-0"}>{aside}</div>}
+  <Reveal className="mx-auto mb-10 md:mb-14 flex max-w-[760px] flex-col items-center text-center">
+    <Chip dark={dark}>{chip}</Chip>
+    <H2 className="mt-5">{title}</H2>
+    {intro && (
+      <Body dark={dark} className="mt-4 max-w-[52ch]">
+        {intro}
+      </Body>
+    )}
   </Reveal>
 );
 
-export const Body = ({ children, className = "", dark = false }: { children: ReactNode; className?: string; dark?: boolean }) => (
-  <p className={`text-[16px] leading-[26px] ${dark ? "text-white/65" : "text-foreground/70"} ${className}`}>{children}</p>
+/* Soft grey tray that groups white cards */
+export const Tray = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`r-28 border border-black/[0.05] bg-black/[0.035] p-2 md:p-3 ${className}`}>{children}</div>
+);
+
+export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`r-20 bg-white card-shadow ${className}`}>{children}</div>
 );
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -107,56 +112,51 @@ export const Reveal = ({
   </motion.div>
 );
 
-/* Buttons: 48px tall, 20px radius, label + round arrow chip (same pattern as the Kola SEO site). */
+/* Buttons: 48px tall, 14px radius */
 const btnBase =
-  "r-20 group inline-flex h-12 items-center gap-3 whitespace-nowrap pl-5 pr-2 text-[15px] font-semibold transition-colors duration-300";
-const chipBase = "keep-round flex h-8 w-8 items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5";
-
+  "r-14 group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-5 text-[15px] font-medium transition-all duration-300";
 export const btn = {
-  dark: `${btnBase} bg-foreground text-[#ebebeb] hover:bg-black`,
-  light: `${btnBase} bg-[#ebebeb] text-foreground hover:bg-white`,
-  outline: `${btnBase} border border-foreground text-foreground hover:bg-foreground hover:text-[#ebebeb]`,
+  primary: `${btnBase} bg-kola text-white shadow-[0_8px_20px_-8px_hsl(246_76%_55%/0.7)] hover:brightness-110`,
+  dark: `${btnBase} bg-foreground text-white hover:bg-black`,
+  light: `${btnBase} bg-white text-foreground card-shadow hover:bg-white/90`,
+  outline: `${btnBase} bg-white text-foreground card-shadow hover:shadow-[0_8px_24px_-10px_rgba(16,16,24,0.25)]`,
+  ghostDark: `${btnBase} border border-white/20 text-white hover:border-white/60`,
 };
-
-export const BtnChip = ({ on = "dark" }: { on?: "dark" | "light" | "outline" }) => (
-  <span
-    className={`${chipBase} ${
-      on === "dark" ? "bg-[#ebebeb] text-foreground" : on === "light" ? "bg-foreground text-[#ebebeb]" : "bg-foreground text-[#ebebeb] group-hover:bg-[#ebebeb] group-hover:text-foreground"
-    }`}
-  >
-    <ArrowRight size={15} strokeWidth={2.25} />
-  </span>
+export const Arrow = () => (
+  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
 );
 
-/* Underlined text link: "View all projects →" */
-export const TextLink = ({ children }: { children: ReactNode }) => (
-  <span className="group inline-flex items-center gap-2 border-b border-foreground pb-1 text-[15px] font-semibold">
-    {children}
-    <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-  </span>
-);
-
-/* Words light up one by one as the paragraph scrolls through the viewport. */
-const Word = ({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) => {
-  const opacity = useTransform(progress, range, [0.2, 1]);
+/* Statement whose words light up as it scrolls through the viewport. Accent segments stay indigo. */
+const Word = ({
+  children,
+  progress,
+  range,
+  accent,
+}: {
+  children: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+  accent: boolean;
+}) => {
+  const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.25em]">
+    <motion.span style={{ opacity }} className={`inline-block mr-[0.25em] ${accent ? "text-kola" : ""}`}>
       {children}
     </motion.span>
   );
 };
 
-export const ScrollText = ({ text, className = "" }: { text: string; className?: string }) => {
+export const ScrollText = ({ parts, className = "" }: { parts: { t: string; accent?: boolean }[]; className?: string }) => {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
-  const words = text.split(" ");
+  const words = parts.flatMap((p) => p.t.split(" ").filter(Boolean).map((w) => ({ w, accent: !!p.accent })));
   return (
     <p ref={ref} className={className}>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only">{parts.map((p) => p.t).join(" ")}</span>
       <span aria-hidden="true">
-        {words.map((w, i) => (
-          <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-            {w}
+        {words.map((x, i) => (
+          <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} accent={x.accent}>
+            {x.w}
           </Word>
         ))}
       </span>
