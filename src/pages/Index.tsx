@@ -8,6 +8,7 @@ import SectionSkeleton from "@/components/SectionSkeleton";
    The older homepage sections (AboutSection, ServicesSection, …) are still used on other pages. */
 import PendulumHero from "@/components/PendulumHero";
 const TrustIntro = lazy(() => import("@/components/home/TrustIntro"));
+const WhyKola = lazy(() => import("@/components/home/WhyKola"));
 const ServicePillars = lazy(() => import("@/components/home/ServicePillars"));
 const SelectedWork = lazy(() => import("@/components/home/SelectedWork"));
 const ProcessPlans = lazy(() => import("@/components/home/ProcessPlans"));
@@ -97,6 +98,7 @@ const Index = () => {
 
         <Suspense fallback={<SectionLoader />}>
           <TrustIntro />
+          <WhyKola />
           <ServicePillars />
           <SelectedWork />
           <ProcessPlans />

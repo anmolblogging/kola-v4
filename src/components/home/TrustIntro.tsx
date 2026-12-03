@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Check, X, Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Target } from "lucide-react";
-import { Arrow, Card, Chip, Container, CountUp, Hi, Reveal, ScrollText, Section, SectionHeader, Tray, btn } from "./ui";
+import { Check, Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Target } from "lucide-react";
+import { Arrow, Card, Chip, CountUp, Reveal, ScrollText, Section, Tray, btn } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -15,42 +15,25 @@ const MARKETS = ["India", "Australia", "United Kingdom", "UAE", "United States",
 const SERVICE_ICONS = [Globe, Search, Target, Magnet, Bot, Megaphone, PenLine, Palette, Smartphone];
 const VALUES = ["Results driven", "Innovation first", "Client centric", "Quality in the details"];
 
-const COMPARE = [
-  ["Separate vendors for web, SEO and ads", "One team for your website, search and growth"],
-  ["A template with your logo on it", "Built around your business goals"],
-  ["SEO bolted on after launch", "SEO-ready from the first page"],
-  ["Invisible to ChatGPT and Gemini", "Optimised for AI search (AEO & GEO)"],
-  ["Reports only when you chase", "Clear performance reports every month"],
-  ["A different contact every time", "One dedicated account manager"],
-];
-
 const TrustIntro = () => (
   <>
-    {/* Client logos: one calm row, label between hairlines */}
+    {/* Client logos: a slow marquee, pauses on hover */}
     <section aria-label="Clients" className="pb-10 md:pb-14">
-      <Container>
-        <Reveal>
-          <div className="flex items-center gap-4">
-            <span className="h-px flex-1 bg-black/10" />
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground/50">
-              Trusted by <span className="text-foreground">199+ brands</span> across 6 markets
-            </p>
-            <span className="h-px flex-1 bg-black/10" />
-          </div>
-          <ul className="mt-6 md:mt-8 grid grid-cols-3 md:grid-cols-6 items-center gap-x-6 gap-y-4">
-            {LOGOS.map((l) => (
-              <li key={l.alt} className="flex h-20 md:h-24 items-center justify-center">
-                <img
-                  src={l.src}
-                  alt={l.alt}
-                  loading="lazy"
-                  className="h-full w-full object-contain brightness-0 opacity-45 transition-opacity duration-300 hover:opacity-90"
-                />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Container>
+      <div className="kola-marquee-wrap fade-edges overflow-hidden">
+        <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "40s" }}>
+          {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
+            <li key={i} className="flex h-20 w-40 md:h-24 md:w-56 shrink-0 items-center justify-center px-5 md:px-8">
+              <img
+                src={l.src}
+                alt={i < LOGOS.length ? l.alt : ""}
+                aria-hidden={i >= LOGOS.length}
+                loading="lazy"
+                className="h-full w-full object-contain brightness-0 opacity-50 transition-opacity duration-300 hover:opacity-90"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
     {/* About: statement, then a bento of facts */}
@@ -147,51 +130,6 @@ const TrustIntro = () => (
       </Tray>
     </Section>
 
-    {/* Why Kola: side-by-side comparison */}
-    <Section id="why-kola">
-      <SectionHeader
-        chip="Why Kola"
-        title={
-          <>
-            What you usually get, versus <Hi>what we do.</Hi>
-          </>
-        }
-        intro="Choosing an agency is hard because so few make it clear how they work. So here it is, side by side."
-      />
-      <Reveal>
-        <Tray className="mx-auto max-w-[920px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
-            <Card className="p-6 md:p-8">
-              <h3 className="font-display text-[20px] font-medium tracking-[-0.02em] text-foreground/60">Elsewhere</h3>
-              <ul className="mt-5">
-                {COMPARE.map(([other]) => (
-                  <li key={other} className="flex items-center gap-3 border-t border-black/[0.06] py-3.5 text-[15px] text-foreground/60 md:min-h-[58px]">
-                    <X size={15} className="shrink-0 text-foreground/35" />
-                    {other}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-            <div className="r-20 kola-panel p-6 md:p-8 text-white">
-              <h3 className="flex items-center gap-2.5 font-display text-[20px] font-medium tracking-[-0.02em]">
-                <img src="/KolaFavicon.jpg" alt="" className="r-12 h-7 w-7" />
-                Kola
-              </h3>
-              <ul className="mt-5">
-                {COMPARE.map(([, kola]) => (
-                  <li key={kola} className="flex items-center gap-3 border-t border-white/10 py-3.5 text-[15px] font-medium md:min-h-[58px]">
-                    <span className="keep-round flex h-5 w-5 shrink-0 items-center justify-center bg-white text-foreground">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                    {kola}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Tray>
-      </Reveal>
-    </Section>
   </>
 );
 

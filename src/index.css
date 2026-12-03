@@ -213,3 +213,12 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Platform orbit: rings turn slowly, logos stay upright */
+@keyframes kola-spin { to { transform: rotate(360deg); } }
+.orbit { container-type: inline-size; }
+.orbit-ring { animation: kola-spin var(--orbit-speed, 60s) linear infinite; }
+.orbit-ring.reverse { animation-direction: reverse; }
+.orbit-item { animation: kola-spin var(--orbit-speed, 60s) linear infinite reverse; }
+.orbit-ring.reverse .orbit-item { animation-direction: normal; }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item { animation: none; } }

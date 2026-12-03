@@ -4,34 +4,82 @@ import {
   SiGooglesearchconsole, SiGoogletagmanager, SiSemrush, SiMeta, SiHubspot, SiZapier, SiCanva,
   SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
+import type { IconType } from "react-icons";
 import { Hi, Reveal, Section, SectionHeader, Tray } from "./ui";
 
-const PLATFORMS = [
-  { icon: SiWordpress, name: "WordPress" },
-  { icon: SiShopify, name: "Shopify" },
-  { icon: SiWoocommerce, name: "WooCommerce" },
-  { icon: SiWebflow, name: "Webflow" },
-  { icon: SiFramer, name: "Framer" },
-  { icon: SiFigma, name: "Figma" },
-  { icon: SiReact, name: "React" },
-  { icon: SiNextdotjs, name: "Next.js" },
-  { icon: SiTailwindcss, name: "Tailwind CSS" },
-  { icon: SiTypescript, name: "TypeScript" },
-  { icon: SiNodedotjs, name: "Node.js" },
-  { icon: SiPython, name: "Python" },
-  { icon: SiGoogleanalytics, name: "Google Analytics" },
-  { icon: SiGooglesearchconsole, name: "Search Console" },
-  { icon: SiGoogletagmanager, name: "Tag Manager" },
-  { icon: SiGoogleads, name: "Google Ads" },
-  { icon: SiMeta, name: "Meta Ads" },
-  { icon: SiSemrush, name: "Semrush" },
-  { icon: SiHubspot, name: "HubSpot" },
-  { icon: SiZapier, name: "Zapier" },
-  { icon: SiSupabase, name: "Supabase" },
-  { icon: SiVercel, name: "Vercel" },
-  { icon: SiCloudflare, name: "Cloudflare" },
-  { icon: SiCanva, name: "Canva" },
+type P = { icon: IconType; name: string; color: string };
+const p = (icon: IconType, name: string, color: string): P => ({ icon, name, color });
+
+const GROUPS: { title: string; items: P[] }[] = [
+  {
+    title: "Websites & stores",
+    items: [
+      p(SiWordpress, "WordPress", "#21759B"),
+      p(SiShopify, "Shopify", "#7AB55C"),
+      p(SiWoocommerce, "WooCommerce", "#96588A"),
+      p(SiWebflow, "Webflow", "#146EF5"),
+      p(SiFramer, "Framer", "#0055FF"),
+      p(SiFigma, "Figma", "#F24E1E"),
+      p(SiCanva, "Canva", "#00C4CC"),
+    ],
+  },
+  {
+    title: "Custom builds",
+    items: [
+      p(SiReact, "React", "#149ECA"),
+      p(SiNextdotjs, "Next.js", "#111111"),
+      p(SiTailwindcss, "Tailwind CSS", "#06B6D4"),
+      p(SiTypescript, "TypeScript", "#3178C6"),
+      p(SiNodedotjs, "Node.js", "#5FA04E"),
+      p(SiPython, "Python", "#3776AB"),
+      p(SiSupabase, "Supabase", "#3FCF8E"),
+    ],
+  },
+  {
+    title: "Search & ads",
+    items: [
+      p(SiGoogleanalytics, "Google Analytics", "#E37400"),
+      p(SiGooglesearchconsole, "Search Console", "#458CF5"),
+      p(SiGoogletagmanager, "Tag Manager", "#246FDB"),
+      p(SiGoogleads, "Google Ads", "#4285F4"),
+      p(SiMeta, "Meta Ads", "#0467DF"),
+      p(SiSemrush, "Semrush", "#FF642D"),
+    ],
+  },
+  {
+    title: "Automation & hosting",
+    items: [
+      p(SiHubspot, "HubSpot", "#FF7A59"),
+      p(SiZapier, "Zapier", "#FF4F00"),
+      p(SiVercel, "Vercel", "#111111"),
+      p(SiCloudflare, "Cloudflare", "#F38020"),
+    ],
+  },
 ];
+
+const ALL = GROUPS.flatMap((g) => g.items);
+const INNER = [0, 1, 3, 7, 8, 14, 17, 21].map((i) => ALL[i]);
+const OUTER = ALL.filter((x) => !INNER.includes(x)).slice(0, 12);
+
+/* Logos placed evenly on a circle; the ring turns and each logo counter-turns to stay upright. */
+const Ring = ({ items, radius, speed, reverse = false }: { items: P[]; radius: number; speed: string; reverse?: boolean }) => (
+  <div className={`orbit-ring absolute inset-0 ${reverse ? "reverse" : ""}`} style={{ ["--orbit-speed" as string]: speed }}>
+    {items.map(({ icon: Icon, name, color }, i) => {
+      const a = (360 / items.length) * i;
+      return (
+        <span
+          key={name}
+          className="absolute left-1/2 top-1/2"
+          style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-${radius}cqw) rotate(${-a}deg)` }}
+        >
+          <span className="orbit-item r-14 flex h-[11cqw] w-[11cqw] max-h-14 max-w-14 min-h-9 min-w-9 items-center justify-center bg-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)]">
+            <Icon color={color} className="h-[52%] w-[52%]" />
+          </span>
+        </span>
+      );
+    })}
+  </div>
+);
 
 const VOICES = [
   {
@@ -68,17 +116,44 @@ const PlatformsVoices = () => (
       />
       <Reveal>
         <Tray>
-          <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 md:gap-3">
-            {PLATFORMS.map(({ icon: Icon, name }) => (
-              <li
-                key={name}
-                className="r-20 group flex flex-col items-center justify-center gap-3 bg-white card-shadow px-2 py-6 md:py-7 text-center transition-transform duration-300 hover:-translate-y-1"
-              >
-                <Icon size={28} aria-hidden="true" className="text-foreground/80 transition-colors duration-300 group-hover:text-kola" />
-                <span className="text-[13px] md:text-[14px] font-medium leading-tight text-foreground/75">{name}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-2 md:gap-3">
+            {/* Orbit: Kola in the middle, the tools around it */}
+            <div className="r-20 kola-panel flex items-center justify-center overflow-hidden p-4 md:p-6" aria-hidden="true">
+              <div className="orbit relative aspect-square w-full max-w-[520px]">
+                <span className="keep-round absolute inset-[11%] border border-white/15" />
+                <span className="keep-round absolute inset-[28%] border border-white/15" />
+                <Ring items={OUTER} radius={39} speed="80s" />
+                <Ring items={INNER} radius={22} speed="55s" reverse />
+                <img
+                  src="/KolaFavicon.jpg"
+                  alt=""
+                  className="r-20 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-24 max-w-24 -translate-x-1/2 -translate-y-1/2 shadow-[0_0_0_10px_rgba(255,255,255,0.06),0_20px_40px_-10px_hsl(246_76%_55%/0.8)]"
+                />
+              </div>
+            </div>
+
+            {/* The same tools by name, grouped by what we use them for */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
+              {GROUPS.map((g) => (
+                <div key={g.title} className="r-20 bg-white card-shadow p-5 md:p-6">
+                  <h3 className="font-display text-[18px] font-medium tracking-[-0.02em]">{g.title}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {g.items.map(({ icon: Icon, name, color }) => (
+                      <li
+                        key={name}
+                        className="r-20 flex items-center gap-2 bg-[#f4f4f7] py-1.5 pl-2 pr-3 text-[13.5px] font-medium text-foreground/80"
+                      >
+                        <span className="keep-round flex h-6 w-6 items-center justify-center bg-white">
+                          <Icon size={13} color={color} aria-hidden="true" />
+                        </span>
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </Tray>
       </Reveal>
     </Section>

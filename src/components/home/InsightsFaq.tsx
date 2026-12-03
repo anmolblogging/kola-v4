@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { WP_API_BASE } from "@/components/ProjectsSection";
 import { POST_FIELDS, normalizePost, type NormalizedPost, type WPPost } from "@/components/BlogSection";
 import ContactForm from "@/components/ContactForm";
-import { Arrow, Body, Chip, H2, Hi, Reveal, Section, SectionHeader, Tray, btn } from "./ui";
+import { Arrow, Body, Chip, H2, Hi, Reveal, Section, SectionHeader, btn } from "./ui";
 
 const FAQS = [
   {
@@ -109,18 +109,24 @@ const InsightsFaq = () => {
         </Reveal>
       </Section>
 
-      {/* FAQ: one centred column */}
+      {/* FAQ: heading stays put on the left, questions on the right */}
       <Section id="faq">
-        <SectionHeader
-          chip="FAQ"
-          title={
-            <>
+        <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <Chip>FAQ</Chip>
+            <H2 className="mt-5">
               Questions, <Hi>answered.</Hi>
-            </>
-          }
-        />
-        <Reveal>
-          <Tray className="mx-auto max-w-[820px]">
+            </H2>
+            <Body className="mt-4 max-w-[38ch]">
+              The things people ask us most before starting. Can't find yours? Ask us directly and we'll get back to you.
+            </Body>
+            <button type="button" onClick={() => setContactOpen(true)} className={`${btn.primary} mt-7`}>
+              Ask a question
+              <Arrow />
+            </button>
+          </Reveal>
+
+          <Reveal delay={0.1}>
             <ul className="flex flex-col gap-2">
               {FAQS.map((f, i) => {
                 const isOpen = open === i;
@@ -158,8 +164,8 @@ const InsightsFaq = () => {
                 );
               })}
             </ul>
-          </Tray>
-        </Reveal>
+          </Reveal>
+        </div>
       </Section>
 
       {/* Closing call to action */}
