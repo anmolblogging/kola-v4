@@ -1,10 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { Bot, Globe, Magnet, Megaphone, Palette, PenLine, Plus, Search, Smartphone, Sparkles, Target } from "lucide-react";
-import { Hi, Reveal, Section, SectionHeader } from "./ui";
-
-/* Five reasons as expanding panels: one is open at a time, the rest wait as slim strips.
-   Hover or tap a strip to open it. On phones they stack and open in place. */
+import type { ReactNode } from "react";
+import { Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Sparkles, Target } from "lucide-react";
+import { Hi, Section, SectionHeader } from "./ui";
 
 const Line = ({ w, className = "" }: { w: string; className?: string }) => (
   <span className={`r-20 block h-2 bg-black/[0.08] ${className}`} style={{ width: w }} />
@@ -114,116 +110,51 @@ const REASONS: { title: string; short: string; desc: string; visual: ReactNode }
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
-const WhyKola = () => {
-  const [active, setActive] = useState(0);
+const WhyKola = () => (
+  <Section id="why-kola">
+    <SectionHeader
+      chip="Why Kola"
+      title={
+        <>
+          Built to be found. <Hi>Run by one team.</Hi>
+        </>
+      }
+      intro="Five things you get with every project, whatever its size."
+    />
 
-  return (
-    <Section id="why-kola">
-      <SectionHeader
-        chip="Why Kola"
-        title={
-          <>
-            Built to be found. <Hi>Run by one team.</Hi>
-          </>
-        }
-        intro="Five things you get with every project, whatever its size."
-      />
-
-      {/* Desktop: a row of panels, the open one is wide */}
-      <Reveal className="hidden lg:block">
-        <div className="flex h-[440px] gap-3">
-          {REASONS.map((r, i) => {
-            const on = i === active;
-            return (
-              <button
-                key={r.title}
-                type="button"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
-                aria-expanded={on}
-                className={`r-28 relative overflow-hidden text-left transition-[flex-grow,background-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                  on ? "bg-white card-shadow" : "bg-black/[0.045] hover:bg-black/[0.07]"
-                }`}
-                style={{ flexGrow: on ? 6 : 1, flexBasis: 0, minWidth: 0 }}
-              >
-                {on ? (
-                  <motion.div
-                    key="open"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 0.18 }}
-                    className="flex h-full w-full flex-col p-2.5"
-                  >
-                    <div className="r-20 flex flex-1 items-center justify-center overflow-hidden bg-[#f4f4f7]" aria-hidden="true">
-                      {r.visual}
-                    </div>
-                    <div className="flex items-end justify-between gap-6 px-4 pb-4 pt-5">
-                      <div className="min-w-0">
-                        <h3 className="font-display text-[26px] font-medium leading-tight tracking-[-0.035em]">{r.title}</h3>
-                        <p className="mt-2 max-w-[52ch] text-[15px] leading-[23px] text-foreground/60">{r.desc}</p>
-                      </div>
-                      <span className="font-display text-[44px] font-medium leading-none tracking-[-0.05em] text-kola">{num(i)}</span>
-                    </div>
-                  </motion.div>
-                ) : (
-                  <span className="flex h-full w-full flex-col items-center justify-between py-6">
-                    <span className="font-display text-[17px] font-medium text-foreground/45">{num(i)}</span>
-                    <span
-                      className="whitespace-nowrap font-display text-[19px] font-medium tracking-[-0.02em] text-foreground/75"
-                      style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-                    >
-                      {r.short}
-                    </span>
-                    <span className="keep-round flex h-9 w-9 items-center justify-center bg-white text-foreground card-shadow">
-                      <Plus size={16} />
-                    </span>
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
-
-      {/* Phone and tablet: stacked, tap to open */}
-      <ul className="flex flex-col gap-2.5 lg:hidden">
-        {REASONS.map((r, i) => {
-          const on = i === active;
-          return (
-            <li key={r.title} className={`r-20 overflow-hidden transition-colors duration-300 ${on ? "bg-white card-shadow" : "bg-black/[0.045]"}`}>
-              <button
-                type="button"
-                onClick={() => setActive(on ? -1 : i)}
-                aria-expanded={on}
-                className="flex w-full items-center gap-4 px-5 py-4 text-left"
-              >
-                <span className={`font-display text-[15px] font-medium tabular-nums ${on ? "text-kola" : "text-foreground/45"}`}>{num(i)}</span>
-                <span className="flex-1 font-display text-[18px] font-medium leading-snug tracking-[-0.02em]">{r.title}</span>
-                <span
-                  className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
-                    on ? "rotate-45 bg-kola text-white" : "bg-white text-foreground"
-                  }`}
-                >
-                  <Plus size={15} />
-                </span>
-              </button>
-              <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                <div className="overflow-hidden">
-                  <div className="px-2.5 pb-2.5">
-                    <div className="r-14 flex h-44 items-center justify-center overflow-hidden bg-[#f4f4f7]" aria-hidden="true">
-                      {r.visual}
-                    </div>
-                    <p className="px-2.5 pb-3 pt-4 text-[15px] leading-[23px] text-foreground/65">{r.desc}</p>
-                  </div>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </Section>
-  );
-};
+    {/* Each reason is a wide card: words on one side, a picture on the other.
+        Cards stay in place as you scroll and the next one slides over. */}
+    <ol className="flex flex-col gap-4 md:gap-5">
+      {REASONS.map((r, i) => (
+        <li
+          key={r.title}
+          className="r-28 sticky grid grid-cols-1 gap-2.5 bg-white p-2.5 shadow-[0_-12px_30px_-18px_rgba(16,16,24,0.25),0_1px_2px_rgba(16,16,24,0.05)] md:grid-cols-2"
+          style={{ top: `${104 + i * 14}px` }}
+        >
+          <div className={`flex flex-col justify-between gap-8 p-5 md:p-9 ${i % 2 === 1 ? "md:order-2" : ""}`}>
+            <span className="flex items-center gap-3 text-[13px] font-medium text-foreground/50">
+              <span className="r-12 flex h-9 min-w-9 items-center justify-center bg-kola px-2 font-display text-[15px] font-medium tabular-nums text-white">
+                {num(i)}
+              </span>
+              of {num(REASONS.length - 1)}
+            </span>
+            <div>
+              <h3 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.04em] text-balance">
+                {r.title}
+              </h3>
+              <p className="mt-3 max-w-[44ch] text-[16px] leading-[26px] text-foreground/60">{r.desc}</p>
+            </div>
+          </div>
+          <div
+            className="r-20 flex h-52 items-center justify-center overflow-hidden bg-[#f4f4f7] md:h-[300px]"
+            aria-hidden="true"
+          >
+            {r.visual}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+);
 
 export default WhyKola;
