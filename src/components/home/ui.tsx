@@ -3,85 +3,142 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
 /* ─────────────────────────────────────────────────────────────
-   Homepage design system (light, card-based, one indigo accent).
+   Site design system: OPEN layout, no boxes.
 
-   • Section    80px mobile / 112px desktop padding, top and bottom
-   • Container  1200px max, 20px / 32px gutters
-   • Header     centred: chip → 20px → heading → 16px → intro → 56px → content
+   Content sits directly on full-width bands. Structure comes from
+   whitespace, big type, hairline rules and band colour, never from
+   cards, trays, shadows or rounded containers.
+
+   • Bands      every <Section> is a full-width band: tone "grey" (page),
+                "white" or "dark" (indigo-black, full bleed). Alternate them.
+   • Spacing    64px mobile / 104px desktop above and below, every band
+   • Container  1240px max, 20px / 40px gutters
+   • Header     eyebrow → 16px → heading → 16px → intro → 48–64px → content
+                left-aligned by default; centre only for short, symmetric bands
    • Heading    Inter Tight 500, one size everywhere, accent on key words
-   • Cards      white, 20px radius, soft shadow; grouped in a 28px "tray"
-   • Accent     Kola indigo, used for buttons, key words and small marks
+   • Dividers   1px hairlines (border-line / border-line-dark); grids of
+                items are separated by hairlines, not placed in cards
+   • Radius     only on media (images r-14) and controls (buttons, inputs,
+                pills, icon chips). Never on a section or a group of content.
+   • Accent     Kola indigo for buttons, key words, small marks
    ───────────────────────────────────────────────────────────── */
 
 export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-[1200px] px-5 md:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-[1240px] px-5 md:px-10 ${className}`}>{children}</div>
 );
 
+export type Tone = "grey" | "white" | "dark";
+
+const TONE: Record<Tone, string> = {
+  grey: "",
+  white: "bg-white",
+  dark: "kola-panel text-white",
+};
+
+/* A full-width band. `tone` sets its background; content is held in the container. */
 export const Section = ({
   id,
   children,
   className = "",
   label,
+  tone = "grey",
+  bleed = false,
 }: {
   id?: string;
   children: ReactNode;
   className?: string;
   label?: string;
+  tone?: Tone;
+  /** true = children are not wrapped in the container (for marquees, full-bleed media) */
+  bleed?: boolean;
 }) => (
-  <section id={id} aria-label={label} className={`py-10 md:py-14 ${className}`}>
-    <Container>{children}</Container>
+  <section id={id} aria-label={label} data-tone={tone} className={`py-16 md:py-[104px] ${TONE[tone]} ${className}`}>
+    {bleed ? children : <Container>{children}</Container>}
   </section>
 );
 
+/* Hairline colours for the current band */
+export const line = "border-foreground/[0.12]";
+export const lineDark = "border-white/[0.14]";
+
+/* Eyebrow label: plain text with a small indigo square, no pill */
 export const Chip = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
   <p
-    className={`r-20 inline-flex items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.1em] ${
-      dark ? "bg-white/10 text-white/80" : "bg-white text-foreground/70 card-shadow"
+    className={`inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] ${
+      dark ? "text-white/65" : "text-foreground/60"
     }`}
   >
-    <span className={`keep-round h-1.5 w-1.5 ${dark ? "bg-white" : "bg-kola"}`} aria-hidden="true" />
+    <span className={`h-2 w-2 ${dark ? "bg-white" : "bg-kola"}`} aria-hidden="true" />
     {children}
   </p>
 );
 
 export const H2 = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <h2
-    className={`font-display text-[clamp(2rem,4.4vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.04em] text-balance ${className}`}
+    className={`font-display text-[clamp(2.1rem,4.8vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.045em] text-balance ${className}`}
   >
     {children}
   </h2>
 );
 
-/* Accent word(s) inside a heading */
-export const Hi = ({ children }: { children: ReactNode }) => <span className="text-kola">{children}</span>;
-
-export const Body = ({ children, className = "", dark = false }: { children: ReactNode; className?: string; dark?: boolean }) => (
-  <p className={`text-[16px] leading-[26px] ${dark ? "text-white/65" : "text-foreground/65"} ${className}`}>{children}</p>
+/* Accent word(s) inside a heading. On dark bands pass `dark` for a lighter indigo. */
+export const Hi = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
+  <span className={dark ? "text-[#aaa4ff]" : "text-kola"}>{children}</span>
 );
 
+export const Body = ({ children, className = "", dark = false }: { children: ReactNode; className?: string; dark?: boolean }) => (
+  <p className={`text-[16px] leading-[26px] md:text-[17px] md:leading-[28px] ${dark ? "text-white/65" : "text-foreground/65"} ${className}`}>
+    {children}
+  </p>
+);
+
+/* Eyebrow + heading on the left, optional intro / action on the right (or all centred). */
 export const SectionHeader = ({
   chip,
   title,
   intro,
+  action,
   dark = false,
+  center = false,
 }: {
   chip: string;
   title: ReactNode;
   intro?: ReactNode;
+  action?: ReactNode;
   dark?: boolean;
-}) => (
-  <Reveal className="mx-auto mb-10 md:mb-14 flex max-w-[760px] flex-col items-center text-center">
-    <Chip dark={dark}>{chip}</Chip>
-    <H2 className="mt-5">{title}</H2>
-    {intro && (
-      <Body dark={dark} className="mt-4 max-w-[52ch]">
-        {intro}
-      </Body>
-    )}
-  </Reveal>
-);
+  center?: boolean;
+}) =>
+  center ? (
+    <Reveal className="mx-auto mb-12 md:mb-16 flex max-w-[820px] flex-col items-center text-center">
+      <Chip dark={dark}>{chip}</Chip>
+      <H2 className="mt-5">{title}</H2>
+      {intro && (
+        <Body dark={dark} className="mt-5 max-w-[54ch]">
+          {intro}
+        </Body>
+      )}
+      {action && <div className="mt-7">{action}</div>}
+    </Reveal>
+  ) : (
+    <Reveal className="mb-12 md:mb-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+      <div>
+        <Chip dark={dark}>{chip}</Chip>
+        <H2 className="mt-5 max-w-[18ch]">{title}</H2>
+      </div>
+      {(intro || action) && (
+        <div className="lg:pb-2">
+          {intro && (
+            <Body dark={dark} className="max-w-[46ch]">
+              {intro}
+            </Body>
+          )}
+          {action && <div className={intro ? "mt-6" : ""}>{action}</div>}
+        </div>
+      )}
+    </Reveal>
+  );
 
-/* Top of every inside page: clears the fixed menu bar, then chip → h1 → intro */
+/* Top of every inside page: clears the fixed menu bar. Left-aligned, large. */
 export const PageHero = ({
   chip,
   title,
@@ -93,21 +150,23 @@ export const PageHero = ({
   intro?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="pt-36 md:pt-44 pb-10 md:pb-14">
+  <section className="pt-36 md:pt-48 pb-14 md:pb-20">
     <Container>
-      <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+      <Reveal>
         <Chip>{chip}</Chip>
-        <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+        <h1 className="mt-6 max-w-[16ch] font-display text-[clamp(2.75rem,7.4vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
           {title}
         </h1>
-        {intro && <Body className="mt-5 max-w-[58ch] md:text-[18px] md:leading-[29px]">{intro}</Body>}
-        {children && <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>}
+        <div className={`mt-10 md:mt-14 grid grid-cols-1 gap-8 border-t ${line} pt-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
+          <div>{intro && <Body className="max-w-[56ch] md:text-[19px] md:leading-[31px]">{intro}</Body>}</div>
+          {children && <div className="flex flex-wrap items-start gap-3 lg:justify-end">{children}</div>}
+        </div>
       </Reveal>
     </Container>
   </section>
 );
 
-/* Dark closing call-to-action panel used at the bottom of pages */
+/* Closing call to action: a full-width dark band, not a panel. */
 export const CtaPanel = ({
   chip = "Start a project",
   title,
@@ -119,29 +178,28 @@ export const CtaPanel = ({
   text?: ReactNode;
   children?: ReactNode;
 }) => (
-  <Section className="!pb-20 md:!pb-28">
-    <Reveal>
-      <div className="r-28 kola-panel flex flex-col items-center px-6 py-16 text-center text-white md:px-16 md:py-24">
+  <Section tone="dark">
+    <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+      <div>
         <Chip dark>{chip}</Chip>
-        <H2 className="mt-5 max-w-[18ch] !text-[clamp(2.25rem,5.2vw,4rem)]">{title}</H2>
-        {text && (
-          <Body dark className="mt-5 max-w-[48ch]">
-            {text}
-          </Body>
-        )}
-        {children && <div className="mt-9 flex flex-col gap-3 sm:flex-row">{children}</div>}
+        <h2 className="mt-6 max-w-[14ch] font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
+          {title}
+        </h2>
+      </div>
+      <div>
+        {text && <Body dark>{text}</Body>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </Reveal>
   </Section>
 );
 
-/* Soft grey tray that groups white cards */
+/* Deprecated box helpers, kept only so older imports compile. They render no box. */
 export const Tray = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`r-28 border border-black/[0.05] bg-black/[0.035] p-2 md:p-3 ${className}`}>{children}</div>
+  <div className={className}>{children}</div>
 );
-
 export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`r-20 bg-white card-shadow ${className}`}>{children}</div>
+  <div className={className}>{children}</div>
 );
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -170,14 +228,26 @@ export const Reveal = ({
 const btnBase =
   "r-14 group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-5 text-[15px] font-medium transition-all duration-300";
 export const btn = {
-  primary: `${btnBase} bg-kola text-white shadow-[0_8px_20px_-8px_hsl(246_76%_55%/0.7)] hover:brightness-110`,
+  primary: `${btnBase} bg-kola text-white hover:brightness-110`,
   dark: `${btnBase} bg-foreground text-white hover:bg-black`,
-  light: `${btnBase} bg-white text-foreground card-shadow hover:bg-white/90`,
-  outline: `${btnBase} bg-white text-foreground card-shadow hover:shadow-[0_8px_24px_-10px_rgba(16,16,24,0.25)]`,
-  ghostDark: `${btnBase} border border-white/20 text-white hover:border-white/60`,
+  light: `${btnBase} bg-white text-foreground hover:bg-white/90`,
+  outline: `${btnBase} border border-foreground/20 text-foreground hover:border-foreground`,
+  ghostDark: `${btnBase} border border-white/25 text-white hover:border-white`,
 };
 export const Arrow = () => (
   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+);
+
+/* Underlined text link with arrow */
+export const TextLink = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
+  <span
+    className={`group inline-flex items-center gap-2 border-b pb-1 text-[15px] font-medium ${
+      dark ? "border-white/40 text-white hover:border-white" : "border-foreground/40 text-foreground hover:border-foreground"
+    }`}
+  >
+    {children}
+    <Arrow />
+  </span>
 );
 
 /* Statement whose words light up as it scrolls through the viewport. Accent segments stay indigo. */
