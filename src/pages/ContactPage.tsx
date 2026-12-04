@@ -15,18 +15,19 @@ import {
 
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import { Card, Hi, PageHero, Reveal, Section, Tray, btn } from "@/components/home/ui";
+import { Chip, Hi, PageHero, Reveal, Section, btn, line } from "@/components/home/ui";
 
 const labelCls = "mb-2 block text-[14px] font-medium text-foreground/80";
 const fieldCls =
-  "r-14 w-full border border-transparent bg-[#f4f4f7] px-4 text-[15px] text-foreground outline-none transition placeholder:text-foreground/35 focus:border-[hsl(246_76%_55%)] focus:bg-white focus:ring-4 focus:ring-[hsl(246_76%_55%/0.15)]";
+  "r-14 w-full border border-foreground/[0.12] bg-foreground/[0.04] px-4 text-[16px] text-foreground outline-none transition placeholder:text-foreground/35 hover:border-foreground/25 focus:border-[hsl(246_76%_55%)] focus:bg-white focus:ring-4 focus:ring-[hsl(246_76%_55%/0.15)] md:text-[15px]";
 const inputCls = `${fieldCls} h-12`;
 
-const iconCls = "r-12 flex h-10 w-10 shrink-0 items-center justify-center bg-white/10 text-white";
-const detailLabel = "text-[13px] font-medium text-white/55";
-const detailValue = "mt-0.5 block text-[15px] font-medium leading-[23px] text-white";
+const detailRow = `flex items-start gap-4 border-b ${line} py-6`;
+const iconCls = "mt-0.5 shrink-0 text-kola";
+const detailLabel = "text-[12px] font-semibold uppercase tracking-[0.1em] text-foreground/55";
+const detailValue = "mt-1.5 block text-[16px] font-medium leading-[25px] text-foreground";
 const socialCls =
-  "r-20 inline-flex h-9 items-center gap-2 border border-white/20 px-3.5 text-[13px] font-medium text-white transition hover:border-white/60";
+  "r-20 inline-flex h-9 items-center gap-2 border border-foreground/15 px-3.5 text-[13px] font-medium text-foreground transition hover:border-foreground";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -95,12 +96,11 @@ const ContactPage = () => {
         intro="Whether you need a high-converting website, organic visibility that compounds over time, or a scalable paid acquisition strategy, our team is ready."
       />
 
-      <Section label="Contact form and details" className="!pt-0">
+      <Section label="Contact form and details" tone="white">
         <Reveal>
-          <Tray>
-            <div className="grid grid-cols-1 items-stretch gap-2 md:gap-3 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
               {/* Form (posts to /api/contact) */}
-              <Card className="relative min-w-0 overflow-hidden p-5 sm:p-7 md:p-10">
+              <div className="relative min-w-0 lg:pr-16 xl:pr-20">
                 <AnimatePresence mode="wait">
                   {status === "success" ? (
                     <motion.div
@@ -108,16 +108,14 @@ const ContactPage = () => {
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      className="flex h-full flex-col items-center justify-center py-14 text-center"
+                      className="flex h-full flex-col items-start justify-center py-6 text-left lg:py-14"
                       role="status"
                     >
-                      <div className="keep-round mb-5 flex h-16 w-16 items-center justify-center bg-kola-soft text-kola">
-                        <CheckCircle2 size={32} />
-                      </div>
-                      <h2 className="font-display text-[26px] font-medium leading-tight tracking-[-0.03em]">
+                      <CheckCircle2 size={44} strokeWidth={1.5} className="mb-6 text-kola" aria-hidden="true" />
+                      <h2 className="font-display text-[32px] font-medium leading-tight tracking-[-0.04em] md:text-[40px]">
                         We'll be in touch!
                       </h2>
-                      <p className="mx-auto mb-8 mt-2 max-w-md text-[15px] leading-[23px] text-foreground/60">
+                      <p className="mb-8 mt-3 max-w-md text-[16px] leading-[26px] text-foreground/65">
                         Thanks for reaching out to Kola Communications. We've received your message and will respond within 24 hours.
                       </p>
                       <button
@@ -146,11 +144,11 @@ const ContactPage = () => {
                       onSubmit={handleSubmit}
                       className="space-y-5"
                     >
-                      <div>
-                        <h2 className="font-display text-[26px] font-medium leading-tight tracking-[-0.03em] md:text-[30px]">
+                      <div className="pb-3">
+                        <h2 className="font-display text-[30px] font-medium leading-tight tracking-[-0.04em] md:text-[40px]">
                           Start a project
                         </h2>
-                        <p className="mt-2 text-[15px] leading-[23px] text-foreground/60">
+                        <p className="mt-3 text-[16px] leading-[26px] text-foreground/65">
                           Tell us about your timeline, goals, and project scope.
                         </p>
                       </div>
@@ -242,77 +240,66 @@ const ContactPage = () => {
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className={`${btn.primary} w-full disabled:cursor-not-allowed disabled:opacity-50`}
+                        className={`${btn.primary} w-full sm:w-auto sm:min-w-[220px] disabled:cursor-not-allowed disabled:opacity-50`}
                       >
                         {status === "loading" ? "Sending..." : "Send Message"}
                         <Send size={15} />
                       </button>
 
                       {status === "error" && (
-                        <p role="alert" className="text-center text-[14px] text-red-500">
+                        <p role="alert" className="text-[14px] text-red-500">
                           Something went wrong while sending your message. Please try again or email us directly.
                         </p>
                       )}
                     </motion.form>
                   )}
                 </AnimatePresence>
-              </Card>
+              </div>
 
               {/* Direct details */}
-              <div className="r-20 kola-panel flex min-w-0 flex-col p-6 text-white sm:p-7 md:p-10">
-                <h2 className="font-display text-[26px] font-medium leading-tight tracking-[-0.03em] md:text-[30px]">
+              <div className={`mt-14 min-w-0 border-t ${line} pt-12 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0 xl:pl-20`}>
+                <Chip>Response within 3–4 hours</Chip>
+                <h2 className="mt-5 font-display text-[30px] font-medium leading-tight tracking-[-0.04em] md:text-[40px]">
                   Direct Information
                 </h2>
-                <p className="r-20 mt-4 inline-flex items-center gap-2 self-start bg-white/10 px-3 py-1.5 text-[12px] font-medium leading-none text-white/80">
-                  <span className="keep-round h-1.5 w-1.5 bg-white" aria-hidden="true" />
-                  Response within 3–4 hours
-                </p>
 
-                <ul className="mt-8 space-y-6">
-                  <li className="flex items-start gap-3.5">
-                    <span className={iconCls} aria-hidden="true">
-                      <Mail size={17} />
-                    </span>
+                <ul className={`mt-8 border-t ${line}`}>
+                  <li className={detailRow}>
+                    <Mail size={20} strokeWidth={1.7} className={iconCls} aria-hidden="true" />
                     <div className="min-w-0">
                       <p className={detailLabel}>Email Us</p>
                       <a
                         href="mailto:business@kolacommunications.com"
-                        className={`${detailValue} break-words hover:underline`}
+                        className={`${detailValue} break-words hover:text-kola`}
                       >
                         business@kolacommunications.com
                       </a>
                     </div>
                   </li>
 
-                  <li className="flex items-start gap-3.5">
-                    <span className={iconCls} aria-hidden="true">
-                      <Phone size={17} />
-                    </span>
+                  <li className={detailRow}>
+                    <Phone size={20} strokeWidth={1.7} className={iconCls} aria-hidden="true" />
                     <div className="min-w-0">
                       <p className={detailLabel}>Call / WhatsApp</p>
-                      <a href="tel:+918928984774" className={`${detailValue} hover:underline`}>
+                      <a href="tel:+918928984774" className={`${detailValue} hover:text-kola`}>
                         +91-8928984774
                       </a>
                     </div>
                   </li>
 
-                  <li className="flex items-start gap-3.5">
-                    <span className={iconCls} aria-hidden="true">
-                      <Clock size={17} />
-                    </span>
+                  <li className={detailRow}>
+                    <Clock size={20} strokeWidth={1.7} className={iconCls} aria-hidden="true" />
                     <div className="min-w-0">
                       <p className={detailLabel}>Business Hours</p>
                       <p className={detailValue}>Mon – Fri: 9:30 AM – 9:00 PM IST</p>
-                      <p className="mt-1 text-[13px] leading-[20px] text-white/55">
+                      <p className="mt-1 text-[14px] leading-[21px] text-foreground/60">
                         (Flexible timezone coverage for US, UK, Australia & UAE)
                       </p>
                     </div>
                   </li>
 
-                  <li className="flex items-start gap-3.5">
-                    <span className={iconCls} aria-hidden="true">
-                      <MapPin size={17} />
-                    </span>
+                  <li className={detailRow}>
+                    <MapPin size={20} strokeWidth={1.7} className={iconCls} aria-hidden="true" />
                     <div className="min-w-0">
                       <p className={detailLabel}>Headquarters</p>
                       <p className={detailValue}>
@@ -323,7 +310,7 @@ const ContactPage = () => {
                   </li>
                 </ul>
 
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
+                <div className="flex flex-wrap items-center gap-2.5 pt-7">
                   <a
                     href="https://in.linkedin.com/company/kolacommunications"
                     target="_blank"
@@ -347,7 +334,6 @@ const ContactPage = () => {
                 </div>
               </div>
             </div>
-          </Tray>
         </Reveal>
       </Section>
 

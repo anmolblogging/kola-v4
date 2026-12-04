@@ -5,7 +5,7 @@ import {
   SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { Hi, Reveal, Section, SectionHeader, Tray } from "./ui";
+import { Hi, Reveal, Section, SectionHeader, line } from "./ui";
 
 type P = { icon: IconType; name: string; color: string };
 const p = (icon: IconType, name: string, color: string): P => ({ icon, name, color });
@@ -72,8 +72,8 @@ const Ring = ({ items, radius, speed, reverse = false }: { items: P[]; radius: n
           className="absolute left-1/2 top-1/2"
           style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-${radius}cqw) rotate(${-a}deg)` }}
         >
-          <span className="orbit-item r-14 flex h-[11cqw] w-[11cqw] max-h-14 max-w-14 min-h-9 min-w-9 items-center justify-center bg-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)]">
-            <Icon color={color} className="h-[52%] w-[52%]" />
+          <span className={`orbit-item r-12 flex h-[11cqw] w-[11cqw] max-h-14 max-w-14 min-h-9 min-w-9 items-center justify-center border ${line} bg-white`}>
+            <Icon color={color} className="h-[50%] w-[50%]" />
           </span>
         </span>
       );
@@ -104,7 +104,7 @@ const VOICES = [
 
 const PlatformsVoices = () => (
   <>
-    <Section id="platforms">
+    <Section id="platforms" tone="grey">
       <SectionHeader
         chip="Platforms & tools"
         title={
@@ -114,51 +114,47 @@ const PlatformsVoices = () => (
         }
         intro="We pick the stack that suits your business, not the one we happen to know."
       />
-      <Reveal>
-        <Tray>
-          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-2 md:gap-3">
-            {/* Orbit: Kola in the middle, the tools around it */}
-            <div className="r-20 kola-panel flex items-center justify-center overflow-hidden p-4 md:p-6" aria-hidden="true">
-              <div className="orbit relative aspect-square w-full max-w-[520px]">
-                <span className="keep-round absolute inset-[11%] border border-white/15" />
-                <span className="keep-round absolute inset-[28%] border border-white/15" />
-                <Ring items={OUTER} radius={39} speed="80s" />
-                <Ring items={INNER} radius={22} speed="55s" reverse />
-                <img
-                  src="/KolaFavicon.jpg"
-                  alt=""
-                  className="r-20 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-24 max-w-24 -translate-x-1/2 -translate-y-1/2 shadow-[0_0_0_10px_rgba(255,255,255,0.06),0_20px_40px_-10px_hsl(246_76%_55%/0.8)]"
-                />
-              </div>
-            </div>
 
-            {/* The same tools by name, grouped by what we use them for */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
-              {GROUPS.map((g) => (
-                <div key={g.title} className="r-20 bg-white card-shadow p-5 md:p-6">
-                  <h3 className="font-display text-[18px] font-medium tracking-[-0.02em]">{g.title}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        {/* Orbit: Kola in the middle, the tools around it, drawn straight on the band */}
+        <Reveal className="flex justify-center overflow-hidden lg:justify-start" >
+          <div className="orbit relative aspect-square w-full max-w-[500px]" aria-hidden="true">
+            <span className={`keep-round absolute inset-[11%] border ${line}`} />
+            <span className={`keep-round absolute inset-[28%] border ${line}`} />
+            <Ring items={OUTER} radius={39} speed="80s" />
+            <Ring items={INNER} radius={22} speed="55s" reverse />
+            <img
+              src="/KolaFavicon.jpg"
+              alt=""
+              className="r-14 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-24 max-w-24 -translate-x-1/2 -translate-y-1/2"
+            />
+          </div>
+        </Reveal>
+
+        {/* The same tools by name, grouped by what we use them for: hairline rows */}
+        <Reveal delay={0.08}>
+          <dl className={`border-b ${line}`}>
+            {GROUPS.map((g) => (
+              <div key={g.title} className={`grid grid-cols-1 gap-4 border-t ${line} py-7 sm:grid-cols-[170px_1fr] sm:gap-8`}>
+                <dt className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em]">{g.title}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-6 gap-y-3.5">
                     {g.items.map(({ icon: Icon, name, color }) => (
-                      <li
-                        key={name}
-                        className="r-20 flex items-center gap-2 bg-[#f4f4f7] py-1.5 pl-2 pr-3 text-[13.5px] font-medium text-foreground/80"
-                      >
-                        <span className="keep-round flex h-6 w-6 items-center justify-center bg-white">
-                          <Icon size={13} color={color} aria-hidden="true" />
-                        </span>
+                      <li key={name} className="flex items-center gap-2 text-[15px] font-medium text-foreground/80">
+                        <Icon size={17} color={color} className="shrink-0" aria-hidden="true" />
                         {name}
                       </li>
                     ))}
                   </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Tray>
-      </Reveal>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
     </Section>
 
-    <Section id="testimonials">
+    <Section id="testimonials" tone="white">
       <SectionHeader
         chip="Client words"
         title={
@@ -167,27 +163,31 @@ const PlatformsVoices = () => (
           </>
         }
       />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+      <ul className={`grid grid-cols-1 border-t ${line} md:grid-cols-3`}>
         {VOICES.map((v, i) => (
-          <Reveal key={v.name} delay={i * 0.08} className="h-full">
-            <figure className="r-20 flex h-full flex-col bg-white card-shadow p-7 md:p-8">
-              <span className="font-display text-[64px] font-semibold leading-[0.5] text-kola" aria-hidden="true">
-                &ldquo;
-              </span>
-              <blockquote className="mt-5 mb-8 text-[17px] leading-[27px] tracking-[-0.01em] text-foreground/85">{v.quote}</blockquote>
-              <figcaption className="mt-auto flex items-center gap-3 border-t border-black/[0.06] pt-5">
-                <span className="keep-round flex h-10 w-10 shrink-0 items-center justify-center bg-kola-soft text-[13px] font-semibold text-kola">
-                  {v.name.split(" ").map((w) => w[0]).join("")}
+          <li
+            key={v.name}
+            className={`${line} py-9 md:py-10 ${i > 0 ? "border-t md:border-l md:border-t-0 md:pl-8 lg:pl-10" : ""} ${
+              i < 2 ? "md:pr-8 lg:pr-10" : ""
+            }`}
+          >
+            <Reveal delay={i * 0.08} className="h-full">
+              <figure className="flex h-full flex-col">
+                <span className="block h-9 font-display text-[84px] font-semibold leading-[0.85] text-kola" aria-hidden="true">
+                  &ldquo;
                 </span>
-                <span>
-                  <span className="block text-[15px] font-semibold">{v.name}</span>
-                  <span className="block text-[13px] text-foreground/55">{v.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
+                <blockquote className="mt-6 mb-10 text-[18px] leading-[29px] tracking-[-0.012em] text-foreground/85 lg:text-[19px] lg:leading-[30px]">
+                  {v.quote}
+                </blockquote>
+                <figcaption className="mt-auto">
+                  <span className="block text-[15.5px] font-semibold">{v.name}</span>
+                  <span className="mt-1 block text-[14px] text-foreground/55">{v.role}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   </>
 );

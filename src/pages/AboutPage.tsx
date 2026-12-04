@@ -8,7 +8,6 @@ import CTAFooter from "@/components/CTAFooter";
 import ContactForm from "@/components/ContactForm";
 import {
   Arrow,
-  Card,
   Chip,
   CtaPanel,
   H2,
@@ -17,8 +16,9 @@ import {
   Reveal,
   Section,
   SectionHeader,
-  Tray,
   btn,
+  line,
+  lineDark,
 } from "@/components/home/ui";
 
 /* ══════════════════════════════════════════
@@ -204,78 +204,70 @@ const AboutPage = () => {
           </a>
         </PageHero>
 
-        {/* STORY */}
-        <Section id="story" label="Our story" className="scroll-mt-24">
-          <Tray>
-            <div className="grid grid-cols-1 gap-2 md:gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <Reveal>
-                <Card className="flex h-full flex-col p-2.5">
-                  <div className="r-14 relative aspect-[4/5] w-full overflow-hidden bg-[#f3f3f5] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[420px] lg:flex-1">
-                    <img
-                      src={storyImage}
-                      alt="Kola Communications"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      loading="eager"
-                      decoding="async"
-                      width={420}
-                      height={525}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-4 px-3.5 pb-3 pt-4 md:px-4">
-                    <div className="min-w-0">
-                      <p className="font-display text-[19px] font-medium leading-tight tracking-[-0.03em]">
-                        Kola Communications
-                      </p>
-                      <p className="mt-1 text-[14px] text-foreground/60">Digital Marketing Agency</p>
-                    </div>
-                    <div className="flex shrink-0 gap-2">
-                      {socials.map(({ icon: Icon, href, label }) => (
-                        <a
-                          key={href}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={label}
-                          className="r-12 flex h-10 w-10 items-center justify-center bg-kola-soft text-kola transition-colors duration-300 hover:bg-kola hover:text-white"
-                        >
-                          <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </Card>
-              </Reveal>
+        {/* STORY: image on one side, text on the other */}
+        <Section id="story" label="Our story" tone="white" className="scroll-mt-24">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <div className="r-14 relative aspect-[4/5] w-full overflow-hidden bg-foreground/[0.04] sm:aspect-[16/11] lg:aspect-[4/5]">
+                <img
+                  src={storyImage}
+                  alt="Kola Communications"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="eager"
+                  decoding="async"
+                  width={420}
+                  height={525}
+                />
+              </div>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-display text-[19px] font-medium leading-tight tracking-[-0.03em]">
+                    Kola Communications
+                  </p>
+                  <p className="mt-1 text-[14px] text-foreground/60">Digital Marketing Agency</p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  {socials.map(({ icon: Icon, href, label }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="r-12 flex h-11 w-11 items-center justify-center bg-kola-soft text-kola transition-colors duration-300 hover:bg-kola hover:text-white"
+                    >
+                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
 
-              <Reveal delay={0.06}>
-                <Card className="flex h-full flex-col p-6 md:p-10">
-                  <div>
-                    <Chip>Our story</Chip>
-                  </div>
-                  <H2 className="mt-5 !text-[clamp(1.75rem,3.4vw,2.5rem)]">
-                    Built to <Hi>move the needle</Hi> where it matters.
-                  </H2>
-                  <div className="mt-6 space-y-5">
-                    {paragraphs.map((p) => (
-                      <p key={p.bold} className="text-[16px] leading-[26px]">
-                        <span className="font-medium text-foreground">{p.bold}</span>{" "}
-                        <span className="text-foreground/65">{p.text}</span>
-                      </p>
-                    ))}
-                  </div>
-                  <ul className="mt-7 flex flex-wrap gap-2 lg:mt-auto lg:pt-8" aria-label="Markets we work in">
-                    {markets.map((m) => (
-                      <li key={m} className="r-20 bg-[#f3f3f5] px-3 py-1.5 text-[13px] font-medium text-foreground/70">
-                        {m === "the US" ? "US" : m === "the Middle East" ? "Middle East" : m}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-            </div>
-          </Tray>
+            <Reveal delay={0.06}>
+              <Chip>Our story</Chip>
+              <H2 className="mt-5 max-w-[16ch]">
+                Built to <Hi>move the needle</Hi> where it matters.
+              </H2>
+              <div className={`mt-8 border-t ${line} md:mt-10`}>
+                {paragraphs.map((p) => (
+                  <p key={p.bold} className={`border-b ${line} py-6 text-[16px] leading-[26px] md:py-7 md:text-[17px] md:leading-[28px]`}>
+                    <span className="font-medium text-foreground">{p.bold}</span>{" "}
+                    <span className="text-foreground/65">{p.text}</span>
+                  </p>
+                ))}
+              </div>
+              <ul className="mt-8 flex flex-wrap gap-2" aria-label="Markets we work in">
+                {markets.map((m) => (
+                  <li key={m} className="r-20 border border-foreground/15 px-2.5 py-1 text-[12.5px] font-medium text-foreground/70">
+                    {m === "the US" ? "US" : m === "the Middle East" ? "Middle East" : m}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </Section>
 
-        {/* VALUES */}
+        {/* VALUES: four columns divided by hairlines */}
         <Section id="values">
           <SectionHeader
             chip="Our values"
@@ -285,49 +277,49 @@ const AboutPage = () => {
               </>
             }
           />
-          <Tray>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-4">
-              {values.map(({ icon: Icon, title, desc }, i) => (
-                <li key={title}>
-                  <Reveal delay={i * 0.05} className="h-full">
-                    <Card className="flex h-full flex-col p-6 md:p-7">
-                      <span className="r-12 flex h-11 w-11 items-center justify-center bg-kola-soft text-kola" aria-hidden="true">
-                        <Icon size={20} strokeWidth={1.8} />
-                      </span>
-                      <h3 className="mt-6 font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{title}</h3>
-                      <p className="mt-2 text-[15px] leading-[23px] text-foreground/60">{desc}</p>
-                    </Card>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </Tray>
+          <ul className={`grid grid-cols-1 border-t ${line} sm:grid-cols-2 lg:grid-cols-4`}>
+            {values.map(({ icon: Icon, title, desc }, i) => (
+              <li
+                key={title}
+                className={`border-b ${line} py-8 lg:border-b-0 lg:pb-2 lg:pt-10 lg:pr-8 ${
+                  i % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"
+                } ${i > 0 ? "lg:border-l lg:pl-8" : ""}`}
+              >
+                <Reveal delay={i * 0.05}>
+                  <Icon size={26} strokeWidth={1.6} className="text-kola" aria-hidden="true" />
+                  <h3 className="mt-6 font-display text-[22px] font-medium leading-tight tracking-[-0.03em]">{title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-[24px] text-foreground/65">{desc}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        {/* THE NUMBERS */}
-        <Section id="numbers" label="Results in numbers">
-          <Reveal>
-            <div className="r-28 kola-panel px-5 py-10 text-white md:px-12 md:py-14">
-              <h2 className="sr-only">Results in numbers</h2>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-white/10">
-                {stats.map((s) => (
-                  <div key={s.label} className="flex flex-col-reverse items-center text-center lg:px-6">
-                    <dt className="mt-3">
-                      <span className="block text-[15px] font-medium">{s.label}</span>
-                      <span className="mt-0.5 block text-[13px] text-white/60">{s.sub}</span>
-                    </dt>
-                    <dd className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-none tracking-[-0.04em]">
-                      <AnimatedCounter value={s.target} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Reveal>
+        {/* THE NUMBERS: full-width dark band */}
+        <Section id="numbers" label="Results in numbers" tone="dark">
+          <h2 className="sr-only">Results in numbers</h2>
+          <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:gap-y-0">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex min-w-0 flex-col-reverse justify-end ${
+                  i % 2 === 1 ? `border-l ${lineDark} pl-5 sm:pl-8` : "pr-4 sm:pr-8"
+                } ${i > 0 ? "lg:border-l lg:pl-10" : ""} ${i >= 2 ? `border-t ${lineDark} pt-10 lg:border-t-0 lg:pt-0` : ""} ${lineDark}`}
+              >
+                <dt className="mt-5">
+                  <span className="block text-[15px] font-medium md:text-[16px]">{s.label}</span>
+                  <span className="mt-1 block text-[13px] leading-[19px] text-white/60 md:text-[14px]">{s.sub}</span>
+                </dt>
+                <dd className="font-display text-[clamp(2.6rem,6.2vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+                  <AnimatedCounter value={s.target} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
-        {/* WHAT WE DO */}
-        <Section id="what-we-do">
+        {/* WHAT WE DO: numbered hairline rows */}
+        <Section id="what-we-do" tone="white">
           <SectionHeader
             chip="What we do"
             title={
@@ -336,24 +328,29 @@ const AboutPage = () => {
               </>
             }
           />
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+          <ol className={`border-b ${line}`}>
             {capabilities.map((cap, i) => (
-              <li key={cap.num}>
-                <Reveal delay={(i % 2) * 0.06} className="h-full">
-                  <Card className="flex h-full flex-col p-6 md:p-8">
-                    <span className="r-20 self-start bg-[#f3f3f5] px-3 py-1.5 text-[12px] font-semibold leading-none text-foreground/60" aria-hidden="true">
-                      {cap.num}
-                    </span>
-                    <h3 className="mt-6 font-display text-[23px] font-medium leading-tight tracking-[-0.03em]">{cap.title}</h3>
-                    <p className="mt-2.5 text-[15px] leading-[24px] text-foreground/60">{cap.desc}</p>
-                  </Card>
+              <li key={cap.num} className={`group border-t ${line} transition-colors duration-300 hover:border-foreground/40`}>
+                <Reveal
+                  delay={i * 0.04}
+                  className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 gap-y-3 py-7 md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1.15fr)] md:items-baseline md:gap-x-10 md:py-10"
+                >
+                  <span className="pt-1 text-[13px] font-semibold tracking-[0.08em] text-kola md:pt-0" aria-hidden="true">
+                    {cap.num}
+                  </span>
+                  <h3 className="font-display text-[24px] font-medium leading-[1.1] tracking-[-0.035em] transition-transform duration-300 group-hover:translate-x-1 md:text-[30px]">
+                    {cap.title}
+                  </h3>
+                  <p className="col-start-2 text-[15px] leading-[24px] text-foreground/65 md:col-start-3 md:text-[16px] md:leading-[26px]">
+                    {cap.desc}
+                  </p>
                 </Reveal>
               </li>
             ))}
-          </ul>
+          </ol>
         </Section>
 
-        {/* HOW WE WORK */}
+        {/* HOW WE WORK: three columns with hairlines */}
         <Section id="how-we-work">
           <SectionHeader
             chip="How we work"
@@ -363,26 +360,25 @@ const AboutPage = () => {
               </>
             }
           />
-          <Tray>
-            <ol className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
-              {processSteps.map((item, i) => (
-                <li key={item.step}>
-                  <Reveal delay={i * 0.06} className="h-full">
-                    <Card className="flex h-full flex-col p-6 md:p-8">
-                      <span
-                        className="keep-round flex h-11 w-11 items-center justify-center bg-kola text-[14px] font-semibold text-white"
-                        aria-hidden="true"
-                      >
-                        {item.step}
-                      </span>
-                      <h3 className="mt-6 font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{item.title}</h3>
-                      <p className="mt-2 text-[15px] leading-[23px] text-foreground/60">{item.desc}</p>
-                    </Card>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </Tray>
+          <ol className={`grid grid-cols-1 border-t ${line} md:grid-cols-3`}>
+            {processSteps.map((item, i) => (
+              <li
+                key={item.step}
+                className={`border-b ${line} py-8 md:border-b-0 md:pb-2 md:pt-10 md:pr-8 ${i > 0 ? "md:border-l md:pl-8 lg:pl-10" : ""}`}
+              >
+                <Reveal delay={i * 0.06}>
+                  <span
+                    className="block font-display text-[44px] font-medium leading-none tracking-[-0.05em] text-kola md:text-[56px]"
+                    aria-hidden="true"
+                  >
+                    {item.step}
+                  </span>
+                  <h3 className="mt-6 font-display text-[22px] font-medium leading-tight tracking-[-0.03em] md:mt-8">{item.title}</h3>
+                  <p className="mt-2.5 max-w-[40ch] text-[15px] leading-[24px] text-foreground/65">{item.desc}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         {/* CTA */}

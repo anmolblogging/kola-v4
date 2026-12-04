@@ -1,10 +1,10 @@
-import { Container } from "@/components/home/ui";
+import { Container, line } from "@/components/home/ui";
 
-/* Loading skeleton for a single project page: mirrors the centred hero,
-   the 3:2 featured image card and the reading column. */
+/* Loading skeleton for a single project page: mirrors the left-aligned hero,
+   the wide 3:2 featured image, the facts row and the reading column. No boxes. */
 
 const Bar = ({ className = "" }: { className?: string }) => (
-  <div className={`r-12 bg-black/[0.06] ${className}`} />
+  <div className={`r-12 bg-foreground/[0.07] ${className}`} />
 );
 
 const TextBlock = () => (
@@ -21,37 +21,47 @@ const ProjectPageLoader = () => (
   <div className="min-h-screen bg-background" role="status" aria-label="Loading project">
     <div className="animate-pulse" aria-hidden="true">
       {/* Hero */}
-      <section className="pt-36 md:pt-44 pb-10 md:pb-14">
+      <section className="pt-36 md:pt-48 pb-16 md:pb-[104px]">
         <Container>
-          <div className="mx-auto flex max-w-[860px] flex-col items-center">
-            <div className="r-20 h-7 w-28 bg-white" />
-            <Bar className="mt-6 h-10 w-[80%] md:h-16" />
-            <Bar className="mt-3 h-10 w-[55%] md:h-16" />
-            <div className="mt-7 flex gap-2">
-              {["w-24", "w-32", "w-20"].map((w) => (
-                <div key={w} className={`r-20 h-8 bg-white ${w}`} />
-              ))}
-            </div>
+          <Bar className="h-4 w-24" />
+          <div className="mt-8 flex gap-2">
+            {["w-24", "w-32", "w-20"].map((w) => (
+              <div key={w} className={`r-20 h-7 bg-foreground/[0.06] ${w}`} />
+            ))}
+          </div>
+          <Bar className="mt-6 h-12 w-[82%] max-w-[760px] md:h-20" />
+          <Bar className="mt-3 h-12 w-[56%] max-w-[520px] md:h-20" />
+          <div className={`mt-10 border-t ${line} pt-8 md:mt-14`}>
+            <Bar className="h-4 w-[70%] max-w-[560px]" />
+            <Bar className="mt-3 h-4 w-[52%] max-w-[420px]" />
           </div>
 
           {/* Featured image, 3:2 */}
-          <div className="r-28 mx-auto mt-10 max-w-[1040px] bg-white p-2 md:mt-14 md:p-2.5">
-            <div className="r-20 aspect-[3/2] bg-black/[0.05]" />
+          <div className="r-14 mt-12 aspect-[3/2] bg-foreground/[0.06] md:mt-16" />
+
+          {/* Facts row */}
+          <div className={`mt-12 grid grid-cols-2 gap-x-6 border-t ${line} md:mt-16 lg:grid-cols-4 lg:gap-x-0 lg:border-b`}>
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className={`border-b ${line} py-6 lg:border-b-0 lg:border-l lg:px-8 lg:py-8 lg:first:border-l-0 lg:first:pl-0`}>
+                <Bar className="h-3 w-16" />
+                <Bar className="mt-3 h-5 w-28" />
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
       {/* Reading column */}
-      <section className="pb-20 md:pb-28">
+      <section className="bg-white py-16 md:py-[104px]">
         <Container>
-          <div className="mx-auto max-w-[760px] space-y-12">
+          <div className="max-w-[760px] space-y-12">
             <TextBlock />
             <TextBlock />
-            <div className="space-y-2">
+            <div className={`border-t ${line}`}>
               {[0, 1, 2].map((i) => (
-                <div key={i} className="r-20 flex items-center justify-between gap-5 bg-white px-5 py-4 md:px-6">
+                <div key={i} className={`flex items-center justify-between gap-6 border-b ${line} py-6`}>
                   <Bar className="h-4 w-2/3" />
-                  <div className="keep-round h-8 w-8 shrink-0 bg-black/[0.05]" />
+                  <Bar className="h-5 w-5 shrink-0" />
                 </div>
               ))}
             </div>

@@ -7,7 +7,7 @@ import CTAFooter from "@/components/CTAFooter";
 import Loading from "@/components/Projectpageloader";
 import ContactForm from "@/components/ContactForm";
 import ProjectCTA from "@/components/ProjectCTA";
-import { Arrow, Chip, Container, H2, Reveal, Section, btn } from "@/components/home/ui";
+import { Arrow, Chip, Container, H2, Reveal, Section, btn, line } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 /* ══════════════════════════════════════════
@@ -373,7 +373,7 @@ const useProjectSEO = (project: WPProject | null, img: string, plainDesc: string
 
 /* Long-form case-study text coming from WordPress */
 const PROSE =
-  "text-[16px] md:text-[17px] leading-[1.75] text-foreground/75 break-words " +
+  "text-[17px] md:text-[18px] leading-[1.75] text-foreground/80 break-words " +
   "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0 " +
   "[&_p]:mb-5 " +
   "[&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-[26px] [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-0.03em] [&_h2]:text-foreground " +
@@ -388,7 +388,9 @@ const PROSE =
   "[&_table]:my-6 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto";
 
 const PILL =
-  "r-20 inline-flex h-8 shrink-0 items-center whitespace-nowrap bg-white px-3.5 text-[13px] font-medium text-foreground/70 card-shadow transition-colors duration-150 hover:text-kola";
+  "r-20 inline-flex shrink-0 items-center whitespace-nowrap border border-foreground/15 px-3 py-1.5 text-[13px] font-medium leading-none text-foreground/70 transition-colors duration-150 hover:border-kola hover:text-kola";
+
+const MEDIA_GRID = "grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3";
 
 /* ══════════════════════════════════════════
    FAQ ACCORDION (same rows as the homepage FAQ)
@@ -402,27 +404,25 @@ const FaqAccordion = memo(({ items }: { items: FaqItem[] }) => {
   );
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className={`border-t ${line}`}>
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <li key={i} className="r-20 bg-white card-shadow">
+          <li key={i} className={`border-b ${line}`}>
             <h3>
               <button
                 type="button"
                 onClick={() => toggle(i)}
                 aria-expanded={isOpen}
                 aria-controls={`project-faq-${i}`}
-                className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left text-[16px] font-medium leading-snug tracking-[-0.01em] md:px-6"
+                className="group flex w-full items-start justify-between gap-6 py-5 text-left font-display text-[18px] font-medium leading-snug tracking-[-0.02em] md:py-6 md:text-[20px]"
               >
-                {item.question}
-                <span
-                  className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
-                    isOpen ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
-                  }`}
-                >
-                  <Plus size={16} />
-                </span>
+                <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">{item.question}</span>
+                <Plus
+                  size={20}
+                  aria-hidden="true"
+                  className={`mt-0.5 shrink-0 transition-all duration-300 ${isOpen ? "rotate-45 text-kola" : "text-foreground/50"}`}
+                />
               </button>
             </h3>
             {/* Always in the DOM so search engines and AI tools can read it */}
@@ -434,7 +434,7 @@ const FaqAccordion = memo(({ items }: { items: FaqItem[] }) => {
             >
               <div className={`overflow-hidden ${isOpen ? "" : "invisible"}`}>
                 <div
-                  className="px-5 pb-5 pr-14 text-[15px] leading-[24px] text-foreground/65 md:px-6 md:pr-16 [&>p]:mb-2 [&>p:last-child]:mb-0 [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4"
+                  className="pb-6 pr-10 text-[16px] leading-[26px] text-foreground/65 md:text-[17px] md:leading-[28px] [&>p]:mb-2 [&>p:last-child]:mb-0 [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4"
                   dangerouslySetInnerHTML={{ __html: item.answer }}
                 />
               </div>
@@ -482,9 +482,9 @@ const ContentSectionBlock = memo(({
 
   return (
     <Reveal delay={Math.min(delay, 0.2)}>
-      <section className={isFirst ? "" : "mt-12 md:mt-14"}>
+      <section className={isFirst ? "" : `mt-12 border-t ${line} pt-12 md:mt-16 md:pt-16`}>
         {hasHeading && (
-          <h2 className="mb-5 font-display text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[30px]">
+          <h2 className="mb-6 font-display text-[28px] font-medium leading-[1.12] tracking-[-0.035em] md:text-[36px]">
             {section.heading}
           </h2>
         )}
@@ -503,20 +503,20 @@ const ContentSectionBlock = memo(({
 });
 
 /* ══════════════════════════════════════════
-   BLOG SIDEBAR CARD (NUMBERED ARTICLE)
+   LATEST ARTICLE ROW (numbered, hairline between rows)
 ══════════════════════════════════════════ */
 const BlogSidebarCard = memo(({ post, index }: { post: NormalizedBlog; index: number }) => {
   const num = String(index + 1).padStart(2, "0");
   return (
-    <li className="border-b border-black/[0.06] last:border-b-0">
-      <Link to={`/${post.slug}`} className="group flex items-start gap-3.5 py-3.5">
+    <li className={`border-b ${line}`}>
+      <Link to={`/${post.slug}`} className="group flex items-start gap-4 py-4">
         <span
           aria-hidden="true"
           className="shrink-0 select-none pt-0.5 font-display text-[15px] font-medium leading-none text-kola"
         >
           {num}
         </span>
-        <span className="min-w-0 flex-1 text-[14.5px] font-medium leading-[1.4] text-foreground/80 transition-colors duration-200 group-hover:text-kola">
+        <span className="min-w-0 flex-1 text-[15px] font-medium leading-[1.4] text-foreground/80 transition-all duration-300 group-hover:translate-x-1 group-hover:text-kola">
           {post.title}
         </span>
       </Link>
@@ -525,33 +525,31 @@ const BlogSidebarCard = memo(({ post, index }: { post: NormalizedBlog; index: nu
 });
 
 /* ══════════════════════════════════════════
-   OTHER PROJECT CARD (same card as the homepage "Our work" grid)
+   OTHER PROJECT ITEM: image, then title and category straight on the band (no card)
 ══════════════════════════════════════════ */
 const OtherProjectCard = memo(({ project, index }: { project: NormalizedProject; index: number }) => (
   <Reveal delay={(index % 3) * 0.07} className="h-full min-w-0">
-    <Link
-      to={`/${project.slug}`}
-      className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
-    >
-      <div className="r-14 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+    <Link to={`/${project.slug}`} className="group flex h-full min-w-0 flex-col">
+      <div className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.06]">
         <img
           src={project.img}
           alt={project.title}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
         />
-        <span
-          aria-hidden="true"
-          className="keep-round absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-white text-foreground opacity-0 transition-all duration-300 group-hover:opacity-100"
-        >
-          <ArrowUpRight size={17} />
-        </span>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-5">
-        <h3 className="font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+      <div className="flex min-w-0 flex-1 flex-col pt-5">
+        <h3 className="flex items-start justify-between gap-4 font-display text-[22px] font-medium leading-tight tracking-[-0.03em]">
+          <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">{project.title}</span>
+          <ArrowUpRight
+            size={20}
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-foreground/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kola"
+          />
+        </h3>
         {project.category && (
-          <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
-            <span className="r-20 shrink-0 whitespace-nowrap bg-[#f3f3f5] px-2.5 py-1 text-[12px] font-medium text-foreground/65">
+          <div className="no-scrollbar mt-auto flex flex-nowrap gap-1.5 overflow-x-auto pt-3">
+            <span className="r-20 shrink-0 whitespace-nowrap border border-foreground/15 px-2.5 py-1 text-[12.5px] font-medium text-foreground/65">
               {project.category}
             </span>
           </div>
@@ -747,59 +745,61 @@ const ProjectPage = () => {
 
       <main>
         {/* ═══════════════ HERO ═══════════════ */}
-        <section className="pt-36 md:pt-44 pb-10 md:pb-14">
+        <section className="pt-36 md:pt-48 pb-16 md:pb-[104px]">
           <Container>
-            <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+            <Reveal>
               {/* BACK */}
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="group mb-6 inline-flex items-center gap-2 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
+                className="group mb-8 inline-flex items-center gap-2 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
               >
                 <ArrowLeft size={15} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
                 Back
               </button>
 
-              <Chip>Case study</Chip>
+              <div>
+                <Chip>Case study</Chip>
+              </div>
 
               {/* TITLE */}
-              <h1 className="mt-6 font-display text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+              <h1 className="mt-6 max-w-[20ch] break-words font-display text-[clamp(2.5rem,6.4vw,5rem)] font-medium leading-[1] tracking-[-0.05em] text-balance">
                 {displayTitle}
               </h1>
 
-              {/* CATEGORIES (BELOW TITLE) */}
+              {/* CATEGORIES (BELOW TITLE): one line, scrolls sideways on phones */}
               {categories.length > 0 && (
-                <ul className="mt-7 flex flex-wrap items-center justify-center gap-2">
-                  {categories.slice(0, 3).map((cat) => (
-                    <li key={cat.slug}>
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/project-category/${encodeURIComponent(cat.slug)}`)}
-                        className={PILL}
-                      >
-                        {cat.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <div className={`mt-10 border-t ${line} pt-6 md:mt-14`}>
+                  <ul className="no-scrollbar -mx-5 flex flex-nowrap gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+                    {categories.slice(0, 3).map((cat) => (
+                      <li key={cat.slug} className="shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/project-category/${encodeURIComponent(cat.slug)}`)}
+                          className={PILL}
+                        >
+                          {cat.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </Reveal>
 
             {/* FEATURED IMAGE, 3:2 */}
             {hasFeaturedImg && (
-              <Reveal delay={0.1} className="mx-auto mt-10 max-w-[1040px] md:mt-14">
-                <figure className="r-28 bg-white card-shadow p-2 md:p-2.5">
-                  <div className="r-20 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
-                    <img
-                      src={featuredImg}
-                      alt={altText}
-                      className="absolute inset-0 h-full w-full object-cover"
-                      loading="eager"
-                      onError={(e) => {
-                        (e.currentTarget.closest("figure") as HTMLElement | null)?.remove();
-                      }}
-                    />
-                  </div>
+              <Reveal delay={0.1} className="mt-12 md:mt-16">
+                <figure className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.06]">
+                  <img
+                    src={featuredImg}
+                    alt={altText}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="eager"
+                    onError={(e) => {
+                      (e.currentTarget.closest("figure") as HTMLElement | null)?.remove();
+                    }}
+                  />
                 </figure>
               </Reveal>
             )}
@@ -810,7 +810,7 @@ const ProjectPage = () => {
                 {galleryImages.map((src, i) => (
                   <div
                     key={src}
-                    className="r-14 relative aspect-[3/2] w-[78vw] shrink-0 snap-center overflow-hidden bg-[#e6e6e8]"
+                    className="r-14 relative aspect-[3/2] w-[78vw] shrink-0 snap-center overflow-hidden bg-foreground/[0.06]"
                   >
                     <img
                       src={src}
@@ -828,96 +828,97 @@ const ProjectPage = () => {
           </Container>
         </section>
 
-        {/* ═══════════════ CONTENT + SIDEBAR ═══════════════ */}
-        <section className="pb-10 md:pb-14">
-          <Container>
-            <div
-              className={
-                hasSidebar
-                  ? "grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)] lg:gap-16"
-                  : "mx-auto max-w-[760px]"
-              }
-            >
-              {/* ── CASE STUDY ── */}
-              <article className="min-w-0">
-                {sections.length > 0 ? (
-                  sections.map((section, idx) => (
-                    <ContentSectionBlock
-                      key={`${section.heading}-${idx}`}
-                      section={section}
-                      delay={0.04 + idx * 0.06}
-                      isFirst={idx === 0}
-                      liveUrl={liveUrl}
-                    />
-                  ))
-                ) : (
-                  <Reveal>
-                    <div className={PROSE} dangerouslySetInnerHTML={{ __html: cleanedContent }} />
-                  </Reveal>
-                )}
-
-                {liveUrl && <ViewLiveButton href={liveUrl} />}
-
-                {/* TAGS AT END (below the FAQs) */}
-                {tags.length > 0 && (
-                  <Reveal className="mt-12 border-t border-black/[0.07] pt-8">
-                    <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
-                      Tags
-                    </h2>
-                    <ul className="flex flex-wrap gap-2">
-                      {tags.map((tag) => (
-                        <li key={tag.slug}>
-                          <button
-                            type="button"
-                            onClick={() => navigate(`/project-tag/${encodeURIComponent(tag.slug)}`)}
-                            className={PILL}
-                          >
-                            #{tag.name}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                )}
-              </article>
-
-              {/* ── SIDEBAR: LATEST ARTICLES ── */}
-              {hasSidebar && (
-                <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start" aria-label="Latest articles">
-                  <div className="r-20 bg-white card-shadow p-5 md:p-6">
-                    <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55">
-                      Latest Articles
-                    </h2>
-                    <ul className="flex flex-col">
-                      {latestBlogs.slice(0, 6).map((post, i) => (
-                        <BlogSidebarCard key={post.slug} post={post} index={i} />
-                      ))}
-                    </ul>
-                    <Link
-                      to="/blogs"
-                      className="group mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/70 transition-colors hover:text-kola"
-                    >
-                      View all articles
-                      <Arrow />
-                    </Link>
-                  </div>
-                </aside>
+        {/* ═══════════════ CONTENT + LATEST ARTICLES ═══════════════ */}
+        <Section tone="white">
+          <div
+            className={
+              hasSidebar
+                ? "grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)] lg:gap-20"
+                : "max-w-[760px]"
+            }
+          >
+            {/* ── CASE STUDY ── */}
+            <article className="min-w-0">
+              {sections.length > 0 ? (
+                sections.map((section, idx) => (
+                  <ContentSectionBlock
+                    key={`${section.heading}-${idx}`}
+                    section={section}
+                    delay={0.04 + idx * 0.06}
+                    isFirst={idx === 0}
+                    liveUrl={liveUrl}
+                  />
+                ))
+              ) : (
+                <Reveal>
+                  <div className={PROSE} dangerouslySetInnerHTML={{ __html: cleanedContent }} />
+                </Reveal>
               )}
-            </div>
-          </Container>
-        </section>
+
+              {liveUrl && <ViewLiveButton href={liveUrl} />}
+
+              {/* TAGS AT END (below the FAQs) */}
+              {tags.length > 0 && (
+                <Reveal className={`mt-14 border-t ${line} pt-8`}>
+                  <h2 className="mb-5 flex items-center gap-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-foreground/60">
+                    <span className="h-2 w-2 bg-kola" aria-hidden="true" />
+                    Tags
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <li key={tag.slug}>
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/project-tag/${encodeURIComponent(tag.slug)}`)}
+                          className={PILL}
+                        >
+                          #{tag.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              )}
+            </article>
+
+            {/* ── LATEST ARTICLES: sticky column, hairline rows ── */}
+            {hasSidebar && (
+              <aside
+                className={`min-w-0 border-t ${line} pt-8 lg:sticky lg:top-28 lg:self-start lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0`}
+                aria-label="Latest articles"
+              >
+                <h2 className="mb-3 flex items-center gap-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-foreground/60">
+                  <span className="h-2 w-2 bg-kola" aria-hidden="true" />
+                  Latest Articles
+                </h2>
+                <ul className="flex flex-col">
+                  {latestBlogs.slice(0, 6).map((post, i) => (
+                    <BlogSidebarCard key={post.slug} post={post} index={i} />
+                  ))}
+                </ul>
+                <Link
+                  to="/blogs"
+                  className="group mt-6 inline-flex items-center gap-2 border-b border-foreground/40 pb-1 text-[15px] font-medium text-foreground transition-colors hover:border-foreground"
+                >
+                  View all articles
+                  <Arrow />
+                </Link>
+              </aside>
+            )}
+          </div>
+        </Section>
 
         {/* ═══════════════ OTHER PROJECTS ═══════════════ */}
         {otherProjects.length > 0 && (
           <Section label="Other projects">
-            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5 md:mb-16">
               <H2>Other Projects</H2>
               <Link to="/projects" className={btn.outline}>
                 View all projects
                 <Arrow />
               </Link>
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            <div className={MEDIA_GRID}>
               {otherProjects.slice(0, 3).map((p, i) => (
                 <OtherProjectCard key={p.slug} project={p} index={i} />
               ))}

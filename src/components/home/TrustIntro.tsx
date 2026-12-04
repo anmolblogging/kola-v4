@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
-import { Arrow, Chip, Container, CountUp, Reveal, Section, Tray, btn } from "./ui";
+import { Chip, Container, CountUp, Reveal, ScrollText, Section, TextLink, line } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -19,12 +18,19 @@ const FACTS = [
   { value: "9", label: "Services", detail: "Website, search, ads, content and automation, with one point of contact." },
 ];
 
+const STATEMENT = [
+  { t: "Kola is a Mumbai-based web and growth studio. We build your website," },
+  { t: "get it found on Google and AI search,", accent: true },
+  { t: "and turn that traffic" },
+  { t: "into customers.", accent: true },
+];
+
 const TrustIntro = () => (
   <>
-    {/* Client logos: a slow marquee, kept to the same width as every other section */}
-    <section aria-label="Clients" className="pb-10 md:pb-14">
+    {/* Client logos: a slow marquee between two hairlines, held to the container width */}
+    <section aria-label="Clients" data-tone="grey">
       <Container>
-        <div className="kola-marquee-wrap fade-edges overflow-hidden">
+        <div className={`kola-marquee-wrap fade-edges overflow-hidden border-y ${line}`}>
           <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "40s" }}>
             {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
               <li key={i} className="flex h-20 w-36 md:h-24 md:w-48 shrink-0 items-center justify-center px-4 md:px-6">
@@ -42,63 +48,56 @@ const TrustIntro = () => (
       </Container>
     </section>
 
-    {/* About: one dark statement card beside one white card of facts */}
-    <Section id="about">
-      <Reveal>
-        <Tray>
-          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-2 md:gap-3">
-            <div className="r-20 kola-panel relative flex flex-col overflow-hidden p-7 text-white sm:p-10 md:p-12">
-              <img
-                src="/KolaFavicon.jpg"
-                alt=""
-                aria-hidden="true"
-                className="r-28 pointer-events-none absolute -right-16 -top-16 h-64 w-64 rotate-12 opacity-[0.12]"
-              />
-              <div className="relative">
-                <Chip dark>About Kola</Chip>
-                <h2 className="mt-7 font-display text-[clamp(1.75rem,3.3vw,2.75rem)] font-medium leading-[1.14] tracking-[-0.035em] text-balance">
-                  Kola is a Mumbai-based web and growth studio. We build your website,{" "}
-                  <span className="text-[#aaa4ff]">get it found on Google and AI search,</span> and turn that traffic{" "}
-                  <span className="text-[#aaa4ff]">into customers.</span>
-                </h2>
-              </div>
-              <ul className="relative mt-10 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-auto lg:pt-12">
-                {VALUES.map((v) => (
-                  <li key={v} className="flex items-center gap-2.5 text-[15px] font-medium text-white/85">
-                    <span className="keep-round flex h-5 w-5 shrink-0 items-center justify-center bg-white text-foreground">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                    {v}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/about" className={`${btn.light} relative mt-9 self-start`}>
-                More about us
-                <Arrow />
-              </Link>
-            </div>
+    {/* About: one very large statement, then three huge numbers on hairlines */}
+    <Section id="about" tone="grey">
+      <h2 className="sr-only">About Kola</h2>
+      <div aria-hidden="true">
+        <Chip>About Kola</Chip>
+      </div>
 
-            <dl className="r-20 flex flex-col bg-white card-shadow px-7 py-3 sm:px-10 md:px-12 md:py-5">
-              {FACTS.map((f, i) => (
-                <div
-                  key={f.label}
-                  className={`flex flex-1 items-center gap-6 py-7 md:gap-8 ${i > 0 ? "border-t border-black/[0.07]" : ""}`}
-                >
-                  <dd className="order-1 w-[42%] shrink-0">
-                    <CountUp
-                      value={f.value}
-                      className="block font-display text-[clamp(3.25rem,6vw,5.25rem)] font-medium leading-[0.9] tracking-[-0.06em] tabular-nums"
-                    />
-                  </dd>
-                  <dt className="order-2 min-w-0">
-                    <span className="block font-display text-[19px] font-medium leading-snug tracking-[-0.02em]">{f.label}</span>
-                    <span className="mt-1.5 block text-[14.5px] leading-[22px] text-foreground/60">{f.detail}</span>
-                  </dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Tray>
+      <ScrollText
+        parts={STATEMENT}
+        className="mt-7 md:mt-9 font-display text-[clamp(2rem,5.3vw,4.5rem)] font-medium leading-[1.07] tracking-[-0.045em]"
+      />
+
+      <Reveal className="mt-10 md:mt-14 flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-foreground/65">
+          {VALUES.map((v) => (
+            <li key={v} className="flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 shrink-0 bg-kola" aria-hidden="true" />
+              {v}
+            </li>
+          ))}
+        </ul>
+        <Link to="/about" className="shrink-0 self-start md:self-auto">
+          <TextLink>More about us</TextLink>
+        </Link>
+      </Reveal>
+
+      <Reveal>
+        <dl className={`mt-12 md:mt-20 grid grid-cols-1 border-t ${line} sm:grid-cols-3`}>
+          {FACTS.map((f, i) => (
+            <div
+              key={f.label}
+              className={`flex flex-col py-8 sm:py-0 sm:pt-10 md:pt-12 ${line} ${
+                i > 0 ? "border-t sm:border-t-0 sm:border-l sm:pl-6 md:pl-10" : ""
+              } ${i < FACTS.length - 1 ? "sm:pr-6 md:pr-10" : ""}`}
+            >
+              <dt className="order-2 mt-5 md:mt-7">
+                <span className="block font-display text-[19px] md:text-[21px] font-medium leading-snug tracking-[-0.02em]">
+                  {f.label}
+                </span>
+                <span className="mt-1.5 block max-w-[30ch] text-[15px] leading-[23px] text-foreground/60">{f.detail}</span>
+              </dt>
+              <dd className="order-1">
+                <CountUp
+                  value={f.value}
+                  className="block font-display text-[clamp(4.5rem,10.5vw,9rem)] font-medium leading-[0.86] tracking-[-0.065em] tabular-nums"
+                />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Reveal>
     </Section>
   </>

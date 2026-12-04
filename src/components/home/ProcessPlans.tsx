@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Hammer, Map, PhoneCall, TrendingUp, type LucideIcon } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import { Arrow, Chip, H2, Hi, Reveal, Section, SectionHeader, btn } from "./ui";
+import { Arrow, Hi, Reveal, Section, SectionHeader, btn, line, lineDark } from "./ui";
 
 const STEPS: { title: string; desc: string; icon: LucideIcon }[] = [
   { title: "Consult", icon: PhoneCall, desc: "A free discovery call about your business, your customers and your goals." },
@@ -17,7 +17,7 @@ const PLANS = [
     tagline: "A website, launch or campaign delivered end to end, with a defined scope and timeline.",
     features: ["Clearly defined scope", "Fixed timeline", "Dedicated project manager", "Regular milestone updates"],
     cta: "Request a proposal",
-    dark: false,
+    loop: false,
   },
   {
     tag: "For steady growth",
@@ -31,9 +31,51 @@ const PLANS = [
       "Flexible engagement terms",
     ],
     cta: "Book a free call",
-    dark: true,
+    loop: true,
   },
 ];
+
+/* A straight run to launch */
+const RunArt = () => (
+  <div className="flex w-[78%] max-w-[300px] items-end gap-2">
+    {["Brief", "Design", "Build", "Launch"].map((t, k) => (
+      <div key={t} className="flex flex-1 flex-col items-center gap-2">
+        <span className="text-[11.5px] font-medium text-foreground/60">{t}</span>
+        <span className={`r-12 w-full ${k === 3 ? "bg-kola" : "bg-foreground/[0.1]"}`} style={{ height: `${22 + k * 20}px` }} />
+      </div>
+    ))}
+  </div>
+);
+
+/* A loop that repeats every month */
+const LoopArt = () => (
+  <div className="relative h-28 w-28">
+    <span className="keep-round absolute inset-0 border border-dashed border-white/30" />
+    <span className="orbit-ring absolute inset-0" style={{ ["--orbit-speed" as string]: "9s" }}>
+      <span className="keep-round absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 bg-white" />
+    </span>
+    {["Plan", "Execute", "Report", "Improve"].map((t, k) => (
+      <span
+        key={t}
+        className={`absolute whitespace-nowrap text-[11.5px] font-medium text-white/80 ${
+          [
+            "left-1/2 -top-6 -translate-x-1/2",
+            "top-1/2 left-full ml-3 -translate-y-1/2",
+            "left-1/2 -bottom-6 -translate-x-1/2",
+            "top-1/2 right-full mr-3 -translate-y-1/2",
+          ][k]
+        }`}
+      >
+        {t}
+      </span>
+    ))}
+    <span className="absolute inset-0 flex items-center justify-center text-center text-[12px] font-medium leading-tight text-white/60">
+      every
+      <br />
+      month
+    </span>
+  </div>
+);
 
 const ProcessPlans = () => {
   const [contactOpen, setContactOpen] = useState(false);
@@ -42,37 +84,46 @@ const ProcessPlans = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* How we work: one dark panel, four steps on a line */}
-      <Section id="process">
-        <Reveal>
-          <div className="r-28 kola-panel px-6 py-14 md:px-12 md:py-20 text-white">
-            <div className="mx-auto flex max-w-[720px] flex-col items-center text-center">
-              <Chip dark>How we work</Chip>
-              <H2 className="mt-5">A simple process, with no surprises.</H2>
-            </div>
+      {/* How we work: a full-width dark band, four numbered columns split by hairlines */}
+      <Section id="process" tone="dark">
+        <SectionHeader
+          dark
+          chip="How we work"
+          title={
+            <>
+              A simple process, <Hi dark>with no surprises.</Hi>
+            </>
+          }
+        />
 
-            <ol className="relative mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-              <span className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px bg-white/15 lg:block" aria-hidden="true" />
-              {STEPS.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <li key={s.title} className="relative">
-                    <span className="r-14 relative flex h-12 w-12 items-center justify-center bg-white text-foreground">
-                      <Icon size={20} strokeWidth={1.9} />
-                    </span>
-                    <p className="mt-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-white/50">Step {i + 1}</p>
-                    <h3 className="mt-2 font-display text-[26px] font-medium leading-none tracking-[-0.035em]">{s.title}</h3>
-                    <p className="mt-3 max-w-[28ch] text-[15px] leading-[23px] text-white/65">{s.desc}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </Reveal>
+        <ol className={`grid grid-cols-1 border-t ${lineDark} sm:grid-cols-2 lg:grid-cols-4`}>
+          {STEPS.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <li
+                key={s.title}
+                className={`${lineDark} py-8 lg:py-10 ${i > 0 ? "border-t sm:border-t-0" : ""} ${
+                  i > 1 ? "sm:border-t lg:border-t-0" : ""
+                } ${i % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"} ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${
+                  i < 3 ? "lg:pr-8" : "lg:pr-0"
+                }`}
+              >
+                <Reveal delay={i * 0.07}>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-[15px] font-medium tabular-nums text-white/50">0{i + 1}</span>
+                    <Icon size={22} strokeWidth={1.7} className="text-[#aaa4ff]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-10 font-display text-[30px] font-medium leading-none tracking-[-0.04em] lg:mt-16">{s.title}</h3>
+                  <p className="mt-4 max-w-[30ch] text-[15.5px] leading-[24px] text-white/65">{s.desc}</p>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
       </Section>
 
-      {/* Ways to work with us */}
-      <Section id="pricing">
+      {/* Ways to work with us: two open columns split by a vertical hairline */}
+      <Section id="pricing" tone="white">
         <SectionHeader
           chip="Ways to work with us"
           title={
@@ -83,102 +134,56 @@ const ProcessPlans = () => {
           intro="Pick the one that fits your goal. Both start with a free call."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+        <div className={`grid grid-cols-1 border-t ${line} md:grid-cols-2`}>
           {PLANS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08} className="h-full">
-              <article className={`r-28 flex h-full flex-col p-2.5 ${p.dark ? "kola-panel text-white" : "bg-white card-shadow"}`}>
-                {/* Illustration: a straight run to launch, or a loop that repeats every month */}
+            <article
+              key={p.name}
+              className={`${line} py-10 md:py-12 ${i === 0 ? "md:pr-10 lg:pr-16" : "border-t md:border-l md:border-t-0 md:pl-10 lg:pl-16"}`}
+            >
+              <Reveal delay={i * 0.08} className="flex h-full flex-col">
                 <div
-                  className={`r-20 relative flex h-48 md:h-56 items-center justify-center overflow-hidden ${p.dark ? "bg-white/[0.06]" : "bg-[#f4f4f7]"}`}
+                  className={`r-14 flex h-44 items-center justify-center overflow-hidden ${p.loop ? "kola-panel" : "bg-[#f1f1f5]"}`}
                   aria-hidden="true"
                 >
-                  {p.dark ? (
-                    <div className="relative h-36 w-36 md:h-40 md:w-40">
-                      <span className="keep-round absolute inset-0 border border-dashed border-white/30" />
-                      <span className="orbit-ring absolute inset-0" style={{ ["--orbit-speed" as string]: "9s" }}>
-                        <span className="keep-round absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 bg-white shadow-[0_0_0_6px_rgba(255,255,255,0.15)]" />
-                      </span>
-                      {["Plan", "Execute", "Report", "Improve"].map((t, k) => (
-                        <span
-                          key={t}
-                          className={`r-20 absolute whitespace-nowrap bg-white/10 px-2.5 py-1 text-[11.5px] font-medium backdrop-blur ${
-                            ["left-1/2 -top-3 -translate-x-1/2", "top-1/2 -right-9 -translate-y-1/2", "left-1/2 -bottom-3 -translate-x-1/2", "top-1/2 -left-9 -translate-y-1/2"][k]
-                          }`}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                      <span className="absolute inset-0 flex items-center justify-center text-center text-[12px] font-medium leading-tight text-white/60">
-                        every
-                        <br />
-                        month
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="flex w-[78%] items-end gap-2">
-                      {["Brief", "Design", "Build", "Launch"].map((t, k) => (
-                        <div key={t} className="flex flex-1 flex-col items-center gap-2">
-                          <span className="text-[11.5px] font-medium text-foreground/60">{t}</span>
-                          <span
-                            className={`r-12 w-full ${k === 3 ? "bg-kola" : "bg-black/[0.09]"}`}
-                            style={{ height: `${28 + k * 26}px` }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  {p.loop ? <LoopArt /> : <RunArt />}
                 </div>
 
-                <div className="flex flex-1 flex-col px-4 pb-5 pt-6 md:px-6 md:pb-7 md:pt-7">
-                  <span
-                    className={`r-20 self-start px-3 py-1 text-[12px] font-medium ${
-                      p.dark ? "bg-white/10 text-white/85" : "bg-kola-soft text-kola"
-                    }`}
-                  >
-                    {p.tag}
-                  </span>
-                  <h3 className="mt-5 font-display text-[30px] md:text-[34px] font-medium leading-none tracking-[-0.04em]">{p.name}</h3>
-                  <p className={`mt-3 max-w-[42ch] text-[15px] leading-[23px] ${p.dark ? "text-white/65" : "text-foreground/60"}`}>
-                    {p.tagline}
-                  </p>
-                  <ul className="mt-6 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-[14.5px] font-medium leading-snug">
-                        <span
-                          className={`keep-round mt-px flex h-5 w-5 shrink-0 items-center justify-center ${
-                            p.dark ? "bg-white text-foreground" : "bg-kola text-white"
-                          }`}
-                        >
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    onClick={() => setContactOpen(true)}
-                    className={`${p.dark ? btn.light : btn.primary} mt-auto self-stretch sm:self-start`}
-                  >
-                    {p.cta}
-                    <Arrow />
-                  </button>
-                </div>
-              </article>
-            </Reveal>
+                <span className="r-20 mt-8 self-start border border-foreground/15 px-2.5 py-1 text-[12.5px] leading-none text-foreground/70">
+                  {p.tag}
+                </span>
+                <h3 className="mt-5 font-display text-[30px] font-medium leading-none tracking-[-0.04em] md:text-[36px]">{p.name}</h3>
+                <p className="mt-4 max-w-[42ch] text-[16px] leading-[25px] text-foreground/65">{p.tagline}</p>
+
+                <ul className={`mt-8 mb-9 border-t ${line}`}>
+                  {p.features.map((f) => (
+                    <li key={f} className={`flex items-center gap-3 border-b ${line} py-3.5 text-[15px] font-medium leading-snug`}>
+                      <Check size={17} strokeWidth={2.4} className="shrink-0 text-kola" aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className={`${i === 0 ? btn.primary : btn.dark} mt-auto self-stretch sm:self-start`}
+                >
+                  {p.cta}
+                  <Arrow />
+                </button>
+              </Reveal>
+            </article>
           ))}
         </div>
 
-        <Reveal className="mt-4 md:mt-5">
-          <div className="r-20 flex flex-col items-start gap-4 bg-white card-shadow px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
-            <p className="text-[16px] font-medium tracking-[-0.01em]">
-              Not sure which one fits? <span className="text-foreground/55">Tell us your goal and we'll recommend one.</span>
-            </p>
-            <button type="button" onClick={() => setContactOpen(true)} className={`${btn.dark} shrink-0`}>
-              Talk to us
-              <Arrow />
-            </button>
-          </div>
+        <Reveal className={`flex flex-col items-start gap-5 border-t ${line} pt-8 sm:flex-row sm:items-center sm:justify-between`}>
+          <p className="text-[17px] font-medium tracking-[-0.01em]">
+            Not sure which one fits? <span className="text-foreground/55">Tell us your goal and we'll recommend one.</span>
+          </p>
+          <button type="button" onClick={() => setContactOpen(true)} className={`${btn.outline} shrink-0`}>
+            Talk to us
+            <Arrow />
+          </button>
         </Reveal>
       </Section>
     </>

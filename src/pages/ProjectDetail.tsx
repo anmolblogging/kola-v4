@@ -10,7 +10,7 @@ import ContactForm from "@/components/ContactForm";
 import CTAFooter from "@/components/CTAFooter";
 import CustomCursor from "@/components/CustomCursor";
 import ProjectCTA from "@/components/ProjectCTA";
-import { Arrow, Container, H2, Reveal, Section, btn } from "@/components/home/ui";
+import { Arrow, Container, H2, Reveal, Section, btn, line } from "@/components/home/ui";
 
 /* ══════════════════════════════════════════
    Project case-study page, driven by the ACF "Projects" field group.
@@ -101,13 +101,14 @@ const ImagePlaceholder = ({ label, size, className = "" }: { label: string; size
 const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 /* ─── small UI pieces ─── */
+/* A labelled row: the label stays in a sticky left column on desktop, content on the right */
 const SectionRow = ({ label, children, id }: { label: string; children: React.ReactNode; id?: string }) => (
   <section
     id={id}
-    className="grid scroll-mt-28 grid-cols-1 gap-4 border-t border-black/[0.07] py-10 md:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12"
+    className={`grid scroll-mt-28 grid-cols-1 gap-5 border-t ${line} py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16`}
   >
-    <p className="flex items-center gap-2 self-start text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-foreground/60 lg:pt-2.5">
-      <span className="keep-round h-1.5 w-1.5 bg-kola" aria-hidden="true" />
+    <p className="flex items-center gap-2.5 self-start text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-foreground/60 lg:sticky lg:top-28 lg:pt-2">
+      <span className="h-2 w-2 bg-kola" aria-hidden="true" />
       {label}
     </p>
     <div className="min-w-0">{children}</div>
@@ -116,38 +117,39 @@ const SectionRow = ({ label, children, id }: { label: string; children: React.Re
 
 const Prose = ({ html }: { html: string }) => (
   <div
-    className="max-w-[760px] space-y-5 break-words text-[16px] leading-[1.75] text-foreground/75 md:text-[17px] [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:font-medium [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_li]:marker:text-[hsl(var(--kola))] [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:font-medium [&_h3]:tracking-[-0.02em] [&_h3]:text-foreground [&_img]:h-auto [&_img]:max-w-full"
+    className="max-w-[760px] space-y-5 break-words text-[17px] leading-[1.75] text-foreground/80 md:text-[18px] [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:font-medium [&_a]:text-[hsl(var(--kola))] [&_a]:underline [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_li]:marker:text-[hsl(var(--kola))] [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:font-medium [&_h3]:tracking-[-0.02em] [&_h3]:text-foreground [&_img]:h-auto [&_img]:max-w-full"
     dangerouslySetInnerHTML={{ __html: html }}
   />
 );
 
 const PILL =
-  "r-20 inline-flex h-8 items-center whitespace-nowrap bg-white px-3.5 text-[13px] font-medium text-foreground/70 card-shadow";
+  "r-20 inline-flex shrink-0 items-center whitespace-nowrap border border-foreground/15 px-3 py-1.5 text-[13px] font-medium leading-none text-foreground/70";
+
+/* Card-less media item: image, then title and meta straight on the band */
+const MEDIA_GRID = "grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3";
 
 const Faq = memo(({ items }: { items: { q: string; a: string }[] }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <ul className="flex max-w-[820px] flex-col gap-2">
+    <ul className={`max-w-[820px] border-t ${line}`}>
       {items.map((f, i) => {
         const on = open === i;
         return (
-          <li key={f.q} className="r-20 bg-white card-shadow">
+          <li key={f.q} className={`border-b ${line}`}>
             <h3>
               <button
                 type="button"
                 aria-expanded={on}
                 aria-controls={`case-faq-${i}`}
                 onClick={() => setOpen(on ? null : i)}
-                className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left text-[16px] font-medium leading-snug tracking-[-0.01em] md:px-6"
+                className="group flex w-full items-start justify-between gap-6 py-5 text-left font-display text-[18px] font-medium leading-snug tracking-[-0.02em] md:py-6 md:text-[21px]"
               >
-                {f.q}
-                <span
-                  className={`keep-round flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
-                    on ? "rotate-45 bg-kola text-white" : "bg-[#f3f3f5] text-foreground"
-                  }`}
-                >
-                  <Plus size={16} />
-                </span>
+                <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">{f.q}</span>
+                <Plus
+                  size={20}
+                  aria-hidden="true"
+                  className={`mt-0.5 shrink-0 transition-all duration-300 ${on ? "rotate-45 text-kola" : "text-foreground/50"}`}
+                />
               </button>
             </h3>
             {/* Always in the DOM so search engines and AI tools can read it */}
@@ -156,7 +158,7 @@ const Faq = memo(({ items }: { items: { q: string; a: string }[] }) => {
               className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 pr-14 text-[15px] leading-[24px] text-foreground/65 md:px-6 md:pr-16">{f.a}</p>
+                <p className="max-w-[68ch] pb-6 pr-10 text-[16px] leading-[26px] text-foreground/65 md:text-[17px] md:leading-[28px]">{f.a}</p>
               </div>
             </div>
           </li>
@@ -200,6 +202,10 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
     { label: "Location", value: a.location },
   ].filter((d) => d.value);
   if (a.year && details.length < 4) details.push({ label: "Year", value: a.year });
+
+  const hasBody = Boolean(
+    a.about_client || overview || a.brief || a.approach || deliverables.length || results.length || faqs.length || tags.length
+  );
 
   const seoTitle = project.aioseo_head_json?.title || `${name} | Case study | Kola Communications`;
   const seoDesc = project.aioseo_head_json?.description || a.tagline || "";
@@ -260,11 +266,11 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
 
       <main>
         <article>
-          {/* ═══ HERO: title, then the 3:2 featured image ═══ */}
-          <header className="pt-36 md:pt-44 pb-10 md:pb-14">
+          {/* ═══ HERO: title and summary on the left, then the wide 3:2 image and the facts row ═══ */}
+          <header className="pt-36 md:pt-48 pb-16 md:pb-[104px]">
             <Container>
-              <Reveal className="mx-auto flex max-w-[860px] flex-col items-center text-center">
-                <nav aria-label="Breadcrumb" className="mb-6">
+              <Reveal>
+                <nav aria-label="Breadcrumb" className="mb-8">
                   <Link
                     to="/projects"
                     className="group inline-flex items-center gap-2 text-[14px] font-medium text-foreground/55 transition-colors hover:text-kola"
@@ -274,40 +280,44 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
                 </nav>
 
                 {services.length > 0 && (
-                  <ul className="flex flex-wrap items-center justify-center gap-2">
+                  <ul className="no-scrollbar -mx-5 flex flex-nowrap gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
                     {services.map((s) => (
                       <li key={s} className={PILL}>{s}</li>
                     ))}
                   </ul>
                 )}
 
-                <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
+                <h1 className="mt-6 max-w-[18ch] break-words font-display text-[clamp(2.75rem,7vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
                   {name}
                 </h1>
-                {a.tagline && (
-                  <p className="mt-5 max-w-[58ch] text-[16px] leading-[26px] text-foreground/65 md:text-[18px] md:leading-[29px]">
-                    {a.tagline}
-                  </p>
-                )}
 
-                <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
-                  {a.website_url && (
-                    <a href={a.website_url} target="_blank" rel="noopener noreferrer" className={`${btn.primary} max-w-full`}>
-                      <span className="truncate">Visit {site || "website"}</span>
-                      <ArrowUpRight size={16} className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  )}
-                  <button type="button" onClick={() => setContactOpen(true)} className={btn.outline}>
-                    Start a similar project
-                  </button>
+                <div className={`mt-10 grid grid-cols-1 gap-8 border-t ${line} pt-8 md:mt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
+                  <div>
+                    {a.tagline && (
+                      <p className="max-w-[56ch] text-[17px] leading-[28px] text-foreground/65 md:text-[19px] md:leading-[31px]">
+                        {a.tagline}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-start lg:justify-end">
+                    {a.website_url && (
+                      <a href={a.website_url} target="_blank" rel="noopener noreferrer" className={`${btn.primary} max-w-full`}>
+                        <span className="truncate">Visit {site || "website"}</span>
+                        <ArrowUpRight size={16} className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                    )}
+                    <button type="button" onClick={() => setContactOpen(true)} className={btn.outline}>
+                      Start a similar project
+                    </button>
+                  </div>
                 </div>
               </Reveal>
 
               {(heroImg || SHOW_IMAGE_PLACEHOLDERS) && (
-                <Reveal delay={0.1} className="mx-auto mt-10 max-w-[1040px] md:mt-14">
-                  <figure className="r-28 bg-white card-shadow p-2 md:p-2.5">
+                <Reveal delay={0.1} className="mt-12 md:mt-16">
+                  <figure>
                     {heroImg ? (
-                      <div className="r-20 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+                      <div className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.06]">
                         <img
                           src={heroImg}
                           alt={`${name} website designed by Kola Communications`}
@@ -315,35 +325,38 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
                         />
                       </div>
                     ) : (
-                      <ImagePlaceholder label="Featured image" size="1536 × 1024" className="r-20 aspect-[3/2] w-full" />
+                      <ImagePlaceholder label="Featured image" size="1536 × 1024" className="r-14 aspect-[3/2] w-full" />
                     )}
                   </figure>
+                </Reveal>
+              )}
+
+              {/* ═══ KEY DETAILS: one row, divided by hairlines ═══ */}
+              {details.length > 0 && (
+                <Reveal className="mt-12 md:mt-16">
+                  <dl className={`grid grid-cols-2 ${LG_COLS[Math.min(details.length, 4)]} gap-x-6 border-t ${line} lg:gap-x-0 lg:border-b`}>
+                    {details.map((d) => (
+                      <div
+                        key={d.label}
+                        className={`min-w-0 border-b ${line} py-6 lg:border-b-0 lg:border-l lg:px-8 lg:py-8 lg:first:border-l-0 lg:first:pl-0`}
+                      >
+                        <dt className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground/55">{d.label}</dt>
+                        <dd className="break-words font-display text-[17px] font-medium leading-snug tracking-[-0.02em] md:text-[20px]">{d.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </Reveal>
               )}
             </Container>
           </header>
 
-          <Container>
-            {/* ═══ KEY DETAILS ═══ */}
-            {details.length > 0 && (
-              <Reveal>
-                <dl className={`grid grid-cols-2 ${LG_COLS[Math.min(details.length, 4)]} mb-10 gap-3 md:mb-14 md:gap-4`}>
-                  {details.map((d) => (
-                    <div key={d.label} className="r-20 min-w-0 bg-white card-shadow p-5 md:p-6">
-                      <dt className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/55 md:mb-3">{d.label}</dt>
-                      <dd className="break-words font-display text-[16px] font-medium leading-snug tracking-[-0.01em] md:text-[18px]">{d.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            )}
-
-            {/* ═══ BODY ═══ */}
-            <div>
+          {/* ═══ BODY: label column on the left, content on the right ═══ */}
+          {hasBody && (
+            <Section tone="white">
               {(a.about_client || overview) && (
                 <SectionRow label="Overview">
                   {a.about_client && (
-                    <p className="mb-6 max-w-[820px] font-display text-[20px] font-medium leading-[1.4] tracking-[-0.02em] text-foreground md:text-[24px]">{a.about_client}</p>
+                    <p className="mb-7 max-w-[820px] font-display text-[22px] font-medium leading-[1.35] tracking-[-0.025em] text-foreground md:text-[28px]">{a.about_client}</p>
                   )}
                   {overview && <Prose html={overview} />}
                 </SectionRow>
@@ -352,14 +365,14 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
               {a.brief && (
                 <SectionRow label="The brief">
                   <h2 className="sr-only">The brief</h2>
-                  <p className="max-w-[760px] text-[16px] leading-[1.75] text-foreground/75 md:text-[17px]">{a.brief}</p>
+                  <p className="max-w-[760px] text-[17px] leading-[1.75] text-foreground/80 md:text-[18px]">{a.brief}</p>
                 </SectionRow>
               )}
 
               {a.approach && (
                 <SectionRow label="Our approach">
                   {a.approach_heading && (
-                    <h2 className="mb-6 max-w-[760px] font-display text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[32px]">{a.approach_heading}</h2>
+                    <h2 className="mb-6 max-w-[760px] font-display text-[28px] font-medium leading-[1.12] tracking-[-0.035em] md:text-[36px]">{a.approach_heading}</h2>
                   )}
                   <Prose html={a.approach} />
                 </SectionRow>
@@ -368,12 +381,10 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
               {deliverables.length > 0 && (
                 <SectionRow label="What we delivered">
                   <h2 className="sr-only">What we delivered</h2>
-                  <ul className="grid max-w-[900px] grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
+                  <ul className={`grid max-w-[900px] grid-cols-1 gap-x-12 border-t ${line} md:grid-cols-2`}>
                     {deliverables.map((d) => (
-                      <li key={d} className="r-14 flex items-start gap-3 bg-white card-shadow px-4 py-3.5 text-[15px] leading-[24px] md:text-[16px]">
-                        <span className="keep-round mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-kola-soft text-kola" aria-hidden="true">
-                          <Check size={13} strokeWidth={2.5} />
-                        </span>
+                      <li key={d} className={`flex items-start gap-3 border-b ${line} py-4 text-[16px] leading-[26px] text-foreground/80 md:text-[17px]`}>
+                        <Check size={17} strokeWidth={2.5} className="mt-1 shrink-0 text-kola" aria-hidden="true" />
                         <span className="min-w-0">{d}</span>
                       </li>
                     ))}
@@ -384,9 +395,9 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
               {results.length > 0 && (
                 <SectionRow label="Results">
                   <h2 className="sr-only">Results</h2>
-                  <ul className={`grid max-w-[900px] grid-cols-1 gap-3 ${results.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                  <ul className={`max-w-[900px] border-t ${line}`}>
                     {results.map((r) => (
-                      <li key={r} className="r-20 kola-panel p-6 font-display text-[20px] font-medium leading-snug tracking-[-0.02em] text-white md:p-8 md:text-[24px]">{r}</li>
+                      <li key={r} className={`border-b ${line} py-6 font-display text-[22px] font-medium leading-snug tracking-[-0.025em] md:py-7 md:text-[28px]`}>{r}</li>
                     ))}
                   </ul>
                 </SectionRow>
@@ -408,7 +419,7 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
                       <li key={t.slug}>
                         <Link
                           to={`/projects?tag=${encodeURIComponent(t.slug)}`}
-                          className={`${PILL} transition-colors duration-150 hover:text-kola`}
+                          className={`${PILL} transition-colors duration-150 hover:border-kola hover:text-kola`}
                         >
                           {t.name}
                         </Link>
@@ -417,52 +428,50 @@ const CaseStudy = ({ project }: { project: WPProject }) => {
                   </ul>
                 </SectionRow>
               )}
-            </div>
-          </Container>
+            </Section>
+          )}
         </article>
 
         {/* ═══ MORE PROJECTS ═══ */}
         {more.length > 0 && (
           <Section label="More projects">
-            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5 md:mb-16">
               <H2>More projects</H2>
               <Link to="/projects" className={btn.outline}>
                 View all
                 <Arrow />
               </Link>
             </Reveal>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            <ul className={MEDIA_GRID}>
               {more.map((p, i) => {
                 const pname = p.acf?.project_name || decode(p.title.rendered);
                 const img = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
                 return (
                   <li key={p.id} className="min-w-0">
                     <Reveal delay={(i % 3) * 0.07} className="h-full">
-                      <Link
-                        to={`/${p.slug}`}
-                        className="r-20 group flex h-full flex-col bg-white card-shadow p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(16,16,24,0.35)]"
-                      >
-                        <div className="r-14 relative aspect-[3/2] overflow-hidden bg-[#e6e6e8]">
+                      <Link to={`/${p.slug}`} className="group flex h-full min-w-0 flex-col">
+                        <div className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.06]">
                           {img && (
                             <img
                               src={img}
                               alt={pname}
                               loading="lazy"
-                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
                             />
                           )}
-                          <span
-                            aria-hidden="true"
-                            className="keep-round absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-white text-foreground opacity-0 transition-all duration-300 group-hover:opacity-100"
-                          >
-                            <ArrowUpRight size={17} />
-                          </span>
                         </div>
-                        <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-5">
-                          <h3 className="font-display text-[21px] font-medium leading-tight tracking-[-0.03em]">{pname}</h3>
+                        <div className="flex min-w-0 flex-1 flex-col pt-5">
+                          <h3 className="flex items-start justify-between gap-4 font-display text-[22px] font-medium leading-tight tracking-[-0.03em]">
+                            <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">{pname}</span>
+                            <ArrowUpRight
+                              size={20}
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-foreground/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kola"
+                            />
+                          </h3>
                           {p.acf?.industry && (
-                            <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
-                              <span className="r-20 shrink-0 whitespace-nowrap bg-[#f3f3f5] px-2.5 py-1 text-[12px] font-medium text-foreground/65">
+                            <div className="no-scrollbar mt-auto flex flex-nowrap gap-1.5 overflow-x-auto pt-3">
+                              <span className="r-20 shrink-0 whitespace-nowrap border border-foreground/15 px-2.5 py-1 text-[12.5px] font-medium text-foreground/65">
                                 {p.acf.industry}
                               </span>
                             </div>

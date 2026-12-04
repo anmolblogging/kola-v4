@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, CheckCircle2 } from "lucide-react";
+import { btn } from "@/components/home/ui";
 
 interface ContactFormProps {
   open: boolean;
@@ -92,7 +93,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ open, onClose, prefillService
             style={{
               position: "fixed",
               inset: 0,
-              backgroundColor: "rgba(0,0,0,0.45)",
+              backgroundColor: "rgba(10,10,20,0.55)",
               backdropFilter: "blur(4px)",
               WebkitBackdropFilter: "blur(4px)",
               zIndex: 9998,
@@ -109,14 +110,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ open, onClose, prefillService
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="r-28 bg-white text-foreground"
+              className="r-20 border border-foreground/[0.12] bg-white text-foreground"
               style={{
                 position: "fixed",
                 bottom: 8,
                 left: 8,
                 right: 8,
                 zIndex: 9999,
-                boxShadow: "0 24px 64px rgba(16,16,24,0.22)",
                 overflow: "hidden",
               }}
             >
@@ -146,11 +146,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ open, onClose, prefillService
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 8 }}
                 transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                className="r-28 bg-white text-foreground"
+                className="r-20 border border-foreground/[0.12] bg-white text-foreground"
                 style={{
                   width: 520,
                   maxWidth: "100%",
-                  boxShadow: "0 24px 64px rgba(16,16,24,0.22)",
                   pointerEvents: "auto",
                   overflow: "hidden",
                 }}
@@ -176,9 +175,8 @@ type InnerProps = {
 
 const labelCls = "mb-2 block text-[14px] font-medium text-foreground/80";
 const fieldCls =
-  "r-14 w-full border border-transparent bg-[#f4f4f7] px-4 text-[15px] text-foreground outline-none transition placeholder:text-foreground/35 focus:border-[hsl(246_76%_55%)] focus:bg-white focus:ring-4 focus:ring-[hsl(246_76%_55%/0.15)]";
-const primaryBtn =
-  "r-14 inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap bg-kola px-5 text-[15px] font-medium text-white shadow-[0_8px_20px_-8px_hsl(246_76%_55%/0.7)] transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50";
+  "r-14 w-full border border-foreground/[0.12] bg-foreground/[0.04] px-4 text-[16px] text-foreground outline-none transition placeholder:text-foreground/35 hover:border-foreground/25 focus:border-[hsl(246_76%_55%)] focus:bg-white focus:ring-4 focus:ring-[hsl(246_76%_55%/0.15)] md:text-[15px]";
+const primaryBtn = `${btn.primary} w-full disabled:cursor-not-allowed disabled:opacity-50`;
 
 const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleClose, handleSubmit }) => (
   <div data-lenis-prevent className="max-h-[calc(100dvh-16px)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-32px)]">
@@ -189,12 +187,10 @@ const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleC
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          className="flex flex-col items-center justify-center px-6 py-14 text-center md:px-8"
+          className="flex flex-col items-start px-5 py-10 text-left md:px-8 md:py-12"
           role="status"
         >
-          <div className="keep-round mb-5 flex h-16 w-16 items-center justify-center bg-kola-soft text-kola">
-            <CheckCircle2 size={32} />
-          </div>
+          <CheckCircle2 size={40} strokeWidth={1.5} className="mb-5 text-kola" aria-hidden="true" />
           <h3 className="font-display text-[24px] font-medium leading-tight tracking-[-0.03em]">We'll be in touch!</h3>
           <p className="mb-7 mt-2 max-w-[36ch] text-[15px] leading-[23px] text-foreground/60">
             Thanks for reaching out. We'll respond within one business day.
@@ -202,14 +198,14 @@ const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleC
           <button
             type="button"
             onClick={handleClose}
-            className="r-14 inline-flex h-12 items-center justify-center bg-white px-6 text-[15px] font-medium text-foreground card-shadow transition hover:shadow-[0_8px_24px_-10px_rgba(16,16,24,0.25)]"
+            className={btn.outline}
           >
             Close
           </button>
         </motion.div>
       ) : (
         <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-8">
+          <div className="flex items-start justify-between gap-4 border-b border-foreground/[0.12] px-5 py-5 md:px-8 md:py-6">
             <div>
               <p className="font-display text-[24px] font-medium leading-tight tracking-[-0.03em] md:text-[28px]">
                 Start a project
@@ -220,7 +216,7 @@ const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleC
               type="button"
               onClick={handleClose}
               aria-label="Close"
-              className="keep-round flex h-10 w-10 shrink-0 items-center justify-center bg-[#f4f4f7] text-foreground transition hover:bg-black/10"
+              className="r-12 flex h-11 w-11 shrink-0 items-center justify-center border border-foreground/15 text-foreground transition hover:border-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(246_76%_55%/0.25)]"
             >
               <X size={18} />
             </button>
