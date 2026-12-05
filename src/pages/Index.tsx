@@ -12,7 +12,8 @@ const WhyKola = lazy(() => import("@/components/home/WhyKola"));
 const ServicePillars = lazy(() => import("@/components/home/ServicePillars"));
 const SelectedWork = lazy(() => import("@/components/home/SelectedWork"));
 const ProcessPlans = lazy(() => import("@/components/home/ProcessPlans"));
-const PlatformsVoices = lazy(() => import("@/components/home/PlatformsVoices"));
+const PlatformsSection = lazy(() => import("@/components/home/PlatformsVoices").then((m) => ({ default: m.PlatformsSection })));
+const TestimonialsSection = lazy(() => import("@/components/home/PlatformsVoices").then((m) => ({ default: m.TestimonialsSection })));
 const InsightsFaq = lazy(() => import("@/components/home/InsightsFaq"));
 const CTAFooter = lazy(() => import("@/components/CTAFooter"));
 
@@ -100,9 +101,10 @@ const Index = () => {
           <TrustIntro />
           <WhyKola />
           <ServicePillars />
+          <PlatformsSection />
           <SelectedWork />
           <ProcessPlans />
-          <PlatformsVoices />
+          <TestimonialsSection />
           <InsightsFaq />
         </Suspense>
       </main>

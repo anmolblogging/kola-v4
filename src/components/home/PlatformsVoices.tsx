@@ -102,9 +102,8 @@ const VOICES = [
   },
 ];
 
-const PlatformsVoices = () => (
-  <>
-    <Section id="platforms" tone="grey">
+export const PlatformsSection = () => (
+    <Section id="platforms" tone="grey" className="!py-10 md:!py-14">
       <SectionHeader
         chip="Platforms & tools"
         title={
@@ -115,10 +114,10 @@ const PlatformsVoices = () => (
         intro="We pick the stack that suits your business, not the one we happen to know."
       />
 
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
         {/* Orbit: Kola in the middle, the tools around it, drawn straight on the band */}
-        <Reveal className="flex justify-center overflow-hidden lg:justify-start" >
-          <div className="orbit relative aspect-square w-full max-w-[500px]" aria-hidden="true">
+        <Reveal className="flex justify-center overflow-hidden lg:justify-start">
+          <div className="orbit relative aspect-square w-full max-w-[290px] sm:max-w-[330px]" aria-hidden="true">
             <span className={`keep-round absolute inset-[11%] border ${line}`} />
             <span className={`keep-round absolute inset-[28%] border ${line}`} />
             <Ring items={OUTER} radius={39} speed="80s" />
@@ -126,7 +125,7 @@ const PlatformsVoices = () => (
             <img
               src="/KolaFavicon.jpg"
               alt=""
-              className="r-14 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-24 max-w-24 -translate-x-1/2 -translate-y-1/2"
+              className="r-14 absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2"
             />
           </div>
         </Reveal>
@@ -135,13 +134,13 @@ const PlatformsVoices = () => (
         <Reveal delay={0.08}>
           <dl className={`border-b ${line}`}>
             {GROUPS.map((g) => (
-              <div key={g.title} className={`grid grid-cols-1 gap-4 border-t ${line} py-7 sm:grid-cols-[170px_1fr] sm:gap-8`}>
-                <dt className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em]">{g.title}</dt>
+              <div key={g.title} className={`grid grid-cols-1 gap-2.5 border-t ${line} py-4 sm:grid-cols-[145px_1fr] sm:gap-6`}>
+                <dt className="font-display text-[15.5px] font-medium leading-snug tracking-[-0.02em]">{g.title}</dt>
                 <dd>
-                  <ul className="flex flex-wrap gap-x-6 gap-y-3.5">
+                  <ul className="flex flex-wrap gap-x-4 gap-y-2">
                     {g.items.map(({ icon: Icon, name, color }) => (
-                      <li key={name} className="flex items-center gap-2 text-[15px] font-medium text-foreground/80">
-                        <Icon size={17} color={color} className="shrink-0" aria-hidden="true" />
+                      <li key={name} className="flex items-center gap-1.5 text-[13.5px] font-medium text-foreground/80">
+                        <Icon size={15} color={color} className="shrink-0" aria-hidden="true" />
                         {name}
                       </li>
                     ))}
@@ -153,8 +152,10 @@ const PlatformsVoices = () => (
         </Reveal>
       </div>
     </Section>
+);
 
-    <Section id="testimonials" tone="white">
+export const TestimonialsSection = () => (
+    <Section id="testimonials" tone="grey">
       <SectionHeader
         chip="Client words"
         title={
@@ -162,6 +163,7 @@ const PlatformsVoices = () => (
             What it's like <Hi>to work with us.</Hi>
           </>
         }
+        intro="Long-term partnerships built on clear communication, reliable delivery, and measurable growth across every channel."
       />
       <ul className={`grid grid-cols-1 border-t ${line} md:grid-cols-3`}>
         {VOICES.map((v, i) => (
@@ -189,6 +191,12 @@ const PlatformsVoices = () => (
         ))}
       </ul>
     </Section>
+);
+
+const PlatformsVoices = () => (
+  <>
+    <PlatformsSection />
+    <TestimonialsSection />
   </>
 );
 

@@ -58,6 +58,7 @@ const InsightsFaq = () => {
               Notes on websites, <Hi>search and growth.</Hi>
             </>
           }
+          intro="Practical guides and playbooks from our team on web performance, SEO, AI search visibility, and digital growth."
           action={
             <Link to="/blogs">
               <TextLink>Read the blog</TextLink>

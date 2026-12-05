@@ -52,7 +52,7 @@ export const Section = ({
   /** true = children are not wrapped in the container (for marquees, full-bleed media) */
   bleed?: boolean;
 }) => (
-  <section id={id} aria-label={label} data-tone={tone} className={`py-16 md:py-[104px] ${TONE[tone]} ${className}`}>
+  <section id={id} aria-label={label} data-tone={tone} className={`py-[52px] md:py-[84px] ${TONE[tone]} ${className}`}>
     {bleed ? children : <Container>{children}</Container>}
   </section>
 );
@@ -100,6 +100,7 @@ export const SectionHeader = ({
   action,
   dark = false,
   center = false,
+  titleClassName = "max-w-[18ch]",
 }: {
   chip: string;
   title: ReactNode;
@@ -107,6 +108,7 @@ export const SectionHeader = ({
   action?: ReactNode;
   dark?: boolean;
   center?: boolean;
+  titleClassName?: string;
 }) =>
   center ? (
     <Reveal className="mx-auto mb-12 md:mb-16 flex max-w-[820px] flex-col items-center text-center">
@@ -123,7 +125,7 @@ export const SectionHeader = ({
     <Reveal className="mb-12 md:mb-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
       <div>
         <Chip dark={dark}>{chip}</Chip>
-        <H2 className="mt-5 max-w-[18ch]">{title}</H2>
+        <H2 className={`mt-5 ${titleClassName}`}>{title}</H2>
       </div>
       {(intro || action) && (
         <div className="lg:pb-2">
@@ -182,9 +184,7 @@ export const CtaPanel = ({
     <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
       <div>
         <Chip dark>{chip}</Chip>
-        <h2 className="mt-6 max-w-[14ch] font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
-          {title}
-        </h2>
+        <H2 className="mt-5 max-w-[16ch]">{title}</H2>
       </div>
       <div>
         {text && <Body dark>{text}</Body>}

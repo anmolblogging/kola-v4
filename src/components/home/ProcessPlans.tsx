@@ -102,19 +102,18 @@ const ProcessPlans = () => {
             return (
               <li
                 key={s.title}
-                className={`${lineDark} py-8 lg:py-10 ${i > 0 ? "border-t sm:border-t-0" : ""} ${
+                className={`${lineDark} py-6 lg:py-7 ${i > 0 ? "border-t sm:border-t-0" : ""} ${
                   i > 1 ? "sm:border-t lg:border-t-0" : ""
                 } ${i % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"} ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${
                   i < 3 ? "lg:pr-8" : "lg:pr-0"
                 }`}
               >
                 <Reveal delay={i * 0.07}>
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-[15px] font-medium tabular-nums text-white/50">0{i + 1}</span>
-                    <Icon size={22} strokeWidth={1.7} className="text-[#aaa4ff]" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-display text-[24px] md:text-[26px] font-medium leading-none tracking-[-0.035em]">{s.title}</h3>
+                    <Icon size={20} strokeWidth={1.7} className="shrink-0 text-[#aaa4ff]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-10 font-display text-[30px] font-medium leading-none tracking-[-0.04em] lg:mt-16">{s.title}</h3>
-                  <p className="mt-4 max-w-[30ch] text-[15.5px] leading-[24px] text-white/65">{s.desc}</p>
+                  <p className="mt-3.5 max-w-[30ch] text-[15px] leading-[23px] text-white/65">{s.desc}</p>
                 </Reveal>
               </li>
             );
@@ -131,7 +130,7 @@ const ProcessPlans = () => {
               Two simple ways <Hi>to get started.</Hi>
             </>
           }
-          intro="Pick the one that fits your goal. Both start with a free call."
+          intro="Pick the one that fits your goal. Both start with a free discovery call and a clear roadmap tailored to your timeline."
         />
 
         <div className={`grid grid-cols-1 border-t ${line} md:grid-cols-2`}>

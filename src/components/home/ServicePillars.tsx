@@ -2,103 +2,106 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Bot,
-  ArrowRight,
-  ChevronDown,
-  Globe,
-  Magnet,
-  Megaphone,
-  Palette,
-  PenLine,
-  Search,
-  Smartphone,
-  Target,
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  FileText,
+  MousePointerClick,
+  Radar,
+  Share2,
+  SwatchBook,
+  TabletSmartphone,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import { Arrow, Hi, Reveal, Section, SectionHeader, TextLink, btn, line } from "./ui";
+import { Arrow, Hi, Reveal, Section, SectionHeader, btn, line } from "./ui";
 
-type Service = { icon: LucideIcon; title: string; desc: string; tags: string[]; href: string };
+type Service = {
+  icon: LucideIcon;
+  title: string;
+  tagline: string;
+  desc: string;
+  tags: string[];
+  href: string;
+};
 
 const SERVICES: Service[] = [
   {
-    icon: Globe,
+    icon: Code2,
     title: "Website Development",
-    desc: "Custom-coded, WordPress and Shopify websites built to load fast, rank on Google and turn visitors into enquiries. Every site is mobile-first, SEO-ready and designed around your business goals, not a template.",
+    tagline: "Fast, conversion-focused WordPress, Shopify & custom sites.",
+    desc: "Custom-coded, WordPress and Shopify websites built to load fast, rank on Google and turn visitors into enquiries.",
     tags: ["WordPress", "Shopify", "Custom code", "Mobile-first"],
     href: "/services/website-development",
   },
   {
-    icon: Search,
+    icon: Radar,
     title: "SEO, AEO & GEO",
-    desc: "Get found on Google and recommended by AI tools like ChatGPT, Gemini and Perplexity. We combine technical SEO, answer engine optimisation and generative engine optimisation to keep your visibility growing.",
+    tagline: "Rank on Google & get cited by ChatGPT, Gemini & Perplexity.",
+    desc: "Get found on Google and recommended by AI tools with technical SEO, answer engine and generative engine optimisation.",
     tags: ["Technical SEO", "AI search", "Local SEO", "Content"],
     href: "/services/seo-aeo-geo",
   },
   {
-    icon: Target,
+    icon: TrendingUp,
     title: "Performance Marketing",
-    desc: "ROI-focused Google Ads, Meta Ads and LinkedIn campaigns built around measurable results. We handle targeting, creative and conversion tracking, then keep optimising your budget.",
+    tagline: "ROI-driven Google, Meta & LinkedIn ad campaigns.",
+    desc: "ROI-focused Google Ads, Meta Ads and LinkedIn campaigns built around measurable results and conversion tracking.",
     tags: ["Google Ads", "Meta Ads", "LinkedIn", "Tracking"],
     href: "/services/performance-marketing",
   },
   {
-    icon: Magnet,
-    title: "Lead Generation & Conversion",
-    desc: "Turn traffic into qualified leads. We build high-converting landing pages, forms and follow-up funnels, then test every step so more visitors become enquiries.",
+    icon: MousePointerClick,
+    title: "Lead Generation & CRO",
+    tagline: "High-converting landing pages, forms & follow-up funnels.",
+    desc: "Turn traffic into qualified leads with high-converting landing pages, forms and follow-up funnels tested at every step.",
     tags: ["Landing pages", "Funnels", "Forms", "CRO"],
     href: "/services/lead-generation",
   },
   {
-    icon: Bot,
+    icon: Cpu,
     title: "AI Automation",
-    desc: "Put repetitive work on autopilot. We build AI agents, chatbots and automated workflows that connect your CRM, email, WhatsApp and internal tools, and reply to leads in seconds.",
+    tagline: "AI agents, WhatsApp bots & CRM workflow automation.",
+    desc: "Put repetitive work on autopilot with AI agents, chatbots and automated workflows connecting your CRM, email and WhatsApp.",
     tags: ["AI agents", "Chatbots", "CRM", "WhatsApp"],
     href: "/services/ai-automation",
   },
   {
-    icon: Megaphone,
+    icon: Share2,
     title: "Social Media Marketing",
-    desc: "Instagram, LinkedIn and Facebook managed as a growth channel. Strategy, content calendars, reels and community management that build an audience which knows and trusts your brand.",
+    tagline: "Content calendars, reels & audience growth channels.",
+    desc: "Instagram, LinkedIn and Facebook managed as a growth channel through strategy, content calendars, reels and community.",
     tags: ["Strategy", "Reels", "Calendars", "Community"],
     href: "/services/social-media-marketing",
   },
   {
-    icon: PenLine,
-    title: "Content Creation & Strategy",
-    desc: "SEO blog posts, website copy and campaign content planned around what your customers actually search for. Every piece is written to rank and answer real questions.",
+    icon: FileText,
+    title: "Content & Strategy",
+    tagline: "Search-backed blogs, web copy & campaign messaging.",
+    desc: "SEO blog posts, website copy and campaign content planned around what your customers actually search for and ask.",
     tags: ["Blogs", "Web copy", "Campaigns"],
     href: "/services/content-strategy",
   },
   {
-    icon: Palette,
+    icon: SwatchBook,
     title: "Brand Identity & Design",
-    desc: "Logos, colour systems, typography and brand guidelines that make your business instantly recognisable and consistent across your website, social media and print.",
+    tagline: "Distinctive logos, typography & visual systems.",
+    desc: "Logos, colour systems, typography and brand guidelines that make your business instantly recognisable everywhere.",
     tags: ["Logo", "Colour & type", "Guidelines", "Print"],
     href: "/services/brand-identity",
   },
   {
-    icon: Smartphone,
+    icon: TabletSmartphone,
     title: "Mobile App Development",
-    desc: "iOS and Android apps built for real users, from MVP to full launch. We design, develop and publish, with the backend, analytics and App Store support you need after go-live.",
+    tagline: "iOS & Android apps from MVP to App Store launch.",
+    desc: "iOS and Android apps built for real users, from MVP to full launch with backend, analytics and App Store support.",
     tags: ["iOS", "Android", "MVP", "App Store"],
     href: "/services/mobile-app-development",
   },
 ];
 
-const Tags = ({ tags }: { tags: string[] }) => (
-  <ul className="flex flex-wrap gap-1.5">
-    {tags.map((t) => (
-      <li key={t} className="r-20 border border-foreground/15 px-2.5 py-1 text-[12.5px] font-medium text-foreground/75">
-        {t}
-      </li>
-    ))}
-  </ul>
-);
-
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
-/* Pick a service name on the left, read about it on the right as open text.
-   On phones each row opens in place. */
 const ServicePillars = () => {
   const [active, setActive] = useState(0);
   const current = SERVICES[active];
@@ -108,12 +111,15 @@ const ServicePillars = () => {
     <Section id="services" tone="white">
       <SectionHeader
         chip="Services"
+        titleClassName="max-w-none lg:text-[clamp(2rem,3.5vw,3.05rem)]"
         title={
           <>
-            Everything your brand needs online, <Hi>from one team.</Hi>
+            Everything your brand needs
+            <br className="hidden lg:inline" />{" "}
+            <Hi>online, from one team.</Hi>
           </>
         }
-        intro="Pick a service to see what's included."
+        intro="Hover or tap any capability to preview what's included. Every service is built to work together under one strategy."
         action={
           <Link to="/services" className={btn.outline}>
             Explore all services
@@ -122,97 +128,92 @@ const ServicePillars = () => {
         }
       />
 
-      <Reveal className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
-        {/* Names */}
-        <ul className={`border-b ${line}`}>
+      <Reveal>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${line}`}>
           {SERVICES.map((s, i) => {
+            const Icon = s.icon;
             const on = i === active;
             return (
-              <li key={s.title} className={`border-t ${line}`}>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => window.matchMedia("(hover: hover)").matches && setActive(i)}
-                  onFocus={() => setActive(i)}
-                  aria-expanded={on}
-                  className="group flex w-full items-center gap-4 py-4 text-left md:gap-6 md:py-5 lg:pr-10"
+              <Link
+                key={s.title}
+                to={s.href}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className={`group relative flex items-start gap-4 border-r border-b ${line} px-5 py-4 md:px-6 md:py-5 transition-colors duration-200 ${
+                  on ? "bg-[#f5f4ff]" : "hover:bg-[#f9f9fc]"
+                }`}
+              >
+                <span
+                  className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors duration-200 ${
+                    on ? "bg-kola text-white" : "bg-kola/[0.08] text-kola group-hover:bg-kola group-hover:text-white"
+                  }`}
                 >
-                  <span
-                    className={`w-6 shrink-0 text-[13px] font-medium tabular-nums transition-colors duration-200 ${
-                      on ? "text-kola" : "text-foreground/40"
-                    }`}
-                  >
-                    {num(i)}
-                  </span>
-                  <span
-                    className={`min-w-0 flex-1 font-display text-[clamp(1.25rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.035em] transition-[color,transform] duration-300 ${
-                      on ? "text-kola lg:translate-x-1" : "text-foreground group-hover:text-kola"
-                    }`}
-                  >
-                    {s.title}
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 transition-transform duration-300 lg:hidden ${on ? "rotate-180 text-kola" : "text-foreground/40"}`}
-                    aria-hidden="true"
-                  />
-                  <ArrowRight
-                    size={20}
-                    className={`hidden shrink-0 text-kola transition-all duration-300 lg:block ${
-                      on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {/* Phone: details open under the row */}
-                <div className={`grid transition-[grid-template-rows] duration-300 ease-out lg:hidden ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                  <div className={`overflow-hidden transition-[visibility] duration-300 ${on ? "visible" : "invisible"}`}>
-                    <div className="pb-6 pl-10 md:pl-12">
-                      <p className="max-w-[56ch] text-[15px] leading-[24px] text-foreground/65">{s.desc}</p>
-                      <div className="mt-4">
-                        <Tags tags={s.tags} />
-                      </div>
-                      <Link to={s.href} className="mt-5 inline-block">
-                        <TextLink>View service</TextLink>
-                      </Link>
-                    </div>
+                  <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3
+                      className={`font-display text-[17px] md:text-[18px] font-medium leading-tight tracking-[-0.025em] transition-colors ${
+                        on ? "text-kola" : "text-foreground group-hover:text-kola"
+                      }`}
+                    >
+                      {s.title}
+                    </h3>
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      <span className="text-[11px] font-medium tabular-nums text-foreground/35">{num(i)}</span>
+                      <ArrowUpRight
+                        size={15}
+                        className={`transition-all duration-200 ${
+                          on
+                            ? "translate-x-0.5 -translate-y-0.5 text-kola opacity-100"
+                            : "text-foreground/30 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-kola group-hover:opacity-100"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
+                  <p className="mt-1.5 line-clamp-1 text-[13.5px] text-foreground/60">{s.tagline}</p>
                 </div>
-              </li>
+              </Link>
             );
           })}
-        </ul>
+        </div>
 
-        {/* Detail (desktop): open text beside the list, divided by one hairline */}
-        <div className={`hidden border-l ${line} lg:block lg:pl-14 xl:pl-20`}>
-          <div className="sticky top-32 py-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.title}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="flex items-center justify-between">
-                  <CurrentIcon size={44} strokeWidth={1.4} className="text-kola" aria-hidden="true" />
-                  <span className="text-[13px] font-medium tabular-nums text-foreground/45">
-                    {num(active)} / {num(SERVICES.length - 1)}
+        {/* Live spotlight bar for the active service */}
+        <div className={`mt-4 border ${line} bg-[#f7f7fb] px-5 py-4 md:px-6`}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.title}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
+            >
+              <div className="flex items-start gap-3.5 min-w-0">
+                <CurrentIcon size={18} className="mt-1 shrink-0 text-kola" aria-hidden="true" />
+                <p className="text-[14px] leading-[22px] text-foreground/75">{current.desc}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {current.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="r-20 border border-foreground/[0.12] bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/70"
+                  >
+                    {t}
                   </span>
-                </div>
-                <h3 className="mt-9 font-display text-[clamp(2.25rem,3.8vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">
-                  {current.title}
-                </h3>
-                <p className="mt-6 max-w-[46ch] text-[17px] leading-[28px] text-foreground/65">{current.desc}</p>
-                <div className="mt-7">
-                  <Tags tags={current.tags} />
-                </div>
-                <Link to={current.href} className="mt-10 inline-block">
-                  <TextLink>View service</TextLink>
+                ))}
+                <Link
+                  to={current.href}
+                  className="ml-1 inline-flex items-center gap-1 text-[13px] font-semibold text-kola hover:underline"
+                >
+                  Details
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </Reveal>
     </Section>

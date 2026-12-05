@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Sparkles, Target } from "lucide-react";
-import { Body, Chip, Hi, Reveal, Section, lineDark } from "./ui";
+import { Chip, Container, Hi, lineDark } from "./ui";
 
 const Line = ({ w, className = "" }: { w: string; className?: string }) => (
   <span className={`r-20 block h-2 bg-black/[0.08] ${className}`} style={{ width: w }} />
@@ -110,46 +111,98 @@ const REASONS: { title: string; short: string; desc: string; visual: ReactNode }
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
-/* Dark full-width band: the heading stays put on the left while five numbered rows scroll past on the right. */
-const WhyKola = () => (
-  <Section id="why-kola" tone="dark">
-    <div className="grid grid-cols-1 gap-12 xl:grid-cols-[0.75fr_1.7fr] xl:gap-16">
-      <Reveal className="xl:sticky xl:top-32 xl:self-start">
-        <Chip dark>Why Kola</Chip>
-        <h2 className="mt-5 max-w-[16ch] font-display text-[clamp(2.1rem,4vw,3.1rem)] font-medium leading-[1.04] tracking-[-0.045em] text-balance">
-          Built to be found. <Hi dark>Run by one team.</Hi>
-        </h2>
-        <Body dark className="mt-5 max-w-[34ch]">
-          Five things you get with every project, whatever its size.
-        </Body>
-      </Reveal>
+/* Dark full-width band: locks on desktop while scrolling horizontally through the 5 boxes, then unlocks. */
+const WhyKola = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLOListElement>(null);
+  const [maxX, setMaxX] = useState(0);
 
-      <ol className={`border-b ${lineDark}`}>
-        {REASONS.map((r, i) => (
-          <li key={r.title} className={`border-t ${lineDark}`}>
-            <Reveal className="grid grid-cols-1 gap-6 py-8 md:grid-cols-[3rem_minmax(0,1fr)_340px] md:items-center md:gap-7 md:py-10">
-              <span className="font-display text-[15px] font-medium tabular-nums text-[#aaa4ff] md:self-start md:pt-1.5">
-                {num(i)}
-              </span>
-              <div>
-                <h3 className="font-display text-[clamp(1.5rem,2.3vw,1.9rem)] font-medium leading-[1.1] tracking-[-0.035em] text-balance">
-                  {r.title}
-                </h3>
-                <p className="mt-3 max-w-[42ch] text-[16px] leading-[26px] text-white/65">{r.desc}</p>
-              </div>
-              {/* Illustration on a light media tile */}
-              <div
-                className="r-14 flex h-[190px] w-full items-center justify-center overflow-hidden bg-[#f4f4f7] text-foreground"
-                aria-hidden="true"
-              >
-                {r.visual}
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </Section>
-);
+  useEffect(() => {
+    const update = () => {
+      const vp = viewportRef.current;
+      const tr = trackRef.current;
+      if (!vp || !tr || window.innerWidth < 1024) {
+        setMaxX(0);
+        return;
+      }
+      setMaxX(Math.max(0, tr.scrollWidth - vp.clientWidth));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    return () => ro.disconnect();
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const x = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
+
+  return (
+    <section
+      id="why-kola"
+      ref={sectionRef}
+      data-tone="dark"
+      className="relative kola-panel text-white py-[52px] lg:py-0 lg:h-[270vh]"
+    >
+      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pt-14 lg:overflow-hidden">
+        <Container className="w-full">
+          <div>
+            <Chip dark>Why Kola</Chip>
+            <h2 className="mt-4 max-w-[20ch] font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-medium leading-[1.05] tracking-[-0.045em] text-balance">
+              Built to be found. <Hi dark>Run by one team.</Hi>
+            </h2>
+          </div>
+
+          {/* Below heading: 5 boxes side by side */}
+          <div
+            ref={viewportRef}
+            className="mt-8 lg:mt-10 min-w-0 overflow-x-auto no-scrollbar lg:overflow-hidden"
+          >
+            <motion.ol
+              ref={trackRef}
+              style={{ x }}
+              className="flex w-max gap-5 md:gap-6 will-change-transform pb-2 lg:pb-0"
+            >
+              {REASONS.map((r, i) => (
+                <li
+                  key={r.title}
+                  className={`r-14 flex w-[300px] sm:w-[340px] lg:w-[365px] shrink-0 flex-col justify-between border ${lineDark} bg-white/[0.04] p-5 md:p-6`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-[13px] font-medium tabular-nums text-[#aaa4ff]">
+                        {num(i)}
+                      </span>
+                      <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-white/40">
+                        {r.short}
+                      </span>
+                    </div>
+                    <h3 className="mt-3.5 font-display text-[20px] md:text-[22px] font-medium leading-[1.15] tracking-[-0.03em] text-white">
+                      {r.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[21px] text-white/65">{r.desc}</p>
+                  </div>
+
+                  {/* Illustration on a light media tile */}
+                  <div
+                    className="r-12 mt-5 flex h-[165px] w-full items-center justify-center overflow-hidden bg-[#f4f4f7] text-foreground"
+                    aria-hidden="true"
+                  >
+                    {r.visual}
+                  </div>
+                </li>
+              ))}
+            </motion.ol>
+          </div>
+        </Container>
+      </div>
+    </section>
+  );
+};
 
 export default WhyKola;

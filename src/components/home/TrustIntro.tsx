@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Chip, Container, CountUp, Reveal, ScrollText, Section, TextLink, line } from "./ui";
+import { Award, Globe2, Layers } from "lucide-react";
+import { Arrow, btn, Chip, Container, CountUp, Reveal, ScrollText, Section, line } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -48,57 +49,98 @@ const TrustIntro = () => (
       </Container>
     </section>
 
-    {/* About: one very large statement, then three huge numbers on hairlines */}
+    {/* About: asymmetric split with statement & values on the left, stat stack on the right */}
     <Section id="about" tone="grey">
       <h2 className="sr-only">About Kola</h2>
-      <div aria-hidden="true">
-        <Chip>About Kola</Chip>
-      </div>
 
-      <ScrollText
-        parts={STATEMENT}
-        className="mt-7 md:mt-9 font-display text-[clamp(2rem,5.3vw,4.5rem)] font-medium leading-[1.07] tracking-[-0.045em]"
-      />
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-14">
+        {/* Left: eyebrow, statement, values & link */}
+        <div>
+          <div aria-hidden="true">
+            <Chip>About Kola</Chip>
+          </div>
 
-      <Reveal className="mt-10 md:mt-14 flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-foreground/65">
-          {VALUES.map((v) => (
-            <li key={v} className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 shrink-0 bg-kola" aria-hidden="true" />
-              {v}
-            </li>
-          ))}
-        </ul>
-        <Link to="/about" className="shrink-0 self-start md:self-auto">
-          <TextLink>More about us</TextLink>
-        </Link>
-      </Reveal>
+          <ScrollText
+            parts={STATEMENT}
+            className="mt-6 font-display text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.035em]"
+          />
 
-      <Reveal>
-        <dl className={`mt-12 md:mt-20 grid grid-cols-1 border-t ${line} sm:grid-cols-3`}>
-          {FACTS.map((f, i) => (
+          <Reveal className="mt-8 flex flex-col gap-5">
+            <ul className="flex flex-wrap items-center gap-2">
+              {VALUES.map((v) => (
+                <li
+                  key={v}
+                  className="r-20 inline-flex items-center gap-2 border border-foreground/[0.12] bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-foreground/75"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 bg-kola" aria-hidden="true" />
+                  {v}
+                </li>
+              ))}
+            </ul>
+            <div>
+              <Link to="/about" className={btn.primary}>
+                More about us
+                <Arrow />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Right: bento stat showcase */}
+        <Reveal delay={0.08} className="grid grid-cols-2 gap-3">
+          {/* Featured flagship stat */}
+          <div className="kola-panel r-14 col-span-2 flex items-center justify-between gap-4 px-5 py-4 md:px-6 md:py-5 text-white card-shadow">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/60">
+                <span className="h-1.5 w-1.5 bg-[#aaa4ff]" aria-hidden="true" />
+                Track record
+              </span>
+              <CountUp
+                value={FACTS[0].value}
+                className="mt-1.5 block font-display text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-none tracking-[-0.045em] text-white tabular-nums"
+              />
+              <span className="mt-1.5 block font-display text-[16px] font-medium tracking-[-0.02em] text-white">
+                {FACTS[0].label}
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-[18px] text-white/65">
+                {FACTS[0].detail}
+              </span>
+            </div>
+            <span className="r-12 hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-white/10 text-[#aaa4ff]">
+              <Award size={19} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+          </div>
+
+          {/* Secondary stats */}
+          {[
+            { fact: FACTS[1], Icon: Globe2 },
+            { fact: FACTS[2], Icon: Layers },
+          ].map(({ fact, Icon }) => (
             <div
-              key={f.label}
-              className={`flex flex-col py-8 sm:py-0 sm:pt-10 md:pt-12 ${line} ${
-                i > 0 ? "border-t sm:border-t-0 sm:border-l sm:pl-6 md:pl-10" : ""
-              } ${i < FACTS.length - 1 ? "sm:pr-6 md:pr-10" : ""}`}
+              key={fact.label}
+              className="r-14 flex flex-col justify-between border border-foreground/[0.08] bg-white p-4 md:p-4.5 card-shadow transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <dt className="order-2 mt-5 md:mt-7">
-                <span className="block font-display text-[19px] md:text-[21px] font-medium leading-snug tracking-[-0.02em]">
-                  {f.label}
-                </span>
-                <span className="mt-1.5 block max-w-[30ch] text-[15px] leading-[23px] text-foreground/60">{f.detail}</span>
-              </dt>
-              <dd className="order-1">
+              <div className="flex items-start justify-between gap-2">
                 <CountUp
-                  value={f.value}
-                  className="block font-display text-[clamp(4.5rem,10.5vw,9rem)] font-medium leading-[0.86] tracking-[-0.065em] tabular-nums"
+                  value={fact.value}
+                  className="block font-display text-[clamp(1.75rem,2.8vw,2.25rem)] font-medium leading-none tracking-[-0.045em] text-kola tabular-nums"
                 />
-              </dd>
+                <span className="r-12 inline-flex h-7 w-7 shrink-0 items-center justify-center bg-kola/[0.08] text-kola">
+                  <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+              </div>
+              <div className="mt-2.5">
+                <span className="block font-display text-[15px] font-medium leading-snug tracking-[-0.02em] text-foreground">
+                  {fact.label}
+                </span>
+                <span className="mt-0.5 block text-[12px] leading-[17px] text-foreground/60">
+                  {fact.detail}
+                </span>
+              </div>
             </div>
           ))}
-        </dl>
-      </Reveal>
+        </Reveal>
+      </div>
     </Section>
   </>
 );
