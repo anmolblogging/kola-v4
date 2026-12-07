@@ -29,7 +29,7 @@ const STATEMENT = [
 const TrustIntro = () => (
   <>
     {/* Client logos: a slow marquee, held to the container width */}
-    <section aria-label="Clients" data-tone="grey">
+    <section aria-label="Clients" data-tone="grey" className="pt-6 md:pt-10">
       <Container>
         <div className="kola-marquee-wrap fade-edges overflow-hidden">
           <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "40s" }}>

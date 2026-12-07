@@ -284,7 +284,7 @@ const PendulumHero = () => {
 
         <div
           ref={stageRef}
-          className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none bg-background border-b border-foreground/[0.08]"
+          className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none bg-background"
         >
           {/* Architectural background: fine grid, ambient indigo/violet glows, and pendulum arc geometry */}
           <div

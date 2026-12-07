@@ -12,7 +12,7 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import { Arrow, Hi, Reveal, Section, SectionHeader, btn, line } from "./ui";
+import { Arrow, Hi, Reveal, Section, SectionHeader, btn } from "./ui";
 
 type Service = {
   icon: LucideIcon;
@@ -98,8 +98,8 @@ const SERVICES: Service[] = [
   },
 ];
 
-/* Nine tiles in a hairline grid. Each tile is one link to that service's page;
-   on hover it fills indigo so the grid feels alive. No picking, no panels. */
+/* Nine cards, same card style as the About numbers. Each card is one link to that
+   service's page. On hover the card turns indigo and lifts slightly. */
 const ServicePillars = () => (
   <Section id="services" tone="white">
     <SectionHeader
@@ -109,64 +109,52 @@ const ServicePillars = () => (
           Everything your brand needs online, <Hi>from one team.</Hi>
         </>
       }
-      intro="Websites, search, ads and automation under one roof. Pick a service to see what's included."
+      intro="Websites, search, ads and automation under one roof, so nothing gets lost between agencies."
     />
 
-    <Reveal>
-      <ul className={`grid grid-cols-1 border-l border-t ${line} sm:grid-cols-2 lg:grid-cols-3`}>
-        {SERVICES.map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <li key={s.title} className={`border-b border-r ${line}`}>
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      {SERVICES.map((s, i) => {
+        const Icon = s.icon;
+        return (
+          <li key={s.title}>
+            <Reveal delay={(i % 3) * 0.06} className="h-full">
               <Link
                 to={s.href}
-                className="group relative flex h-full min-h-[232px] flex-col overflow-hidden p-6 transition-colors duration-300 hover:bg-kola hover:text-white md:min-h-[268px] md:p-8"
+                className="svc-card r-14 group relative flex h-full flex-col border border-foreground/[0.09] bg-[#f7f7f9] p-6 transition-all duration-300 hover:-translate-y-1 md:p-7"
               >
-                <Icon
-                  size={150}
-                  strokeWidth={0.7}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-8 -right-8 text-foreground/[0.04] transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-white/[0.12]"
-                />
-                <div className="relative flex items-center justify-between">
-                  <span className="r-12 flex h-11 w-11 items-center justify-center bg-kola-soft text-kola transition-colors duration-300 group-hover:bg-white/15 group-hover:text-white">
-                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                <div className="flex items-start justify-between">
+                  <span className="svc-icon r-12 flex h-12 w-12 items-center justify-center bg-white text-kola transition-colors duration-300">
+                    <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
                   </span>
-                  <span className="flex items-center gap-3">
-                    <span className="font-display text-[13px] font-medium tabular-nums text-foreground/40 transition-colors duration-300 group-hover:text-white/60">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <ArrowUpRight
-                      size={20}
-                      aria-hidden="true"
-                      className="text-foreground/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
-                    />
+                  <span className="svc-arrow keep-round flex h-9 w-9 items-center justify-center border border-foreground/15 text-foreground/50 transition-all duration-300">
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </span>
                 </div>
 
-                <h3 className="relative mt-8 font-display text-[23px] font-medium leading-[1.1] tracking-[-0.035em] md:mt-10 md:text-[26px]">
+                <span className="svc-muted mt-5 sm:mt-8 font-display text-[13px] font-medium tabular-nums text-foreground/40 transition-colors duration-300">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-1.5 font-display text-[23px] font-medium leading-[1.12] tracking-[-0.035em] md:text-[25px]">
                   {s.title}
                 </h3>
-                <p className="relative mt-2.5 max-w-[34ch] text-[15px] leading-[23px] text-foreground/60 transition-colors duration-300 group-hover:text-white/80">
-                  {s.tagline}
-                </p>
+                <p className="svc-body mt-2.5 text-[15px] leading-[23px] text-foreground/65 transition-colors duration-300">{s.tagline}</p>
 
-                <ul className="relative mt-auto flex flex-wrap gap-1.5 pt-6">
+                <ul className="mt-auto hidden flex-wrap gap-1.5 pt-6 sm:flex">
                   {s.tags.slice(0, 3).map((t) => (
                     <li
                       key={t}
-                      className="r-20 border border-foreground/15 px-2.5 py-1 text-[12px] font-medium text-foreground/65 transition-colors duration-300 group-hover:border-white/30 group-hover:text-white/90"
+                      className="svc-tag r-20 border border-foreground/[0.12] bg-white px-2.5 py-1 text-[12px] font-medium text-foreground/70 transition-colors duration-300"
                     >
                       {t}
                     </li>
                   ))}
                 </ul>
               </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </Reveal>
+            </Reveal>
+          </li>
+        );
+      })}
+    </ul>
 
     <Reveal className="mt-10 flex justify-center md:mt-12">
       <Link to="/services" className={btn.dark}>

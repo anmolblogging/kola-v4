@@ -156,11 +156,11 @@ const WhyKola = () => {
             Built to be found. <Hi dark>Run by one team.</Hi>
           </h2>
         </div>
-        <div className="flex items-end justify-between gap-6 lg:pb-2">
+        <div className="flex flex-col gap-5 lg:items-end lg:pb-2 lg:text-right">
           <Body dark className="max-w-[40ch]">
             Five things you get with every project, whatever its size.
           </Body>
-          <div className="flex shrink-0 gap-2">
+          <div className="flex gap-2">
             <button type="button" onClick={() => move(-1)} disabled={atStart} aria-label="Previous reason" className={arrow}>
               <ArrowLeft size={18} />
             </button>

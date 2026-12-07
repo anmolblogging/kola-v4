@@ -214,3 +214,16 @@ html.lenis, html.lenis body { height: auto; }
 .orbit-item { animation: kola-spin var(--orbit-speed, 60s) linear infinite reverse; }
 .orbit-ring.reverse .orbit-item { animation-direction: normal; }
 @media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item { animation: none; } }
+
+/* Homepage service cards: plain CSS for the hover state so it can never render blank */
+.svc-card:hover, .svc-card:focus-visible {
+  background-color: hsl(var(--kola));
+  border-color: hsl(var(--kola));
+  color: #fff;
+  box-shadow: 0 24px 44px -24px hsl(246 76% 45% / 0.65);
+}
+.svc-card:hover .svc-icon, .svc-card:focus-visible .svc-icon { background-color: rgb(255 255 255 / 0.16); color: #fff; }
+.svc-card:hover .svc-arrow, .svc-card:focus-visible .svc-arrow { background-color: #fff; border-color: #fff; color: hsl(var(--kola)); }
+.svc-card:hover .svc-muted, .svc-card:focus-visible .svc-muted { color: rgb(255 255 255 / 0.6); }
+.svc-card:hover .svc-body, .svc-card:focus-visible .svc-body { color: rgb(255 255 255 / 0.85); }
+.svc-card:hover .svc-tag, .svc-card:focus-visible .svc-tag { background-color: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.3); color: #fff; }
