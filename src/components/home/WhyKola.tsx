@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Sparkles, Target } from "lucide-react";
-import { Chip, Container, Hi, lineDark } from "./ui";
+import { ArrowLeft, ArrowRight, Bot, Globe, Magnet, Megaphone, Palette, PenLine, Search, Smartphone, Sparkles, Target } from "lucide-react";
+import { Body, Chip, Hi, Section, lineDark } from "./ui";
 
 const Line = ({ w, className = "" }: { w: string; className?: string }) => (
   <span className={`r-20 block h-2 bg-black/[0.08] ${className}`} style={{ width: w }} />
@@ -112,96 +111,96 @@ const REASONS: { title: string; short: string; desc: string; visual: ReactNode }
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /* Dark full-width band: locks on desktop while scrolling horizontally through the 5 boxes, then unlocks. */
+/* Cards sit in a sideways row that never holds the page: scroll past it normally,
+   or use the arrows (or swipe) to move through the five cards.
+   Desktop shows three cards and a slice of the fourth so it is clear there is more. */
 const WhyKola = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
-  const [maxX, setMaxX] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
     const update = () => {
-      const vp = viewportRef.current;
-      const tr = trackRef.current;
-      if (!vp || !tr || window.innerWidth < 1024) {
-        setMaxX(0);
-        return;
-      }
-      setMaxX(Math.max(0, tr.scrollWidth - vp.clientWidth));
+      setAtStart(el.scrollLeft <= 4);
+      setAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 4);
     };
     update();
+    el.addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(update);
-    if (viewportRef.current) ro.observe(viewportRef.current);
-    if (trackRef.current) ro.observe(trackRef.current);
-    return () => ro.disconnect();
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
+  const move = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    const card = el?.querySelector("li");
+    if (!el || !card) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap || "0");
+    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior: "smooth" });
+  };
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
+  const arrow =
+    "keep-round flex h-11 w-11 items-center justify-center border border-white/25 text-white transition-colors duration-300 hover:bg-white hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white";
 
   return (
-    <section
-      id="why-kola"
-      ref={sectionRef}
-      data-tone="dark"
-      className="relative kola-panel text-white py-[52px] lg:py-0 lg:h-[270vh]"
-    >
-      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pt-14 lg:overflow-hidden">
-        <Container className="w-full">
-          <div>
-            <Chip dark>Why Kola</Chip>
-            <h2 className="mt-4 max-w-[20ch] font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-medium leading-[1.05] tracking-[-0.045em] text-balance">
-              Built to be found. <Hi dark>Run by one team.</Hi>
-            </h2>
+    <Section id="why-kola" tone="dark">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+        <div>
+          <Chip dark>Why Kola</Chip>
+          <h2 className="mt-5 font-display text-[clamp(2.1rem,4.8vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.045em] text-balance">
+            Built to be found. <Hi dark>Run by one team.</Hi>
+          </h2>
+        </div>
+        <div className="flex items-end justify-between gap-6 lg:pb-2">
+          <Body dark className="max-w-[40ch]">
+            Five things you get with every project, whatever its size.
+          </Body>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => move(-1)} disabled={atStart} aria-label="Previous reason" className={arrow}>
+              <ArrowLeft size={18} />
+            </button>
+            <button type="button" onClick={() => move(1)} disabled={atEnd} aria-label="Next reason" className={arrow}>
+              <ArrowRight size={18} />
+            </button>
           </div>
-
-          {/* Below heading: 5 boxes side by side */}
-          <div
-            ref={viewportRef}
-            className="mt-8 lg:mt-10 min-w-0 overflow-x-auto no-scrollbar lg:overflow-hidden"
-          >
-            <motion.ol
-              ref={trackRef}
-              style={{ x }}
-              className="flex w-max gap-5 md:gap-6 will-change-transform pb-2 lg:pb-0"
-            >
-              {REASONS.map((r, i) => (
-                <li
-                  key={r.title}
-                  className={`r-14 flex w-[300px] sm:w-[340px] lg:w-[365px] shrink-0 flex-col justify-between border ${lineDark} bg-white/[0.04] p-5 md:p-6`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-[13px] font-medium tabular-nums text-[#aaa4ff]">
-                        {num(i)}
-                      </span>
-                      <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-white/40">
-                        {r.short}
-                      </span>
-                    </div>
-                    <h3 className="mt-3.5 font-display text-[20px] md:text-[22px] font-medium leading-[1.15] tracking-[-0.03em] text-white">
-                      {r.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[21px] text-white/65">{r.desc}</p>
-                  </div>
-
-                  {/* Illustration on a light media tile */}
-                  <div
-                    className="r-12 mt-5 flex h-[165px] w-full items-center justify-center overflow-hidden bg-[#f4f4f7] text-foreground"
-                    aria-hidden="true"
-                  >
-                    {r.visual}
-                  </div>
-                </li>
-              ))}
-            </motion.ol>
-          </div>
-        </Container>
+        </div>
       </div>
-    </section>
+
+      <ol
+        ref={trackRef}
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto md:mt-14 md:gap-6 [--n:1.15] sm:[--n:2.15] lg:[--n:3.15] [--g:16px] md:[--g:24px]"
+      >
+        {REASONS.map((r, i) => (
+          <li
+            key={r.title}
+            className={`r-14 flex shrink-0 snap-start flex-col justify-between border ${lineDark} bg-white/[0.04] p-5 md:p-6`}
+            style={{ flexBasis: "calc((100% - (var(--n) - 0.15) * var(--g)) / var(--n))" }}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-display text-[13px] font-medium tabular-nums text-[#aaa4ff]">{num(i)}</span>
+                <span className="truncate text-[11px] font-medium uppercase tracking-[0.1em] text-white/40">{r.short}</span>
+              </div>
+              <h3 className="mt-3.5 font-display text-[20px] md:text-[22px] font-medium leading-[1.15] tracking-[-0.03em] text-white">
+                {r.title}
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[22px] text-white/65">{r.desc}</p>
+            </div>
+            <div
+              className="r-12 mt-5 flex h-[170px] w-full items-center justify-center overflow-hidden bg-[#f4f4f7] text-foreground"
+              aria-hidden="true"
+            >
+              {r.visual}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 };
 

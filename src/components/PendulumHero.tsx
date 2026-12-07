@@ -1,4 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import ContactForm from "@/components/ContactForm";
+import { Arrow, btn } from "@/components/home/ui";
 
 /*
  * Pendulum hero.
@@ -45,6 +48,7 @@ type Sim = {
 };
 
 const PendulumHero = () => {
+  const [contactOpen, setContactOpen] = useState(false);
   const [qi, setQi] = useState(0);
   const [ai, setAi] = useState(0);
 
@@ -273,6 +277,7 @@ const PendulumHero = () => {
 
   return (
     <section aria-labelledby="hero-title" className="relative">
+        <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
         <h1 id="hero-title" className="sr-only">
           Kola Communications: websites, SEO and AI search for growing brands
         </h1>
@@ -321,11 +326,11 @@ const PendulumHero = () => {
               Same stack in both: headline sits right above the tile zone, like a sign on a rope. */}
           <div ref={questionRef} className="absolute inset-0" aria-hidden="true">
             <div className="absolute inset-0 flex flex-col">
-              <div className="flex-[2] flex items-end justify-center px-5">
+              <div className="flex-1 flex items-end justify-center px-5">
                 <span ref={qTextRef} className={`${HEADLINE} text-foreground/40`}>{PAIRS[qi].q}</span>
               </div>
               <div ref={zoneRef} className="h-[120px] sm:h-[140px] shrink-0" />
-              <div className="flex-1" />
+              <div className="h-[246px] sm:h-[226px] shrink-0" />
             </div>
           </div>
           <div
@@ -335,11 +340,11 @@ const PendulumHero = () => {
             style={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}
           >
             <div className="absolute inset-0 flex flex-col">
-              <div className="flex-[2] flex items-end justify-center px-5">
+              <div className="flex-1 flex items-end justify-center px-5">
                 <span ref={aTextRef} className={`${HEADLINE} text-foreground`}>{PAIRS[ai].a}</span>
               </div>
               <div className="h-[120px] sm:h-[140px] shrink-0" />
-              <div className="flex-1" />
+              <div className="h-[246px] sm:h-[226px] shrink-0" />
             </div>
           </div>
 
@@ -347,11 +352,11 @@ const PendulumHero = () => {
           <div className="absolute inset-0 invisible pointer-events-none" aria-hidden="true">
             {PAIRS.flatMap((p) => [p.q, p.a]).map((text) => (
               <div key={text} className="absolute inset-0 flex flex-col">
-                <div className="flex-[2] flex items-end justify-center px-5">
+                <div className="flex-1 flex items-end justify-center px-5">
                   <span data-ghost className={HEADLINE}>{text}</span>
                 </div>
                 <div className="h-[120px] sm:h-[140px] shrink-0" />
-                <div className="flex-1" />
+                <div className="h-[246px] sm:h-[226px] shrink-0" />
               </div>
             ))}
           </div>
@@ -378,9 +383,25 @@ const PendulumHero = () => {
             />
           </div>
 
+          {/* What we do, in one line, and the two ways forward */}
+          <div className="absolute inset-x-0 bottom-0 z-10 flex h-[246px] sm:h-[226px] flex-col items-center px-5 pt-1 text-center">
+            <p className="max-w-[34ch] sm:max-w-[540px] text-[15.5px] leading-[1.55] text-foreground/65 sm:text-[17px]">
+              WordPress, Shopify and custom-coded websites, SEO and AI search visibility, built to get you found and chosen.
+            </p>
+            <div className="mt-5 flex items-center gap-2.5 sm:mt-6 sm:gap-3">
+              <button type="button" onClick={() => setContactOpen(true)} className={btn.primary}>
+                Start your project
+                <Arrow />
+              </button>
+              <Link to="/projects" className={`${btn.outline} bg-white/70 backdrop-blur`}>
+                View our work
+              </Link>
+            </div>
+          </div>
+
           {/* Minimal bottom anchor bar (no scroll button) */}
           <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 mx-auto flex max-w-[1240px] items-center justify-between px-5 md:px-10 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/45">
-            <span className="hidden sm:inline">Websites · SEO · AI Search</span>
+            <span className="hidden md:inline">Websites · SEO · AI Search</span>
             <span
               ref={hintRef}
               aria-hidden="true"
@@ -389,7 +410,7 @@ const PendulumHero = () => {
               <span className="keep-round h-1.5 w-1.5 bg-kola/70 animate-pulse" />
               Grab &amp; throw
             </span>
-            <span className="hidden sm:inline">199+ Brands · 6 Markets</span>
+            <span className="hidden md:inline">199+ Brands · 6 Markets</span>
           </div>
 
         </div>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Award, Globe2, Layers } from "lucide-react";
-import { Arrow, btn, Chip, Container, CountUp, Reveal, ScrollText, Section, line } from "./ui";
+import { Arrow, btn, Chip, Container, CountUp, Reveal, ScrollText, Section } from "./ui";
 
 const LOGOS = [
   { src: "/logos/roy-infra.svg", alt: "Roy Infra" },
@@ -28,10 +28,10 @@ const STATEMENT = [
 
 const TrustIntro = () => (
   <>
-    {/* Client logos: a slow marquee between two hairlines, held to the container width */}
+    {/* Client logos: a slow marquee, held to the container width */}
     <section aria-label="Clients" data-tone="grey">
       <Container>
-        <div className={`kola-marquee-wrap fade-edges overflow-hidden border-y ${line}`}>
+        <div className="kola-marquee-wrap fade-edges overflow-hidden">
           <ul className="kola-marquee flex w-max items-center" style={{ ["--marquee-speed" as string]: "40s" }}>
             {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
               <li key={i} className="flex h-20 w-36 md:h-24 md:w-48 shrink-0 items-center justify-center px-4 md:px-6">
@@ -53,9 +53,9 @@ const TrustIntro = () => (
     <Section id="about" tone="grey">
       <h2 className="sr-only">About Kola</h2>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-14">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-stretch lg:gap-14">
         {/* Left: eyebrow, statement, values & link */}
-        <div>
+        <div className="flex flex-col">
           <div aria-hidden="true">
             <Chip>About Kola</Chip>
           </div>
@@ -65,7 +65,7 @@ const TrustIntro = () => (
             className="mt-6 font-display text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.035em]"
           />
 
-          <Reveal className="mt-8 flex flex-col gap-5">
+          <Reveal className="mt-8 flex flex-col gap-5 lg:mt-auto lg:pt-8">
             <ul className="flex flex-wrap items-center gap-2">
               {VALUES.map((v) => (
                 <li
@@ -87,7 +87,7 @@ const TrustIntro = () => (
         </div>
 
         {/* Right: bento stat showcase */}
-        <Reveal delay={0.08} className="grid grid-cols-2 gap-3">
+        <Reveal delay={0.08} className="grid grid-cols-2 gap-3 lg:h-full lg:grid-rows-[1.1fr_1fr]">
           {/* Featured flagship stat */}
           <div className="kola-panel r-14 col-span-2 flex items-center justify-between gap-4 px-5 py-4 md:px-6 md:py-5 text-white card-shadow">
             <div>

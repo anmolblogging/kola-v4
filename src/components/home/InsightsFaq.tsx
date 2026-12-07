@@ -50,7 +50,7 @@ const InsightsFaq = () => {
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
       {/* Insights: media grid straight on the band */}
-      <Section id="insights" tone="grey">
+      <Section id="insights" tone="white">
         <SectionHeader
           chip="Insights"
           title={
@@ -119,7 +119,7 @@ const InsightsFaq = () => {
       </Section>
 
       {/* FAQ: heading stays put on the left, questions on the right as a hairline accordion */}
-      <Section id="faq" tone="white">
+      <Section id="faq" tone="grey">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Reveal>

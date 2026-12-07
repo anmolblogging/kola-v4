@@ -94,6 +94,7 @@ const ProcessPlans = () => {
               A simple process, <Hi dark>with no surprises.</Hi>
             </>
           }
+          intro="Four steps from the first call to steady growth. You always know what is happening and what comes next."
         />
 
         <ol className={`grid grid-cols-1 border-t ${lineDark} sm:grid-cols-2 lg:grid-cols-4`}>
@@ -130,53 +131,59 @@ const ProcessPlans = () => {
               Two simple ways <Hi>to get started.</Hi>
             </>
           }
-          intro="Pick the one that fits your goal. Both start with a free discovery call and a clear roadmap tailored to your timeline."
+          intro="Pick the one that fits your goal. Both start with a free discovery call."
         />
 
-        <div className={`grid grid-cols-1 border-t ${line} md:grid-cols-2`}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
           {PLANS.map((p, i) => (
-            <article
-              key={p.name}
-              className={`${line} py-10 md:py-12 ${i === 0 ? "md:pr-10 lg:pr-16" : "border-t md:border-l md:border-t-0 md:pl-10 lg:pl-16"}`}
-            >
-              <Reveal delay={i * 0.08} className="flex h-full flex-col">
-                <div
-                  className={`r-14 flex h-44 items-center justify-center overflow-hidden ${p.loop ? "kola-panel" : "bg-[#f1f1f5]"}`}
+            <Reveal key={p.name} delay={i * 0.08} className="h-full">
+              <article
+                className={`r-14 relative flex h-full flex-col overflow-hidden p-6 md:p-8 ${
+                  p.loop ? "kola-panel text-white" : `border ${line} bg-[#f6f6f8]`
+                }`}
+              >
+                <span
                   aria-hidden="true"
+                  className={`pointer-events-none absolute -right-2 -top-6 font-display text-[150px] font-medium leading-none tracking-[-0.06em] ${
+                    p.loop ? "text-white/[0.07]" : "text-foreground/[0.05]"
+                  }`}
                 >
-                  {p.loop ? <LoopArt /> : <RunArt />}
-                </div>
-
-                <span className="r-20 mt-8 self-start border border-foreground/15 px-2.5 py-1 text-[12.5px] leading-none text-foreground/70">
-                  {p.tag}
+                  {i + 1}
                 </span>
-                <h3 className="mt-5 font-display text-[30px] font-medium leading-none tracking-[-0.04em] md:text-[36px]">{p.name}</h3>
-                <p className="mt-4 max-w-[42ch] text-[16px] leading-[25px] text-foreground/65">{p.tagline}</p>
-
-                <ul className={`mt-8 mb-9 border-t ${line}`}>
+                <div className="relative flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <h3 className="font-display text-[26px] font-medium leading-none tracking-[-0.04em] md:text-[30px]">{p.name}</h3>
+                  <span
+                    className={`r-20 px-2.5 py-1 text-[12px] font-medium ${
+                      p.loop ? "bg-white/12 text-white/85 border border-white/20" : "bg-kola-soft text-kola"
+                    }`}
+                  >
+                    {p.tag}
+                  </span>
+                </div>
+                <p className={`relative mt-3 max-w-[46ch] text-[15px] leading-[23px] ${p.loop ? "text-white/70" : "text-foreground/65"}`}>
+                  {p.tagline}
+                </p>
+                <ul className="relative mt-5 flex flex-wrap gap-x-5 gap-y-2">
                   {p.features.map((f) => (
-                    <li key={f} className={`flex items-center gap-3 border-b ${line} py-3.5 text-[15px] font-medium leading-snug`}>
-                      <Check size={17} strokeWidth={2.4} className="shrink-0 text-kola" aria-hidden="true" />
+                    <li key={f} className={`flex items-center gap-2 text-[14px] font-medium ${p.loop ? "text-white/90" : "text-foreground/80"}`}>
+                      <Check size={15} strokeWidth={2.5} className={p.loop ? "text-[#aaa4ff]" : "text-kola"} aria-hidden="true" />
                       {f}
                     </li>
                   ))}
                 </ul>
-
-                <button
-                  type="button"
-                  onClick={() => setContactOpen(true)}
-                  className={`${i === 0 ? btn.primary : btn.dark} mt-auto self-stretch sm:self-start`}
-                >
-                  {p.cta}
-                  <Arrow />
-                </button>
-              </Reveal>
-            </article>
+                <div className="relative mt-auto pt-7">
+                  <button type="button" onClick={() => setContactOpen(true)} className={p.loop ? btn.light : btn.primary}>
+                    {p.cta}
+                    <Arrow />
+                  </button>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <Reveal className={`flex flex-col items-start gap-5 border-t ${line} pt-8 sm:flex-row sm:items-center sm:justify-between`}>
-          <p className="text-[17px] font-medium tracking-[-0.01em]">
+        <Reveal className={`mt-8 flex flex-col items-start gap-4 border-t ${line} pt-6 sm:flex-row sm:items-center sm:justify-between`}>
+          <p className="text-[16px] font-medium tracking-[-0.01em]">
             Not sure which one fits? <span className="text-foreground/55">Tell us your goal and we'll recommend one.</span>
           </p>
           <button type="button" onClick={() => setContactOpen(true)} className={`${btn.outline} shrink-0`}>

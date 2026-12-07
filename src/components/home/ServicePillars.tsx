@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Code2,
@@ -100,124 +98,83 @@ const SERVICES: Service[] = [
   },
 ];
 
-const num = (i: number) => String(i + 1).padStart(2, "0");
+/* Nine tiles in a hairline grid. Each tile is one link to that service's page;
+   on hover it fills indigo so the grid feels alive. No picking, no panels. */
+const ServicePillars = () => (
+  <Section id="services" tone="white">
+    <SectionHeader
+      chip="Services"
+      title={
+        <>
+          Everything your brand needs online, <Hi>from one team.</Hi>
+        </>
+      }
+      intro="Websites, search, ads and automation under one roof. Pick a service to see what's included."
+    />
 
-const ServicePillars = () => {
-  const [active, setActive] = useState(0);
-  const current = SERVICES[active];
-  const CurrentIcon = current.icon;
-
-  return (
-    <Section id="services" tone="white">
-      <SectionHeader
-        chip="Services"
-        titleClassName="max-w-none lg:text-[clamp(2rem,3.5vw,3.05rem)]"
-        title={
-          <>
-            Everything your brand needs
-            <br className="hidden lg:inline" />{" "}
-            <Hi>online, from one team.</Hi>
-          </>
-        }
-        intro="Hover or tap any capability to preview what's included. Every service is built to work together under one strategy."
-        action={
-          <Link to="/services" className={btn.outline}>
-            Explore all services
-            <Arrow />
-          </Link>
-        }
-      />
-
-      <Reveal>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${line}`}>
-          {SERVICES.map((s, i) => {
-            const Icon = s.icon;
-            const on = i === active;
-            return (
+    <Reveal>
+      <ul className={`grid grid-cols-1 border-l border-t ${line} sm:grid-cols-2 lg:grid-cols-3`}>
+        {SERVICES.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <li key={s.title} className={`border-b border-r ${line}`}>
               <Link
-                key={s.title}
                 to={s.href}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className={`group relative flex items-start gap-4 border-r border-b ${line} px-5 py-4 md:px-6 md:py-5 transition-colors duration-200 ${
-                  on ? "bg-[#f5f4ff]" : "hover:bg-[#f9f9fc]"
-                }`}
+                className="group relative flex h-full min-h-[232px] flex-col overflow-hidden p-6 transition-colors duration-300 hover:bg-kola hover:text-white md:min-h-[268px] md:p-8"
               >
-                <span
-                  className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors duration-200 ${
-                    on ? "bg-kola text-white" : "bg-kola/[0.08] text-kola group-hover:bg-kola group-hover:text-white"
-                  }`}
-                >
-                  <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-                </span>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3
-                      className={`font-display text-[17px] md:text-[18px] font-medium leading-tight tracking-[-0.025em] transition-colors ${
-                        on ? "text-kola" : "text-foreground group-hover:text-kola"
-                      }`}
-                    >
-                      {s.title}
-                    </h3>
-                    <span className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[11px] font-medium tabular-nums text-foreground/35">{num(i)}</span>
-                      <ArrowUpRight
-                        size={15}
-                        className={`transition-all duration-200 ${
-                          on
-                            ? "translate-x-0.5 -translate-y-0.5 text-kola opacity-100"
-                            : "text-foreground/30 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-kola group-hover:opacity-100"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-1 text-[13.5px] text-foreground/60">{s.tagline}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Live spotlight bar for the active service */}
-        <div className={`mt-4 border ${line} bg-[#f7f7fb] px-5 py-4 md:px-6`}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.title}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
-            >
-              <div className="flex items-start gap-3.5 min-w-0">
-                <CurrentIcon size={18} className="mt-1 shrink-0 text-kola" aria-hidden="true" />
-                <p className="text-[14px] leading-[22px] text-foreground/75">{current.desc}</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {current.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="r-20 border border-foreground/[0.12] bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/70"
-                  >
-                    {t}
+                <Icon
+                  size={150}
+                  strokeWidth={0.7}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-8 -right-8 text-foreground/[0.04] transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-white/[0.12]"
+                />
+                <div className="relative flex items-center justify-between">
+                  <span className="r-12 flex h-11 w-11 items-center justify-center bg-kola-soft text-kola transition-colors duration-300 group-hover:bg-white/15 group-hover:text-white">
+                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
                   </span>
-                ))}
-                <Link
-                  to={current.href}
-                  className="ml-1 inline-flex items-center gap-1 text-[13px] font-semibold text-kola hover:underline"
-                >
-                  Details
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </Reveal>
-    </Section>
-  );
-};
+                  <span className="flex items-center gap-3">
+                    <span className="font-display text-[13px] font-medium tabular-nums text-foreground/40 transition-colors duration-300 group-hover:text-white/60">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <ArrowUpRight
+                      size={20}
+                      aria-hidden="true"
+                      className="text-foreground/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                    />
+                  </span>
+                </div>
+
+                <h3 className="relative mt-8 font-display text-[23px] font-medium leading-[1.1] tracking-[-0.035em] md:mt-10 md:text-[26px]">
+                  {s.title}
+                </h3>
+                <p className="relative mt-2.5 max-w-[34ch] text-[15px] leading-[23px] text-foreground/60 transition-colors duration-300 group-hover:text-white/80">
+                  {s.tagline}
+                </p>
+
+                <ul className="relative mt-auto flex flex-wrap gap-1.5 pt-6">
+                  {s.tags.slice(0, 3).map((t) => (
+                    <li
+                      key={t}
+                      className="r-20 border border-foreground/15 px-2.5 py-1 text-[12px] font-medium text-foreground/65 transition-colors duration-300 group-hover:border-white/30 group-hover:text-white/90"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </Reveal>
+
+    <Reveal className="mt-10 flex justify-center md:mt-12">
+      <Link to="/services" className={btn.dark}>
+        Explore all services
+        <Arrow />
+      </Link>
+    </Reveal>
+  </Section>
+);
 
 export default ServicePillars;

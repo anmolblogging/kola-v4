@@ -8,7 +8,9 @@ import {
   type NormalizedProject,
   type WPProject,
 } from "@/components/ProjectsSection";
-import { Hi, Section, SectionHeader, TextLink } from "./ui";
+import { Hi, Reveal, Section, SectionHeader, TextLink } from "./ui";
+
+const GRID = "grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:gap-y-14 lg:grid-cols-3";
 
 const SelectedWork = () => {
   const [projects, setProjects] = useState<NormalizedProject[]>([]);
@@ -48,8 +50,8 @@ const SelectedWork = () => {
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-          {FEATURED_SLUGS.slice(0, 3).map((s) => (
+        <div className={GRID} aria-hidden="true">
+          {FEATURED_SLUGS.map((s) => (
             <div key={s} className="animate-pulse">
               <div className="r-14 aspect-[3/2] bg-foreground/[0.07]" />
               <div className="mt-5 h-6 w-1/2 bg-foreground/[0.07]" />
@@ -58,58 +60,44 @@ const SelectedWork = () => {
           ))}
         </div>
       ) : (
-        <div className="kola-marquee-wrap fade-edges overflow-hidden">
-          <ul
-            className="kola-marquee flex w-max items-stretch"
-            style={{ ["--marquee-speed" as string]: "38s" }}
-          >
-            {[...projects, ...projects].map((p, i) => {
-              const dup = i >= projects.length;
-              return (
-                <li
-                  key={`${p.slug}-${i}`}
-                  aria-hidden={dup}
-                  className="w-[300px] sm:w-[360px] md:w-[410px] shrink-0 pr-6 md:pr-8"
-                >
-                  <Link
-                    to={`/${p.slug}`}
-                    tabIndex={dup ? -1 : undefined}
-                    className="group flex h-full min-w-0 flex-col"
-                  >
-                    <div className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.07]">
-                      <img
-                        src={p.img}
-                        alt={dup ? "" : p.title}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="mt-5 flex items-start justify-between gap-4">
-                      <h3 className="font-display text-[22px] font-medium leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-1">
-                        {p.title}
-                      </h3>
-                      <ArrowUpRight
-                        size={20}
-                        className="mt-0.5 shrink-0 text-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kola"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="no-scrollbar mt-3 flex flex-nowrap gap-1.5 overflow-x-auto">
-                      {p.categories.slice(0, 3).map((c) => (
-                        <span
-                          key={c.slug}
-                          className="r-20 shrink-0 whitespace-nowrap border border-foreground/15 px-2.5 py-1 text-[12.5px] leading-none text-foreground/70"
-                        >
-                          {c.name}
-                        </span>
-                      ))}
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <ul className={GRID}>
+          {projects.map((p, i) => (
+            <li key={p.slug} className="min-w-0">
+              <Reveal delay={(i % 3) * 0.07} className="h-full">
+                <Link to={`/${p.slug}`} className="group flex h-full min-w-0 flex-col">
+                  <div className="r-14 relative aspect-[3/2] overflow-hidden bg-foreground/[0.07]">
+                    <img
+                      src={p.img}
+                      alt={p.title}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-4">
+                    <h3 className="font-display text-[22px] font-medium leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-1">
+                      {p.title}
+                    </h3>
+                    <ArrowUpRight
+                      size={20}
+                      className="mt-0.5 shrink-0 text-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kola"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="no-scrollbar mt-3 flex flex-nowrap gap-1.5 overflow-x-auto">
+                    {p.categories.slice(0, 3).map((c) => (
+                      <span
+                        key={c.slug}
+                        className="r-20 shrink-0 whitespace-nowrap border border-foreground/15 px-2.5 py-1 text-[12.5px] leading-none text-foreground/70"
+                      >
+                        {c.name}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       )}
     </Section>
   );

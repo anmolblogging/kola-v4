@@ -5,7 +5,8 @@ import {
   SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { Hi, Reveal, Section, SectionHeader, line } from "./ui";
+import { useState } from "react";
+import { Body, Chip, H2, Hi, Reveal, Section, SectionHeader, line } from "./ui";
 
 type P = { icon: IconType; name: string; color: string };
 const p = (icon: IconType, name: string, color: string): P => ({ icon, name, color });
@@ -57,29 +58,7 @@ const GROUPS: { title: string; items: P[] }[] = [
   },
 ];
 
-const ALL = GROUPS.flatMap((g) => g.items);
-const INNER = [0, 1, 3, 7, 8, 14, 17, 21].map((i) => ALL[i]);
-const OUTER = ALL.filter((x) => !INNER.includes(x)).slice(0, 12);
-
-/* Logos placed evenly on a circle; the ring turns and each logo counter-turns to stay upright. */
-const Ring = ({ items, radius, speed, reverse = false }: { items: P[]; radius: number; speed: string; reverse?: boolean }) => (
-  <div className={`orbit-ring absolute inset-0 ${reverse ? "reverse" : ""}`} style={{ ["--orbit-speed" as string]: speed }}>
-    {items.map(({ icon: Icon, name, color }, i) => {
-      const a = (360 / items.length) * i;
-      return (
-        <span
-          key={name}
-          className="absolute left-1/2 top-1/2"
-          style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-${radius}cqw) rotate(${-a}deg)` }}
-        >
-          <span className={`orbit-item r-12 flex h-[11cqw] w-[11cqw] max-h-14 max-w-14 min-h-9 min-w-9 items-center justify-center border ${line} bg-white`}>
-            <Icon color={color} className="h-[50%] w-[50%]" />
-          </span>
-        </span>
-      );
-    })}
-  </div>
-);
+const ALL = GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.title })));
 
 const VOICES = [
   {
@@ -102,57 +81,84 @@ const VOICES = [
   },
 ];
 
-export const PlatformsSection = () => (
-    <Section id="platforms" tone="grey" className="!py-10 md:!py-14">
-      <SectionHeader
-        chip="Platforms & tools"
-        title={
-          <>
-            The platforms we work with <Hi>every day.</Hi>
-          </>
-        }
-        intro="We pick the stack that suits your business, not the one we happen to know."
-      />
+/* A wall of the 24 tools, each with its logo and name. Pick a category on the left
+   and its tools light up while the rest step back. */
+export const PlatformsSection = () => {
+  const [active, setActive] = useState<string | null>(null);
+  const tabs = [{ title: "All tools", key: null as string | null, count: ALL.length }].concat(
+    GROUPS.map((g) => ({ title: g.title, key: g.title as string | null, count: g.items.length })),
+  );
 
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
-        {/* Orbit: Kola in the middle, the tools around it, drawn straight on the band */}
-        <Reveal className="flex justify-center overflow-hidden lg:justify-start">
-          <div className="orbit relative aspect-square w-full max-w-[290px] sm:max-w-[330px]" aria-hidden="true">
-            <span className={`keep-round absolute inset-[11%] border ${line}`} />
-            <span className={`keep-round absolute inset-[28%] border ${line}`} />
-            <Ring items={OUTER} radius={39} speed="80s" />
-            <Ring items={INNER} radius={22} speed="55s" reverse />
-            <img
-              src="/KolaFavicon.jpg"
-              alt=""
-              className="r-14 absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2"
-            />
-          </div>
-        </Reveal>
+  return (
+    <Section id="platforms" tone="grey">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <Reveal>
+            <Chip>Platforms & tools</Chip>
+            <H2 className="mt-5">
+              The platforms we work with <Hi>every day.</Hi>
+            </H2>
+            <Body className="mt-5 max-w-[40ch]">
+              We pick the stack that suits your business, not the one we happen to know.
+            </Body>
+          </Reveal>
 
-        {/* The same tools by name, grouped by what we use them for: hairline rows */}
+          <ul className={`no-scrollbar mt-8 flex gap-2 overflow-x-auto lg:mt-10 lg:flex-col lg:gap-0 lg:border-t ${line}`}>
+            {tabs.map((t) => {
+              const on = active === t.key;
+              return (
+                <li key={t.title} className={`shrink-0 lg:border-b ${line}`}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(t.key)}
+                    onMouseEnter={() => window.matchMedia("(hover: hover)").matches && setActive(t.key)}
+                    aria-pressed={on}
+                    className={`r-20 lg:!rounded-none flex w-full items-center justify-between gap-4 whitespace-nowrap border px-4 py-2 text-left text-[14px] font-medium transition-colors duration-200 lg:border-0 lg:px-0 lg:py-3.5 lg:text-[17px] ${
+                      on
+                        ? "border-kola bg-kola text-white lg:bg-transparent lg:text-kola"
+                        : "border-foreground/15 text-foreground/70 hover:text-foreground"
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className={`hidden h-2 w-2 lg:block ${on ? "bg-kola" : "bg-foreground/15"}`} aria-hidden="true" />
+                      {t.title}
+                    </span>
+                    <span className={`hidden font-display text-[13px] tabular-nums lg:block ${on ? "text-kola" : "text-foreground/40"}`}>
+                      {String(t.count).padStart(2, "0")}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
         <Reveal delay={0.08}>
-          <dl className={`border-b ${line}`}>
-            {GROUPS.map((g) => (
-              <div key={g.title} className={`grid grid-cols-1 gap-2.5 border-t ${line} py-4 sm:grid-cols-[145px_1fr] sm:gap-6`}>
-                <dt className="font-display text-[15.5px] font-medium leading-snug tracking-[-0.02em]">{g.title}</dt>
-                <dd>
-                  <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                    {g.items.map(({ icon: Icon, name, color }) => (
-                      <li key={name} className="flex items-center gap-1.5 text-[13.5px] font-medium text-foreground/80">
-                        <Icon size={15} color={color} className="shrink-0" aria-hidden="true" />
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <ul className={`grid grid-cols-3 border-l border-t ${line} sm:grid-cols-4`}>
+            {ALL.map(({ icon: Icon, name, color, group }) => {
+              const dim = active !== null && active !== group;
+              return (
+                <li
+                  key={name}
+                  className={`group flex aspect-square flex-col items-center justify-center gap-3 border-b border-r ${line} px-2 text-center transition-all duration-300 hover:bg-white ${
+                    dim ? "opacity-25" : "opacity-100"
+                  } ${active === group ? "bg-white" : ""}`}
+                >
+                  <Icon
+                    color={color}
+                    aria-hidden="true"
+                    className="h-8 w-8 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 md:h-9 md:w-9"
+                  />
+                  <span className="text-[12.5px] font-medium leading-tight text-foreground/75 md:text-[14px]">{name}</span>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
       </div>
     </Section>
-);
+  );
+};
 
 export const TestimonialsSection = () => (
     <Section id="testimonials" tone="grey">
