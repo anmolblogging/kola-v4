@@ -178,7 +178,7 @@ const WhyKola = () => {
         {REASONS.map((r, i) => (
           <li
             key={r.title}
-            className={`r-14 flex shrink-0 snap-start flex-col justify-between border ${lineDark} bg-white/[0.04] p-5 md:p-6`}
+            className={`r-14 flex min-w-0 shrink-0 snap-start flex-col justify-between overflow-hidden border ${lineDark} bg-white/[0.04] p-5 md:p-6`}
             style={{ flexBasis: "calc((100% - (var(--n) - 0.15) * var(--g)) / var(--n))" }}
           >
             <div>
