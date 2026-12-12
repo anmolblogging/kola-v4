@@ -154,19 +154,19 @@
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Site theme: warm architectural limestone canvas, crisp white bands, matte charcoal dark bands, deep pine accent. */
+/* Site theme: pure white & neutral light grey bands, crisp #0A0A0A black, and #3A3ABE extracted from the KOLA logo. */
 body {
-  --background: 40 23% 95%;
-  --foreground: 30 8% 10%;
+  --background: 0 0% 96%;
+  --foreground: 0 0% 4%;
   --card: 0 0% 100%;
-  --card-foreground: 30 8% 10%;
-  --border: 36 14% 84%;
-  --muted: 38 16% 90%;
-  --muted-foreground: 30 6% 42%;
-  --kola: 158 58% 21%;        /* deep architectural pine */
-  --kola-hover: 158 62% 16%;
-  --kola-soft: 154 30% 92%;
-  --kola-dark: 156 46% 68%;   /* muted sage for dark charcoal bands */
+  --card-foreground: 0 0% 4%;
+  --border: 0 0% 87%;
+  --muted: 0 0% 91%;
+  --muted-foreground: 0 0% 42%;
+  --kola: 239 53% 49%;        /* #3A3ABE extracted from the KOLA logo */
+  --kola-hover: 239 56% 41%;
+  --kola-soft: 239 60% 95%;
+  --kola-dark: 239 85% 76%;   /* accessible blue on pure black bands */
   background-color: hsl(var(--background));
   font-family: "Inter", sans-serif;
   color: hsl(var(--foreground));
@@ -180,9 +180,9 @@ body h1, body h2, body h3, body h4, body .font-display {
 .bg-kola-soft { background-color: hsl(var(--kola-soft)); }
 .border-kola { border-color: hsl(var(--kola)); }
 .kola-panel {
-  background-color: #141413;
+  background-color: #0a0a0a;
 }
-.card-shadow { box-shadow: 0 1px 2px rgba(20,20,19,0.04); }
+.card-shadow { box-shadow: 0 1px 2px rgba(10,10,10,0.04); }
 
 /* Architectural corner radii: crisp 6px/8px instead of puffy 14px squircles */
 .r-28 { border-radius: 16px !important; }

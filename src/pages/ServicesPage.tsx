@@ -10,7 +10,6 @@ import ContactForm from "@/components/ContactForm";
 import {
   Arrow,
   Body,
-  Chip,
   CtaPanel,
   H2,
   Hi,
@@ -254,8 +253,7 @@ const ServicesPage = () => {
         <Section id="all-services" tone="white" label="All services">
           <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 md:mb-10">
             <div>
-              <Chip>What we do</Chip>
-              <H2 className="mt-5">
+              <H2>
                 Nine services, <Hi>one team.</Hi>
               </H2>
             </div>
@@ -421,8 +419,7 @@ const ServicesPage = () => {
         <Section id="faq">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-32 lg:self-start">
-              <Chip>FAQ</Chip>
-              <H2 className="mt-5">
+              <H2>
                 Frequently Asked <Hi>Questions.</Hi>
               </H2>
               <Body className="mt-4 max-w-[38ch]">Can't find yours? Ask us directly and we'll get back to you.</Body>

@@ -61,17 +61,8 @@ export const Section = ({
 export const line = "border-foreground/[0.12]";
 export const lineDark = "border-white/[0.14]";
 
-/* Eyebrow label: plain uppercase tracking with a 12px hairline rule */
-export const Chip = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
-  <p
-    className={`inline-flex items-center gap-2.5 text-[11.5px] font-semibold uppercase leading-none tracking-[0.14em] ${
-      dark ? "text-white/60" : "text-foreground/55"
-    }`}
-  >
-    <span className={`h-px w-4 ${dark ? "bg-kola-dark" : "bg-kola"}`} aria-hidden="true" />
-    {children}
-  </p>
-);
+/* Eyebrow label disabled site-wide for cleaner direct headings */
+export const Chip = (_props: { children?: ReactNode; dark?: boolean }) => null;
 
 export const H2 = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <h2
@@ -94,7 +85,6 @@ export const Body = ({ children, className = "", dark = false }: { children: Rea
 
 /* Eyebrow + heading on the left, optional intro / action on the right (or all centred). */
 export const SectionHeader = ({
-  chip,
   title,
   intro,
   action,
@@ -102,7 +92,7 @@ export const SectionHeader = ({
   center = false,
   titleClassName = "max-w-[18ch]",
 }: {
-  chip: string;
+  chip?: string;
   title: ReactNode;
   intro?: ReactNode;
   action?: ReactNode;
@@ -112,8 +102,7 @@ export const SectionHeader = ({
 }) =>
   center ? (
     <Reveal className="mx-auto mb-12 md:mb-16 flex max-w-[820px] flex-col items-center text-center">
-      <Chip dark={dark}>{chip}</Chip>
-      <H2 className="mt-5">{title}</H2>
+      <H2>{title}</H2>
       {intro && (
         <Body dark={dark} className="mt-5 max-w-[54ch]">
           {intro}
@@ -124,8 +113,7 @@ export const SectionHeader = ({
   ) : (
     <Reveal className="mb-12 md:mb-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
       <div>
-        <Chip dark={dark}>{chip}</Chip>
-        <H2 className={`mt-5 ${titleClassName}`}>{title}</H2>
+        <H2 className={titleClassName}>{title}</H2>
       </div>
       {(intro || action) && (
         <div className="lg:pb-2">
@@ -142,12 +130,11 @@ export const SectionHeader = ({
 
 /* Top of every inside page: clears the fixed menu bar. Left-aligned, large. */
 export const PageHero = ({
-  chip,
   title,
   intro,
   children,
 }: {
-  chip: string;
+  chip?: string;
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
@@ -155,8 +142,7 @@ export const PageHero = ({
   <section className="pt-36 md:pt-48 pb-14 md:pb-20">
     <Container>
       <Reveal>
-        <Chip>{chip}</Chip>
-        <h1 className="mt-6 max-w-[16ch] font-display text-[clamp(2.75rem,7.4vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
+        <h1 className="max-w-[16ch] font-display text-[clamp(2.75rem,7.4vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em] text-balance">
           {title}
         </h1>
         <div className={`mt-10 md:mt-14 grid grid-cols-1 gap-8 border-t ${line} pt-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
@@ -170,7 +156,6 @@ export const PageHero = ({
 
 /* Closing call to action: a full-width dark band, not a panel. */
 export const CtaPanel = ({
-  chip = "Start a project",
   title,
   text,
   children,
@@ -183,8 +168,7 @@ export const CtaPanel = ({
   <Section tone="dark">
     <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
       <div>
-        <Chip dark>{chip}</Chip>
-        <H2 className="mt-5 max-w-[16ch]">{title}</H2>
+        <H2 className="max-w-[16ch]">{title}</H2>
       </div>
       <div>
         {text && <Body dark>{text}</Body>}
@@ -228,9 +212,9 @@ export const Reveal = ({
 const btnBase =
   "r-14 group inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap px-5 text-[14.5px] font-medium transition-colors duration-200";
 export const btn = {
-  primary: `${btnBase} bg-kola text-white hover:bg-kola-hover`,
-  dark: `${btnBase} bg-foreground text-white hover:bg-foreground/85`,
-  light: `${btnBase} bg-white text-foreground hover:bg-white/90`,
+  primary: `${btnBase} bg-[#0a0a0a] text-white hover:bg-kola`,
+  dark: `${btnBase} bg-[#0a0a0a] text-white hover:bg-black`,
+  light: `${btnBase} bg-white text-[#0a0a0a] hover:bg-white/90`,
   outline: `${btnBase} border border-foreground/20 text-foreground hover:border-foreground`,
   ghostDark: `${btnBase} border border-white/25 text-white hover:border-white`,
 };

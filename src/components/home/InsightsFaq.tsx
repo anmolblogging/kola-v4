@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { WP_API_BASE } from "@/components/ProjectsSection";
 import { POST_FIELDS, normalizePost, type NormalizedPost, type WPPost } from "@/components/BlogSection";
 import ContactForm from "@/components/ContactForm";
-import { Arrow, Body, Chip, CtaPanel, H2, Reveal, Section, SectionHeader, TextLink, btn, line } from "./ui";
+import { Arrow, Body, CtaPanel, H2, Reveal, Section, btn, line } from "./ui";
 
 const FAQS = [
   {
@@ -22,8 +22,6 @@ const FAQS = [
   { q: "How do you measure results?", a: "We track traffic, leads, conversions, and campaign performance." },
   { q: "Do you sign NDAs?", a: "Yes, we respect confidentiality and sign NDAs when needed." },
 ];
-
-const GRID = "grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:gap-y-14 lg:grid-cols-3";
 
 const InsightsFaq = () => {
   const [posts, setPosts] = useState<NormalizedPost[]>([]);
@@ -49,69 +47,88 @@ const InsightsFaq = () => {
     <>
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* Insights: media grid straight on the band */}
-      <Section id="insights" tone="white">
-        <SectionHeader
-          chip="Insights"
-          title="Notes on websites, search and growth."
-          intro="Practical guides and playbooks from our team on web performance, SEO, AI search visibility, and digital growth."
-          action={
-            <Link to="/blogs">
-              <TextLink>Read the blog</TextLink>
-            </Link>
-          }
-        />
+      {/* Insights: 4-column asymmetric row (left intro column + 3 article columns) */}
+      <Section id="insights" tone="white" bleed>
+        <div className="mx-auto w-full max-w-[1380px] px-5 md:px-10">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.78fr_2.22fr] lg:items-center lg:gap-12">
+            <Reveal className="flex flex-col items-start">
+              <h2 className="max-w-[14ch] font-display text-[clamp(1.9rem,3.1vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.04em] text-foreground">
+                Notes on websites, search and growth.
+              </h2>
+              <Body className="mt-4 max-w-[32ch] text-[15px] leading-[24px]">
+                Practical guides and playbooks from our team on web performance, SEO, and AI search visibility.
+              </Body>
+              <Link to="/blogs" className={`${btn.outline} mt-6`}>
+                View all articles
+                <Arrow />
+              </Link>
+            </Reveal>
 
-        {loading ? (
-          <div className={GRID} aria-hidden="true">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className={`animate-pulse ${i === 2 ? "sm:hidden lg:block" : ""}`}>
-                <div className="r-14 aspect-[16/10] bg-foreground/[0.07]" />
-                <div className="mt-5 h-4 w-32 bg-foreground/[0.06]" />
-                <div className="mt-4 h-6 w-full bg-foreground/[0.07]" />
-                <div className="mt-2 h-6 w-2/3 bg-foreground/[0.07]" />
-                <div className="mt-6 h-4 w-24 bg-foreground/[0.05]" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <ul className={GRID}>
-            {posts.map((p, i) => (
-              <li key={p.slug} className={`min-w-0 ${i === 2 ? "sm:hidden lg:block" : ""}`}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <Link to={`/${p.slug}`} className="group flex h-full flex-col">
-                    <div className="r-14 relative aspect-[16/10] overflow-hidden bg-foreground/[0.07]">
-                      <img
-                        src={p.img}
-                        alt={p.imgAlt}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-                      />
+            {loading ? (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className={`animate-pulse rounded-2xl border border-black/[0.08] bg-[#F7F7F8] p-5 ${i === 2 ? "sm:hidden lg:block" : ""}`}
+                  >
+                    <div className="aspect-[16/10] rounded-xl bg-foreground/[0.07]" />
+                    <div className="mt-4 h-3.5 w-32 bg-foreground/[0.06]" />
+                    <div className="mt-3 h-5 w-full bg-foreground/[0.07]" />
+                    <div className="mt-2 h-5 w-2/3 bg-foreground/[0.07]" />
+                    <div className={`mt-6 border-t ${line} pt-3.5`}>
+                      <div className="h-4 w-24 bg-foreground/[0.05]" />
                     </div>
-                    <p className="mt-5 flex items-center gap-2.5 text-[13px] text-foreground/55">
-                      {p.categories[0] && (
-                        <>
-                          <span className="min-w-0 truncate font-semibold uppercase tracking-[0.08em] text-kola">{p.categories[0]}</span>
-                          <span className="h-3 w-px shrink-0 bg-foreground/20" aria-hidden="true" />
-                        </>
-                      )}
-                      <time dateTime={p.date} className="shrink-0">
-                        {p.formattedDate}
-                      </time>
-                    </p>
-                    <h3 className="mt-3 font-display text-[22px] font-medium leading-[1.22] tracking-[-0.028em] line-clamp-3">
-                      {p.title}
-                    </h3>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[14.5px] font-medium text-foreground/70 transition-colors group-hover:text-kola">
-                      Read article
-                      <Arrow />
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {posts.map((p, i) => (
+                  <li key={p.slug} className={`min-w-0 ${i === 2 ? "sm:hidden lg:block" : ""}`}>
+                    <Reveal delay={i * 0.08} className="h-full">
+                      <Link
+                        to={`/${p.slug}`}
+                        className="group flex h-full flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-black/25 hover:shadow-[0_16px_36px_-18px_rgba(0,0,0,0.14)]"
+                      >
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-foreground/[0.06]">
+                          <img
+                            src={p.img}
+                            alt={p.imgAlt}
+                            loading="lazy"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                          />
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.08em]">
+                          {p.categories[0] && (
+                            <span className="text-kola">{p.categories[0]}</span>
+                          )}
+                          {p.categories[0] && (
+                            <span className="text-foreground/30" aria-hidden="true">·</span>
+                          )}
+                          <time dateTime={p.date} className="font-medium text-foreground/50">
+                            {p.formattedDate}
+                          </time>
+                        </div>
+
+                        <h3 className="mt-2.5 font-display text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] text-foreground line-clamp-3 transition-colors duration-200 group-hover:text-kola">
+                          {p.title}
+                        </h3>
+
+                        <div className="mt-auto pt-5">
+                          <span className={`inline-flex w-full items-center gap-2 border-t ${line} pt-3.5 text-[13.5px] font-medium text-kola`}>
+                            Read article
+                            <Arrow />
+                          </span>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       </Section>
 
       {/* FAQ: heading stays put on the left, questions on the right as a hairline accordion */}
@@ -119,8 +136,7 @@ const InsightsFaq = () => {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Reveal>
-              <Chip>FAQ</Chip>
-              <H2 className="mt-5">
+              <H2>
                 Questions, answered.
               </H2>
               <Body className="mt-5 max-w-[38ch]">

@@ -7,7 +7,7 @@ import CTAFooter from "@/components/CTAFooter";
 import Loading from "@/components/Projectpageloader";
 import ContactForm from "@/components/ContactForm";
 import ProjectCTA from "@/components/ProjectCTA";
-import { Arrow, Chip, Container, H2, Reveal, Section, btn, line } from "@/components/home/ui";
+import { Arrow, Container, H2, Reveal, Section, btn, line } from "@/components/home/ui";
 import { setCachedSlugType } from "./SlugResolver";
 
 /* ══════════════════════════════════════════
@@ -758,12 +758,8 @@ const ProjectPage = () => {
                 Back
               </button>
 
-              <div>
-                <Chip>Case study</Chip>
-              </div>
-
               {/* TITLE */}
-              <h1 className="mt-6 max-w-[20ch] break-words font-display text-[clamp(2.5rem,6.4vw,5rem)] font-medium leading-[1] tracking-[-0.05em] text-balance">
+              <h1 className="max-w-[20ch] break-words font-display text-[clamp(2.5rem,6.4vw,5rem)] font-medium leading-[1] tracking-[-0.05em] text-balance">
                 {displayTitle}
               </h1>
 

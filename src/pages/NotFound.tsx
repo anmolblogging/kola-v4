@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import { Arrow, Body, Chip, Container, btn, line } from "@/components/home/ui";
+import { Arrow, Body, Container, btn, line } from "@/components/home/ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -22,9 +22,7 @@ const NotFound = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <Chip>Page Not Found</Chip>
-
-          <h1 className="mt-6 font-display text-[clamp(7rem,30vw,19rem)] font-medium leading-[0.86] tracking-[-0.06em]">
+          <h1 className="font-display text-[clamp(7rem,30vw,19rem)] font-medium leading-[0.86] tracking-[-0.06em]">
             <span className="sr-only">Page not found: error </span>4<span className="text-kola">0</span>4
           </h1>
 

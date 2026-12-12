@@ -27,16 +27,16 @@ const Navbar = () => {
           className="
             flex items-center justify-between gap-6
             backdrop-blur-xl
-            bg-[#FAF9F6]/92
-            border border-foreground/[0.1]
-            shadow-[0_2px_16px_rgba(20,20,19,0.06)]
+            bg-white/90
+            border border-black/[0.08]
+            shadow-[0_2px_16px_rgba(0,0,0,0.06)]
             rounded-full
           "
         >
           {/* LOGO */}
           <Link to="/" className="flex items-center gap-2.5 text-sm font-medium">
             <img src={logo} alt="" className="w-8 h-8 rounded-full object-cover" />
-            <img src={avatarImg} alt="Kola" className="w-16 h-8 object-contain brightness-0 opacity-90" />
+            <img src={avatarImg} alt="Kola" className="w-16 h-8 object-contain" />
           </Link>
 
           {/* DESKTOP LINKS */}
@@ -67,7 +67,7 @@ const Navbar = () => {
           <div className="hidden lg:inline-flex">
             <Link
               to="/contact"
-              className="rounded-full bg-kola text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:bg-kola-hover transition-colors"
+              className="rounded-full bg-[#0a0a0a] text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:bg-kola transition-colors"
             >
               Contact
             </Link>
@@ -136,7 +136,7 @@ const Navbar = () => {
                   <Link
                     to="/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center rounded-full bg-kola text-white py-3 text-sm font-medium w-full hover:bg-kola-hover transition-colors"
+                    className="flex items-center justify-center rounded-full bg-[#0a0a0a] text-white py-3 text-sm font-medium w-full hover:bg-kola transition-colors"
                   >
                     Contact
                   </Link>

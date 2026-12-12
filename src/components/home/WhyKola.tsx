@@ -1,4 +1,4 @@
-import { Body, Chip, Reveal, Section, lineDark } from "./ui";
+import { Body, Reveal, Section, lineDark } from "./ui";
 
 const REASONS = [
   {
@@ -36,8 +36,7 @@ const WhyKola = () => (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div className="lg:sticky lg:top-32 lg:self-start">
         <Reveal>
-          <Chip dark>Why Kola</Chip>
-          <h2 className="mt-5 max-w-[14ch] font-display text-[clamp(2.1rem,4.8vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.045em] text-balance text-white">
+          <h2 className="max-w-[14ch] font-display text-[clamp(2.1rem,4.8vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.045em] text-balance text-white">
             Built to be found. Run by one team.
           </h2>
           <Body dark className="mt-5 max-w-[38ch]">

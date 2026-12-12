@@ -8,7 +8,6 @@ import CTAFooter from "@/components/CTAFooter";
 import ContactForm from "@/components/ContactForm";
 import {
   Arrow,
-  Chip,
   CtaPanel,
   H2,
   Hi,
@@ -244,8 +243,7 @@ const AboutPage = () => {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <Chip>Our story</Chip>
-              <H2 className="mt-5 max-w-[16ch]">
+              <H2 className="max-w-[16ch]">
                 Built to <Hi>move the needle</Hi> where it matters.
               </H2>
               <div className={`mt-8 border-t ${line} md:mt-10`}>

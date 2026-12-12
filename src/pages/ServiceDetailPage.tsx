@@ -10,7 +10,6 @@ import NotFound from "@/pages/NotFound";
 import {
   Arrow,
   Body,
-  Chip,
   CtaPanel,
   H2,
   Hi,
@@ -100,8 +99,7 @@ const ServiceDetailPage = () => {
         <Section id="included" tone="white">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-32 lg:self-start">
-              <Chip>What's included</Chip>
-              <H2 className="mt-5">
+              <H2>
                 What you get <Hi>with this service.</Hi>
               </H2>
               <Body className="mt-5 max-w-[38ch]">
@@ -130,8 +128,7 @@ const ServiceDetailPage = () => {
         <Section id="approach">
           <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div>
-              <Chip>Our approach</Chip>
-              <H2 className="mt-5 max-w-[16ch]">{service.tagline}</H2>
+              <H2 className="max-w-[16ch]">{service.tagline}</H2>
             </div>
             <div className="lg:pt-9">
               <Body className="max-w-[52ch]">{service.description}</Body>

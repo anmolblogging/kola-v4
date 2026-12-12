@@ -60,7 +60,6 @@ const PendulumHero = () => {
   const aTextRef = useRef<HTMLSpanElement>(null);
   const cordRef = useRef<SVGLineElement>(null);
   const tileRef = useRef<HTMLDivElement>(null);
-  const hintRef = useRef<HTMLSpanElement>(null);
 
   const sim = useRef<Sim>({
     theta: -0.5, omega: 0, target: 0.5, need: 0.45,
@@ -238,7 +237,6 @@ const PendulumHero = () => {
       s.dragging = true;
       s.started = true;
       s.samples = [{ t: performance.now(), theta: s.theta }];
-      hintRef.current?.classList.add("opacity-0");
       start();
     };
     const onMove = (e: PointerEvent) => {
@@ -367,20 +365,6 @@ const PendulumHero = () => {
                 View our work
               </Link>
             </div>
-          </div>
-
-          {/* Minimal bottom anchor bar (no scroll button) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 mx-auto flex max-w-[1240px] items-center justify-between px-5 md:px-10 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/45">
-            <span className="hidden md:inline">Websites · SEO · AI Search</span>
-            <span
-              ref={hintRef}
-              aria-hidden="true"
-              className="mx-auto sm:mx-0 inline-flex items-center gap-2 text-foreground/45 transition-opacity duration-500"
-            >
-              <span className="keep-round h-1.5 w-1.5 bg-kola" />
-              Grab &amp; throw
-            </span>
-            <span className="hidden md:inline">199+ Brands · 6 Markets</span>
           </div>
 
         </div>

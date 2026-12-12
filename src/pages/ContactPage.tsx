@@ -15,7 +15,7 @@ import {
 
 import CustomCursor from "@/components/CustomCursor";
 import CTAFooter from "@/components/CTAFooter";
-import { Chip, Hi, PageHero, Reveal, Section, btn, line } from "@/components/home/ui";
+import { Hi, PageHero, Reveal, Section, btn, line } from "@/components/home/ui";
 
 const labelCls = "mb-2 block text-[14px] font-medium text-foreground/80";
 const fieldCls =
@@ -258,8 +258,7 @@ const ContactPage = () => {
 
               {/* Direct details */}
               <div className={`mt-14 min-w-0 border-t ${line} pt-12 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0 xl:pl-20`}>
-                <Chip>Response within 3–4 hours</Chip>
-                <h2 className="mt-5 font-display text-[30px] font-medium leading-tight tracking-[-0.04em] md:text-[40px]">
+                <h2 className="font-display text-[30px] font-medium leading-tight tracking-[-0.04em] md:text-[40px]">
                   Direct Information
                 </h2>
 
