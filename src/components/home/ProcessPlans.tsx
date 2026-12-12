@@ -21,7 +21,7 @@ const STEPS: {
     output: "Discovery alignment & audit",
     icon: PhoneCall,
     visual: (
-      <div className="rounded-2xl border border-white/[0.1] bg-[#0A0A0A] p-5">
+      <div className="rounded-2xl border border-white/[0.1] bg-[#121629] p-5">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-kola-dark">
             Discovery Call
@@ -48,7 +48,7 @@ const STEPS: {
     output: "Fixed roadmap & KPIs",
     icon: Map,
     visual: (
-      <div className="rounded-2xl border border-white/[0.1] bg-[#0A0A0A] p-5">
+      <div className="rounded-2xl border border-white/[0.1] bg-[#121629] p-5">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-kola-dark">
             Project Blueprint
@@ -83,7 +83,7 @@ const STEPS: {
     output: "Milestone staging previews",
     icon: Hammer,
     visual: (
-      <div className="rounded-2xl border border-white/[0.1] bg-[#0A0A0A] p-5">
+      <div className="rounded-2xl border border-white/[0.1] bg-[#121629] p-5">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-kola-dark">
             Production Sprint
@@ -118,7 +118,7 @@ const STEPS: {
     output: "Live launch & monthly ROI reports",
     icon: TrendingUp,
     visual: (
-      <div className="rounded-2xl border border-white/[0.1] bg-[#0A0A0A] p-5">
+      <div className="rounded-2xl border border-white/[0.1] bg-[#121629] p-5">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-kola-dark">
             Post-Launch Growth
@@ -277,7 +277,7 @@ const ProcessPlans = () => {
           </div>
 
           {/* Active Step Spotlight Panel */}
-          <div className="mt-8 overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#121318] p-7 md:p-10">
+          <div className="mt-8 overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#181D36] p-7 md:p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep.num}
@@ -350,7 +350,7 @@ const ProcessPlans = () => {
                       <motion.span
                         layoutId="plan-pill"
                         transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#0A0A0A]"
+                        className="absolute inset-0 rounded-full bg-[#121629]"
                       />
                     )}
                     <span className="relative z-10">{p.name}</span>
@@ -420,7 +420,7 @@ const ProcessPlans = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="flex h-full flex-col justify-between rounded-[24px] bg-[#0A0A0A] p-7 text-white md:p-9">
+              <div className="flex h-full flex-col justify-between rounded-[24px] bg-[#121629] p-7 text-white md:p-9">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePlan.key}

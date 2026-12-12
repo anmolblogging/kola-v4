@@ -94,7 +94,7 @@ const TrustIntro = () => {
                           aria-pressed={isOn}
                           className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12.5px] font-medium transition-all duration-200 ${
                             isOn
-                              ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
+                              ? "border-[#121629] bg-[#121629] text-white"
                               : "border-black/[0.1] bg-[#F7F7F8] text-foreground/70 hover:border-black/25 hover:text-foreground"
                           }`}
                         >
@@ -134,9 +134,9 @@ const TrustIntro = () => {
 
             {/* Right 5 cols: Asymmetric Color-Blocked Metric Bento */}
             <div className="grid grid-cols-2 gap-5 lg:col-span-5">
-              {/* Top span-2: #0A0A0A Flagship Stat */}
+              {/* Top span-2: Midnight Navy Flagship Stat */}
               <Reveal delay={0.05} className="col-span-2">
-                <article className="flex h-full flex-col justify-between rounded-[24px] bg-[#0A0A0A] p-7 text-white shadow-[0_18px_44px_-20px_rgba(0,0,0,0.4)] md:p-8">
+                <article className="flex h-full flex-col justify-between rounded-[24px] bg-[#121629] p-7 text-white shadow-[0_18px_44px_-20px_rgba(18,22,41,0.45)] md:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <CountUp
@@ -152,12 +152,12 @@ const TrustIntro = () => {
                       {CLIENT_MONOGRAMS.map((m) => (
                         <span
                           key={m}
-                          className="keep-round flex h-8 w-8 items-center justify-center border-2 border-[#0A0A0A] bg-white/[0.12] font-display text-[10px] font-semibold text-white/85"
+                          className="keep-round flex h-8 w-8 items-center justify-center border-2 border-[#121629] bg-white/[0.12] font-display text-[10px] font-semibold text-white/85"
                         >
                           {m}
                         </span>
                       ))}
-                      <span className="keep-round flex h-8 items-center justify-center border-2 border-[#0A0A0A] bg-kola px-2.5 font-display text-[10px] font-semibold tabular-nums text-white">
+                      <span className="keep-round flex h-8 items-center justify-center border-2 border-[#121629] bg-kola px-2.5 font-display text-[10px] font-semibold tabular-nums text-white">
                         +194
                       </span>
                     </div>

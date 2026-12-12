@@ -35,7 +35,7 @@ const fadeUp = {
 };
 
 const CTAFooter = ({ hideHeading = false }: { hideHeading?: boolean }) => (
-  <footer id="contact" className="bg-[#0a0a0a] border-t border-white/[0.1] text-white pt-12 relative overflow-hidden">
+  <footer id="contact" className="bg-[#121629] border-t border-white/[0.1] text-white pt-12 relative overflow-hidden">
     <div className="max-w-[1400px] mx-auto px-6 md:px-10">
 
       {!hideHeading && (

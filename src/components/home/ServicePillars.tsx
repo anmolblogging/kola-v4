@@ -30,7 +30,7 @@ const WebsiteArtwork = () => (
       </div>
 
       <div className="grid grid-cols-[1.15fr_0.85fr] gap-2.5 p-3">
-        <div className="flex flex-col justify-between rounded-lg bg-[#0A0A0A] p-3 text-white">
+        <div className="flex flex-col justify-between rounded-lg bg-[#121629] p-3 text-white">
           <span className="inline-flex w-fit rounded bg-kola px-1.5 py-0.5 font-display text-[8.5px] font-semibold uppercase tracking-wider">
             Live
           </span>
@@ -86,7 +86,7 @@ const SeoArtwork = () => (
         <div
           key={i}
           className={`flex-1 rounded-t-md transition-transform duration-300 group-hover:scale-y-105 ${
-            i >= 3 ? "bg-kola" : i === 2 ? "bg-[#0A0A0A]" : "bg-black/15"
+            i >= 3 ? "bg-kola" : i === 2 ? "bg-[#121629]" : "bg-black/15"
           }`}
           style={{ height: `${Math.round(h * 0.72)}px`, transformOrigin: "bottom" }}
         />
@@ -112,7 +112,7 @@ const PerformanceArtwork = () => (
       </defs>
       <path d="M4 44 L28 34 L54 38 L82 20 L108 24 L136 8 L136 52 L4 52 Z" fill="url(#perfFill)" />
       <path d="M4 44 L28 34 L54 38 L82 20 L108 24 L136 8" stroke="#3A3ABE" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="136" cy="8" r="3" fill="#0A0A0A" />
+      <circle cx="136" cy="8" r="3" fill="#121629" />
     </svg>
     <div className="flex items-center gap-1.5">
       <span className="rounded bg-white px-2 py-0.5 font-display text-[9px] font-medium text-black/75 shadow-sm">
@@ -132,7 +132,7 @@ const CroArtwork = () => (
         <span className="text-[9.5px] font-medium text-black/70">Traffic</span>
         <span className="h-1.5 w-10 rounded-full bg-black/15" />
       </div>
-      <div className="mx-2 flex items-center justify-between rounded-lg bg-[#0A0A0A] px-2.5 py-1.5 text-white shadow-sm">
+      <div className="mx-2 flex items-center justify-between rounded-lg bg-[#121629] px-2.5 py-1.5 text-white shadow-sm">
         <span className="text-[9.5px] font-medium">Funnel</span>
         <span className="h-1.5 w-8 rounded-full bg-kola-dark" />
       </div>
@@ -255,7 +255,7 @@ const ServicePillars = () => (
               <div className="mt-6">
                 <Link
                   to={flagship.href}
-                  className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#0A0A0A] px-6 py-3 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-kola"
+                  className="group/btn inline-flex items-center gap-2.5 rounded-full bg-kola px-6 py-3 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#121629]"
                 >
                   Build Your Website
                   <ArrowRight size={15} className="transition-transform duration-200 group-hover/btn:translate-x-0.5" />

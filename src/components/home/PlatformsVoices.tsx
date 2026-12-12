@@ -10,79 +10,55 @@ import {
 import type { IconType } from "react-icons";
 import { Body, H2, Reveal, Section, SectionHeader, line } from "./ui";
 
-type P = { icon: IconType; name: string; color: string };
-const p = (icon: IconType, name: string, color: string): P => ({ icon, name, color });
+type P = { icon: IconType; name: string; desc: string; color: string };
+const p = (icon: IconType, name: string, desc: string, color: string): P => ({ icon, name, desc, color });
 
 const GROUPS: { title: string; items: P[] }[] = [
   {
     title: "Websites & stores",
     items: [
-      p(SiWordpress, "WordPress", "#21759B"),
-      p(SiShopify, "Shopify", "#7AB55C"),
-      p(SiWoocommerce, "WooCommerce", "#96588A"),
-      p(SiWebflow, "Webflow", "#146EF5"),
-      p(SiFramer, "Framer", "#0055FF"),
-      p(SiFigma, "Figma", "#F24E1E"),
-      p(SiCanva, "Canva", "#00C4CC"),
+      p(SiWordpress, "WordPress", "Flexible CMS built to scale and rank.", "#21759B"),
+      p(SiShopify, "Shopify", "Conversion-ready stores that sell.", "#7AB55C"),
+      p(SiWoocommerce, "WooCommerce", "Open-source ecommerce on WordPress.", "#96588A"),
+      p(SiWebflow, "Webflow", "Visual development without limits.", "#146EF5"),
+      p(SiFramer, "Framer", "Design and ship interactive sites.", "#0055FF"),
+      p(SiFigma, "Figma", "Leading collaborative design tool.", "#F24E1E"),
+      p(SiCanva, "Canva", "Fast brand assets at scale.", "#00C4CC"),
     ],
   },
   {
     title: "Custom builds",
     items: [
-      p(SiReact, "React", "#149ECA"),
-      p(SiNextdotjs, "Next.js", "#111111"),
-      p(SiTailwindcss, "Tailwind CSS", "#06B6D4"),
-      p(SiTypescript, "TypeScript", "#3178C6"),
-      p(SiNodedotjs, "Node.js", "#5FA04E"),
-      p(SiPython, "Python", "#3776AB"),
-      p(SiSupabase, "Supabase", "#3FCF8E"),
+      p(SiReact, "React", "Component UIs that feel instant.", "#149ECA"),
+      p(SiNextdotjs, "Next.js", "Production-grade web applications.", "#111111"),
+      p(SiTailwindcss, "Tailwind CSS", "Utility-first design system.", "#06B6D4"),
+      p(SiTypescript, "TypeScript", "Type-safe, maintainable code.", "#3178C6"),
+      p(SiNodedotjs, "Node.js", "Server-side JavaScript at scale.", "#5FA04E"),
+      p(SiPython, "Python", "Backend logic and automation.", "#3776AB"),
+      p(SiSupabase, "Supabase", "Open-source Firebase alternative.", "#3FCF8E"),
     ],
   },
   {
     title: "Search & ads",
     items: [
-      p(SiGoogleanalytics, "Google Analytics", "#E37400"),
-      p(SiGooglesearchconsole, "Search Console", "#458CF5"),
-      p(SiGoogletagmanager, "Tag Manager", "#246FDB"),
-      p(SiGoogleads, "Google Ads", "#4285F4"),
-      p(SiMeta, "Meta Ads", "#0467DF"),
-      p(SiSemrush, "Semrush", "#FF642D"),
+      p(SiGoogleanalytics, "Google Analytics", "Measure what actually matters.", "#E37400"),
+      p(SiGooglesearchconsole, "Search Console", "Visibility straight from Google.", "#458CF5"),
+      p(SiGoogletagmanager, "Tag Manager", "Tracking without the bloat.", "#246FDB"),
+      p(SiGoogleads, "Google Ads", "Paid search that converts.", "#4285F4"),
+      p(SiMeta, "Meta Ads", "Social campaigns that scale.", "#0467DF"),
+      p(SiSemrush, "Semrush", "SEO insights and competitor data.", "#FF642D"),
     ],
   },
   {
     title: "Automation & hosting",
     items: [
-      p(SiHubspot, "HubSpot", "#FF7A59"),
-      p(SiZapier, "Zapier", "#FF4F00"),
-      p(SiVercel, "Vercel", "#111111"),
-      p(SiCloudflare, "Cloudflare", "#F38020"),
+      p(SiHubspot, "HubSpot", "CRM and growth automation.", "#FF7A59"),
+      p(SiZapier, "Zapier", "Connect your tools, remove the work.", "#FF4F00"),
+      p(SiVercel, "Vercel", "Frontend deployment at the edge.", "#111111"),
+      p(SiCloudflare, "Cloudflare", "Fast, secure, always online.", "#F38020"),
     ],
   },
 ];
-
-const ALL = GROUPS.flatMap((g) => g.items);
-const INNER = [0, 1, 3, 7, 8, 14, 17, 21].map((i) => ALL[i]);
-const OUTER = ALL.filter((x) => !INNER.includes(x)).slice(0, 12);
-
-/* Logos placed evenly on a circle; the ring turns and each logo counter-turns to stay upright. */
-const Ring = ({ items, radius, speed, reverse = false }: { items: P[]; radius: number; speed: string; reverse?: boolean }) => (
-  <div className={`orbit-ring absolute inset-0 ${reverse ? "reverse" : ""}`} style={{ ["--orbit-speed" as string]: speed }}>
-    {items.map(({ icon: Icon, name, color }, i) => {
-      const a = (360 / items.length) * i;
-      return (
-        <span
-          key={name}
-          className="absolute left-1/2 top-1/2"
-          style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-${radius}cqw) rotate(${-a}deg)` }}
-        >
-          <span className={`orbit-item r-12 flex h-[10.5cqw] w-[10.5cqw] max-h-12 max-w-12 min-h-8 min-w-8 items-center justify-center border ${line} bg-white`}>
-            <Icon color={color} className="h-[48%] w-[48%]" />
-          </span>
-        </span>
-      );
-    })}
-  </div>
-);
 
 const VOICES = [
   {
@@ -106,51 +82,58 @@ const VOICES = [
 ];
 
 export const PlatformsSection = () => (
-    <Section id="platforms" tone="grey">
-      <SectionHeader
-        chip="Platforms & tools"
-        title="The platforms we work with every day."
-        intro="We pick the stack that suits your business, not the one we happen to know."
-      />
+  <Section id="techstack" tone="grey">
+    <SectionHeader
+      chip="Tech stack"
+      title="The tools we build with."
+      intro="We pick the stack that suits your business, not the one we happen to know."
+    />
 
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        {/* Orbit: Kola in the middle, the tools around it, drawn straight on the band */}
-        <Reveal className="flex justify-center overflow-hidden">
-          <div className="orbit relative aspect-square w-full max-w-[320px] sm:max-w-[420px]" aria-hidden="true">
-            <span className={`keep-round absolute inset-[11%] border ${line}`} />
-            <span className={`keep-round absolute inset-[28%] border ${line}`} />
-            <Ring items={OUTER} radius={39} speed="80s" />
-            <Ring items={INNER} radius={22} speed="55s" reverse />
-            <img
-              src="/Kola.jpg"
-              alt=""
-              className="r-14 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-[72px] max-w-[72px] -translate-x-1/2 -translate-y-1/2 ring-1 ring-foreground/10 shadow-[0_10px_24px_-10px_rgba(20,20,19,0.2)]"
-            />
-          </div>
-        </Reveal>
-
-        {/* The same tools by name, grouped by what we use them for: open hairline rows */}
-        <Reveal delay={0.08}>
-          <dl className={`border-b ${line}`}>
-            {GROUPS.map((g) => (
-              <div key={g.title} className={`grid grid-cols-1 gap-2.5 border-t ${line} py-5 sm:grid-cols-[170px_1fr] sm:gap-6 md:py-6`}>
-                <dt className="font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-foreground sm:pt-0.5">{g.title}</dt>
-                <dd>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
-                    {g.items.map(({ icon: Icon, name, color }) => (
-                      <li key={name} className="inline-flex items-center gap-2 text-[14px] font-medium text-foreground/80">
-                        <Icon size={15} color={color} className="shrink-0" aria-hidden="true" />
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
-    </Section>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="divide-y divide-foreground/[0.12]"
+    >
+      {GROUPS.map((g, gi) => (
+        <motion.div
+          key={g.title}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: gi * 0.08 }}
+          className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-[200px_1fr] lg:gap-8"
+        >
+          <dt className="font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-foreground self-start">
+            {g.title}
+          </dt>
+          <dd>
+            <ul className="grid grid-cols-1 gap-3">
+              {g.items.map(({ icon: Icon, name, desc, color }, ii) => (
+                <motion.li
+                  key={name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: ii * 0.04 }}
+                  viewport={{ once: true, margin: "-20px" }}
+                  className="flex items-center gap-4"
+                >
+                  <div className="r-14 flex h-10 w-10 shrink-0 items-center justify-center border border-foreground/15 bg-transparent text-foreground/70">
+                    <Icon size={18} color={color} className="shrink-0" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex flex-col">
+                    <span className="text-[14px] font-medium text-foreground truncate">{name}</span>
+                    <span className="text-[12.5px] leading-[1.5] text-foreground/50 truncate">{desc}</span>
+                  </div>
+                </motion.li>
+              ))}
+            </ul>
+          </dd>
+        </motion.div>
+      ))}
+    </motion.div>
+  </Section>
 );
 
 const initials = (name: string) =>

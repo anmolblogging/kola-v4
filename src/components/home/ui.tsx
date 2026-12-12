@@ -212,10 +212,10 @@ export const Reveal = ({
 const btnBase =
   "r-14 group inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap px-5 text-[14.5px] font-medium transition-colors duration-200";
 export const btn = {
-  primary: `${btnBase} bg-[#0a0a0a] text-white hover:bg-kola`,
-  dark: `${btnBase} bg-[#0a0a0a] text-white hover:bg-black`,
-  light: `${btnBase} bg-white text-[#0a0a0a] hover:bg-white/90`,
-  outline: `${btnBase} border border-foreground/20 text-foreground hover:border-foreground`,
+  primary: `${btnBase} bg-kola text-white hover:bg-kola-hover`,
+  dark: `${btnBase} bg-[#121629] text-white hover:bg-kola`,
+  light: `${btnBase} bg-white text-[#121629] hover:bg-white/90`,
+  outline: `${btnBase} border border-foreground/20 text-foreground hover:border-kola hover:text-kola`,
   ghostDark: `${btnBase} border border-white/25 text-white hover:border-white`,
 };
 export const Arrow = () => (

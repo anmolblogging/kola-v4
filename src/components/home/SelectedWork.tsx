@@ -199,7 +199,7 @@ const SelectedWork = () => {
                           </div>
 
                           {/* Back: Dark 2×2 Project Snapshot */}
-                          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a] p-4 text-white [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
+                          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121629] p-4 text-white [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
                             <div className="flex items-center justify-between gap-2">
                               <span className="inline-flex items-center gap-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-kola-dark">
                                 <Zap size={11} className="shrink-0" aria-hidden="true" />

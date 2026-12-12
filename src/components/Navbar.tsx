@@ -67,7 +67,7 @@ const Navbar = () => {
           <div className="hidden lg:inline-flex">
             <Link
               to="/contact"
-              className="rounded-full bg-[#0a0a0a] text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:bg-kola transition-colors"
+              className="rounded-full bg-[#121629] text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:bg-kola transition-colors"
             >
               Contact
             </Link>
@@ -136,7 +136,7 @@ const Navbar = () => {
                   <Link
                     to="/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center rounded-full bg-[#0a0a0a] text-white py-3 text-sm font-medium w-full hover:bg-kola transition-colors"
+                    className="flex items-center justify-center rounded-full bg-[#121629] text-white py-3 text-sm font-medium w-full hover:bg-kola transition-colors"
                   >
                     Contact
                   </Link>
