@@ -286,41 +286,11 @@ const PendulumHero = () => {
           ref={stageRef}
           className="relative h-[100svh] min-h-[700px] max-h-[960px] overflow-hidden select-none bg-background"
         >
-          {/* Architectural background: fine grid, ambient indigo/violet glows, and pendulum arc geometry */}
+          {/* Quiet architectural plumb axis behind the pendulum */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_85%_75%_at_50%_48%,#000_35%,transparent_100%)]"
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-foreground/[0.06]"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,hsl(246_76%_58%/0.15)_0%,hsl(262_80%_60%/0.07)_42%,transparent_72%)] blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-[-140px] right-[-80px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,hsl(246_76%_58%/0.10)_0%,transparent_70%)] blur-2xl"
-          />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1200 800"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute inset-0 h-full w-full text-foreground"
-          >
-            {/* Concentric pendulum swing arcs */}
-            <circle cx="600" cy="-260" r="640" fill="none" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
-            <circle cx="600" cy="-260" r="760" fill="none" stroke="hsl(var(--kola))" strokeOpacity="0.14" strokeWidth="1" strokeDasharray="4 8" />
-            <circle cx="600" cy="-260" r="880" fill="none" stroke="currentColor" strokeOpacity="0.05" strokeWidth="1" />
-            {/* Center plumb axis */}
-            <line x1="600" y1="0" x2="600" y2="800" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
-            {/* Subtle horizontal datum line */}
-            <line x1="120" y1="400" x2="1080" y2="400" stroke="currentColor" strokeOpacity="0.045" strokeWidth="1" />
-            {/* Registration crosshairs */}
-            <g stroke="hsl(var(--kola))" strokeOpacity="0.28" strokeWidth="1">
-              <path d="M120 140 h14 M127 133 v14" />
-              <path d="M1066 140 h14 M1073 133 v14" />
-              <path d="M120 660 h14 M127 653 v14" />
-              <path d="M1066 660 h14 M1073 653 v14" />
-            </g>
-          </svg>
 
           {/* Question (right of the cord) and answer (left of it), each clipped every frame.
               Same stack in both: headline sits right above the tile zone, like a sign on a rope. */}
@@ -376,10 +346,10 @@ const PendulumHero = () => {
           >
             <span className="keep-round absolute left-1/2 -top-[5px] -translate-x-1/2 w-2 h-2 border border-foreground/45 bg-background" />
             <img
-              src="/KolaFavicon.jpg"
+              src="/Kola.jpg"
               alt=""
               draggable={false}
-              className="w-full h-full object-cover ring-1 ring-black/10 shadow-[0_22px_44px_-12px_rgba(61,51,255,0.34),0_6px_14px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
+              className="w-full h-full object-cover ring-1 ring-black/10 shadow-[0_18px_34px_-14px_rgba(20,20,19,0.28),0_4px_12px_rgba(20,20,19,0.10)] transition-transform duration-200 hover:scale-105"
             />
           </div>
 
@@ -393,7 +363,7 @@ const PendulumHero = () => {
                 Start your project
                 <Arrow />
               </button>
-              <Link to="/projects" className={`${btn.outline} bg-white/70 backdrop-blur`}>
+              <Link to="/projects" className={btn.outline}>
                 View our work
               </Link>
             </div>
@@ -407,7 +377,7 @@ const PendulumHero = () => {
               aria-hidden="true"
               className="mx-auto sm:mx-0 inline-flex items-center gap-2 text-foreground/45 transition-opacity duration-500"
             >
-              <span className="keep-round h-1.5 w-1.5 bg-kola/70 animate-pulse" />
+              <span className="keep-round h-1.5 w-1.5 bg-kola" />
               Grab &amp; throw
             </span>
             <span className="hidden md:inline">199+ Brands · 6 Markets</span>

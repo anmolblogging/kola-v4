@@ -8,7 +8,7 @@ import {
   type NormalizedProject,
   type WPProject,
 } from "@/components/ProjectsSection";
-import { Hi, Reveal, Section, SectionHeader, TextLink } from "./ui";
+import { Reveal, Section, SectionHeader, TextLink } from "./ui";
 
 const GRID = "grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:gap-y-14 lg:grid-cols-3";
 
@@ -36,11 +36,7 @@ const SelectedWork = () => {
     <Section id="projects-section" tone="white">
       <SectionHeader
         chip="Our work"
-        title={
-          <>
-            Brands we've built <Hi>and grown.</Hi>
-          </>
-        }
+        title="Brands we've built and grown."
         intro="A few of the 199+ businesses we've helped get online, get found and get customers."
         action={
           <Link to="/projects">
@@ -83,16 +79,9 @@ const SelectedWork = () => {
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="no-scrollbar mt-3 flex flex-nowrap gap-1.5 overflow-x-auto">
-                    {p.categories.slice(0, 3).map((c) => (
-                      <span
-                        key={c.slug}
-                        className="r-20 shrink-0 whitespace-nowrap border border-foreground/15 px-2.5 py-1 text-[12.5px] leading-none text-foreground/70"
-                      >
-                        {c.name}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-2.5 truncate text-[13px] font-medium text-foreground/50">
+                    {p.categories.slice(0, 3).map((c) => c.name).join(" · ")}
+                  </p>
                 </Link>
               </Reveal>
             </li>

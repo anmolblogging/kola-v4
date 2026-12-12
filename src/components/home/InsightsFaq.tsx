@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { WP_API_BASE } from "@/components/ProjectsSection";
 import { POST_FIELDS, normalizePost, type NormalizedPost, type WPPost } from "@/components/BlogSection";
 import ContactForm from "@/components/ContactForm";
-import { Arrow, Body, Chip, CtaPanel, H2, Hi, Reveal, Section, SectionHeader, TextLink, btn, line } from "./ui";
+import { Arrow, Body, Chip, CtaPanel, H2, Reveal, Section, SectionHeader, TextLink, btn, line } from "./ui";
 
 const FAQS = [
   {
@@ -53,11 +53,7 @@ const InsightsFaq = () => {
       <Section id="insights" tone="white">
         <SectionHeader
           chip="Insights"
-          title={
-            <>
-              Notes on websites, <Hi>search and growth.</Hi>
-            </>
-          }
+          title="Notes on websites, search and growth."
           intro="Practical guides and playbooks from our team on web performance, SEO, AI search visibility, and digital growth."
           action={
             <Link to="/blogs">
@@ -125,7 +121,7 @@ const InsightsFaq = () => {
             <Reveal>
               <Chip>FAQ</Chip>
               <H2 className="mt-5">
-                Questions, <Hi>answered.</Hi>
+                Questions, answered.
               </H2>
               <Body className="mt-5 max-w-[38ch]">
                 The things people ask us most before starting. Can't find yours? Ask us directly and we'll get back to you.
@@ -181,11 +177,7 @@ const InsightsFaq = () => {
       {/* Closing call to action */}
       <CtaPanel
         chip="Start a project"
-        title={
-          <>
-            Let's build something <Hi dark>worth finding.</Hi>
-          </>
-        }
+        title="Let's build something worth finding."
         text="Tell us about your business, your goals and your timeline. We'll come back with a clear plan, not a sales pitch."
       >
         <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>

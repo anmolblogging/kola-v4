@@ -365,7 +365,7 @@ const ServicesPage = () => {
                         key={f}
                         className={`flex items-start gap-3 border-t ${lineDark} py-3 text-[15px] leading-[22px] text-white/90`}
                       >
-                        <Check size={16} strokeWidth={2.2} className="mt-[3px] shrink-0 text-[#aaa4ff]" aria-hidden="true" />
+                        <Check size={16} strokeWidth={2.2} className="mt-[3px] shrink-0 text-kola-dark" aria-hidden="true" />
                         {f}
                       </li>
                     ))}

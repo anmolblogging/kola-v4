@@ -396,7 +396,7 @@ const ProjectCardSubgrid = memo(({ project, index, onCategoryClick }: ProjectCar
             {/* The link stretches over the whole item */}
             <Link
               to={`/${project.slug}`}
-              className="flex items-start justify-between gap-4 outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-[14px] focus-visible:after:ring-2 focus-visible:after:ring-[hsl(246_76%_55%)]"
+              className="flex items-start justify-between gap-4 outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-[14px] focus-visible:after:ring-2 focus-visible:after:ring-kola"
             >
               <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">{project.title}</span>
               <ArrowUpRight

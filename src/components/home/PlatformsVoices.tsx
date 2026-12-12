@@ -5,7 +5,7 @@ import {
   SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { Hi, Reveal, Section, SectionHeader, line } from "./ui";
+import { Reveal, Section, SectionHeader, line } from "./ui";
 
 type P = { icon: IconType; name: string; color: string };
 const p = (icon: IconType, name: string, color: string): P => ({ icon, name, color });
@@ -72,8 +72,8 @@ const Ring = ({ items, radius, speed, reverse = false }: { items: P[]; radius: n
           className="absolute left-1/2 top-1/2"
           style={{ transform: `translate(-50%, -50%) rotate(${a}deg) translateY(-${radius}cqw) rotate(${-a}deg)` }}
         >
-          <span className={`orbit-item r-12 flex h-[11cqw] w-[11cqw] max-h-14 max-w-14 min-h-9 min-w-9 items-center justify-center border ${line} bg-white`}>
-            <Icon color={color} className="h-[50%] w-[50%]" />
+          <span className={`orbit-item r-12 flex h-[10.5cqw] w-[10.5cqw] max-h-12 max-w-12 min-h-8 min-w-8 items-center justify-center border ${line} bg-[#FAF9F6]`}>
+            <Icon color={color} className="h-[48%] w-[48%]" />
           </span>
         </span>
       );
@@ -106,11 +106,7 @@ export const PlatformsSection = () => (
     <Section id="platforms" tone="grey">
       <SectionHeader
         chip="Platforms & tools"
-        title={
-          <>
-            The platforms we work with <Hi>every day.</Hi>
-          </>
-        }
+        title="The platforms we work with every day."
         intro="We pick the stack that suits your business, not the one we happen to know."
       />
 
@@ -123,23 +119,23 @@ export const PlatformsSection = () => (
             <Ring items={OUTER} radius={39} speed="80s" />
             <Ring items={INNER} radius={22} speed="55s" reverse />
             <img
-              src="/KolaFavicon.jpg"
+              src="/Kola.jpg"
               alt=""
-              className="r-14 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-[76px] max-w-[76px] -translate-x-1/2 -translate-y-1/2 shadow-[0_0_0_10px_hsl(246_76%_55%/0.08),0_18px_36px_-12px_hsl(246_76%_55%/0.55)]"
+              className="r-14 absolute left-1/2 top-1/2 h-[17cqw] w-[17cqw] max-h-[72px] max-w-[72px] -translate-x-1/2 -translate-y-1/2 ring-1 ring-foreground/10 shadow-[0_10px_24px_-10px_rgba(20,20,19,0.2)]"
             />
           </div>
         </Reveal>
 
-        {/* The same tools by name, grouped by what we use them for: hairline rows */}
+        {/* The same tools by name, grouped by what we use them for: open hairline rows */}
         <Reveal delay={0.08}>
           <dl className={`border-b ${line}`}>
             {GROUPS.map((g) => (
               <div key={g.title} className={`grid grid-cols-1 gap-2.5 border-t ${line} py-5 sm:grid-cols-[170px_1fr] sm:gap-6 md:py-6`}>
-                <dt className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em] sm:pt-1">{g.title}</dt>
+                <dt className="font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-foreground sm:pt-0.5">{g.title}</dt>
                 <dd>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
                     {g.items.map(({ icon: Icon, name, color }) => (
-                      <li key={name} className="r-20 flex items-center gap-2 border border-foreground/[0.1] bg-white py-1.5 pl-2.5 pr-3.5 text-[13.5px] font-medium text-foreground/80">
+                      <li key={name} className="inline-flex items-center gap-2 text-[14px] font-medium text-foreground/80">
                         <Icon size={15} color={color} className="shrink-0" aria-hidden="true" />
                         {name}
                       </li>
@@ -158,11 +154,7 @@ export const TestimonialsSection = () => (
     <Section id="testimonials" tone="grey">
       <SectionHeader
         chip="Client words"
-        title={
-          <>
-            What it's like <Hi>to work with us.</Hi>
-          </>
-        }
+        title="What it's like to work with us."
         intro="Long-term partnerships built on clear communication, reliable delivery, and measurable growth across every channel."
       />
       <ul className={`grid grid-cols-1 border-t ${line} md:grid-cols-3`}>
@@ -175,11 +167,11 @@ export const TestimonialsSection = () => (
           >
             <Reveal delay={i * 0.08} className="h-full">
               <figure className="flex h-full flex-col">
-                <span className="block h-9 font-display text-[84px] font-semibold leading-[0.85] text-kola" aria-hidden="true">
-                  &ldquo;
+                <span className="font-display text-[13px] font-medium tabular-nums text-kola" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <blockquote className="mt-6 mb-10 text-[18px] leading-[29px] tracking-[-0.012em] text-foreground/85 lg:text-[19px] lg:leading-[30px]">
-                  {v.quote}
+                <blockquote className="mt-5 mb-10 text-[18px] leading-[29px] tracking-[-0.012em] text-foreground/85 lg:text-[19px] lg:leading-[30px]">
+                  "{v.quote}"
                 </blockquote>
                 <figcaption className="mt-auto">
                   <span className="block text-[15.5px] font-semibold">{v.name}</span>

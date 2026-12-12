@@ -182,7 +182,7 @@ const ServiceDetailPage = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/50">Step {i + 1}</span>
-                      <Icon size={20} strokeWidth={1.7} className="text-[#aaa4ff]" aria-hidden="true" />
+                      <Icon size={20} strokeWidth={1.7} className="text-kola-dark" aria-hidden="true" />
                     </div>
                     <h3 className="mt-8 font-display text-[28px] font-medium leading-none tracking-[-0.035em] md:text-[32px]">
                       {s.title}

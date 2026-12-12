@@ -63,11 +63,11 @@
     @apply border-border;
   }
   ::selection {
-    background-color: #000000;
+    background-color: hsl(var(--kola));
     color: #ffffff;
   }
   ::-moz-selection {
-    background-color: #000000;
+    background-color: hsl(var(--kola));
     color: #ffffff;
   }
   body {
@@ -154,15 +154,19 @@
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Site theme: light grey page, white cards, near-black panels, one indigo accent. */
+/* Site theme: warm architectural limestone canvas, crisp white bands, matte charcoal dark bands, deep pine accent. */
 body {
-  --background: 0 0% 94%;
-  --foreground: 240 10% 8%;
-  --border: 0 0% 86%;
-  --muted: 0 0% 90%;
-  --muted-foreground: 240 4% 40%;
-  --kola: 246 76% 55%;        /* indigo from the Kola logo */
-  --kola-soft: 244 100% 96%;
+  --background: 40 23% 95%;
+  --foreground: 30 8% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 8% 10%;
+  --border: 36 14% 84%;
+  --muted: 38 16% 90%;
+  --muted-foreground: 30 6% 42%;
+  --kola: 158 58% 21%;        /* deep architectural pine */
+  --kola-hover: 158 62% 16%;
+  --kola-soft: 154 30% 92%;
+  --kola-dark: 156 46% 68%;   /* muted sage for dark charcoal bands */
   background-color: hsl(var(--background));
   font-family: "Inter", sans-serif;
   color: hsl(var(--foreground));
@@ -176,18 +180,15 @@ body h1, body h2, body h3, body h4, body .font-display {
 .bg-kola-soft { background-color: hsl(var(--kola-soft)); }
 .border-kola { border-color: hsl(var(--kola)); }
 .kola-panel {
-  background:
-    radial-gradient(120% 90% at 100% 0%, hsl(246 76% 55% / 0.55), transparent 60%),
-    radial-gradient(90% 80% at 0% 100%, hsl(262 80% 50% / 0.35), transparent 60%),
-    #0d0d14;
+  background-color: #141413;
 }
-.card-shadow { box-shadow: 0 1px 2px rgba(16,16,24,0.04), 0 8px 24px -12px rgba(16,16,24,0.10); }
+.card-shadow { box-shadow: 0 1px 2px rgba(20,20,19,0.04); }
 
-/* Rounded exceptions to the square-corner rule (homepage cards, buttons, nav) */
-.r-28 { border-radius: 28px !important; }
-.r-20 { border-radius: 20px !important; }
-.r-14 { border-radius: 14px !important; }
-.r-12 { border-radius: 12px !important; }
+/* Architectural corner radii: crisp 6px/8px instead of puffy 14px squircles */
+.r-28 { border-radius: 16px !important; }
+.r-20 { border-radius: 9999px !important; }
+.r-14 { border-radius: 8px !important; }
+.r-12 { border-radius: 6px !important; }
 
 /* Infinite marquee: content is duplicated, so -50% loops seamlessly */
 @keyframes kola-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -215,15 +216,11 @@ html.lenis, html.lenis body { height: auto; }
 .orbit-ring.reverse .orbit-item { animation-direction: normal; }
 @media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item { animation: none; } }
 
-/* Homepage service cards: plain CSS for the hover state so it can never render blank */
+/* Homepage service cards: crisp architectural hover without neon color flood */
 .svc-card:hover, .svc-card:focus-visible {
-  background-color: hsl(var(--kola));
-  border-color: hsl(var(--kola));
-  color: #fff;
-  box-shadow: 0 24px 44px -24px hsl(246 76% 45% / 0.65);
+  background-color: #ffffff;
+  border-color: hsl(var(--foreground) / 0.32);
 }
-.svc-card:hover .svc-icon, .svc-card:focus-visible .svc-icon { background-color: rgb(255 255 255 / 0.16); color: #fff; }
-.svc-card:hover .svc-arrow, .svc-card:focus-visible .svc-arrow { background-color: #fff; border-color: #fff; color: hsl(var(--kola)); }
-.svc-card:hover .svc-muted, .svc-card:focus-visible .svc-muted { color: rgb(255 255 255 / 0.6); }
-.svc-card:hover .svc-body, .svc-card:focus-visible .svc-body { color: rgb(255 255 255 / 0.85); }
-.svc-card:hover .svc-tag, .svc-card:focus-visible .svc-tag { background-color: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.3); color: #fff; }
+.svc-card:hover .svc-icon, .svc-card:focus-visible .svc-icon { background-color: hsl(var(--kola)); color: #fff; }
+.svc-card:hover .svc-arrow, .svc-card:focus-visible .svc-arrow { background-color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); color: #fff; }
+.svc-card:hover .svc-title, .svc-card:focus-visible .svc-title { color: hsl(var(--kola)); }

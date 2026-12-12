@@ -61,14 +61,14 @@ export const Section = ({
 export const line = "border-foreground/[0.12]";
 export const lineDark = "border-white/[0.14]";
 
-/* Eyebrow label: plain text with a small indigo square, no pill */
+/* Eyebrow label: plain uppercase tracking with a 12px hairline rule */
 export const Chip = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
   <p
-    className={`inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] ${
-      dark ? "text-white/65" : "text-foreground/60"
+    className={`inline-flex items-center gap-2.5 text-[11.5px] font-semibold uppercase leading-none tracking-[0.14em] ${
+      dark ? "text-white/60" : "text-foreground/55"
     }`}
   >
-    <span className={`h-2 w-2 ${dark ? "bg-white" : "bg-kola"}`} aria-hidden="true" />
+    <span className={`h-px w-4 ${dark ? "bg-kola-dark" : "bg-kola"}`} aria-hidden="true" />
     {children}
   </p>
 );
@@ -81,9 +81,9 @@ export const H2 = ({ children, className = "" }: { children: ReactNode; classNam
   </h2>
 );
 
-/* Accent word(s) inside a heading. On dark bands pass `dark` for a lighter indigo. */
+/* Accent word(s) inside a heading. On dark bands pass `dark` for a lighter steel-cobalt. */
 export const Hi = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
-  <span className={dark ? "text-[#aaa4ff]" : "text-kola"}>{children}</span>
+  <span className={dark ? "text-kola-dark" : "text-kola"}>{children}</span>
 );
 
 export const Body = ({ children, className = "", dark = false }: { children: ReactNode; className?: string; dark?: boolean }) => (
@@ -224,12 +224,12 @@ export const Reveal = ({
   </motion.div>
 );
 
-/* Buttons: 48px tall, 14px radius */
+/* Buttons: 46px tall, crisp architectural 8px radius */
 const btnBase =
-  "r-14 group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-5 text-[15px] font-medium transition-all duration-300";
+  "r-14 group inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap px-5 text-[14.5px] font-medium transition-colors duration-200";
 export const btn = {
-  primary: `${btnBase} bg-kola text-white hover:brightness-110`,
-  dark: `${btnBase} bg-foreground text-white hover:bg-black`,
+  primary: `${btnBase} bg-kola text-white hover:bg-kola-hover`,
+  dark: `${btnBase} bg-foreground text-white hover:bg-foreground/85`,
   light: `${btnBase} bg-white text-foreground hover:bg-white/90`,
   outline: `${btnBase} border border-foreground/20 text-foreground hover:border-foreground`,
   ghostDark: `${btnBase} border border-white/25 text-white hover:border-white`,
@@ -272,7 +272,7 @@ const Word = ({
 
 export const ScrollText = ({ parts, className = "" }: { parts: { t: string; accent?: boolean }[]; className?: string }) => {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.48"] });
   const words = parts.flatMap((p) => p.t.split(" ").filter(Boolean).map((w) => ({ w, accent: !!p.accent })));
   return (
     <p ref={ref} className={className}>

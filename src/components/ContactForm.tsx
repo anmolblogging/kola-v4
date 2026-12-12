@@ -175,7 +175,7 @@ type InnerProps = {
 
 const labelCls = "mb-2 block text-[14px] font-medium text-foreground/80";
 const fieldCls =
-  "r-14 w-full border border-foreground/[0.12] bg-foreground/[0.04] px-4 text-[16px] text-foreground outline-none transition placeholder:text-foreground/35 hover:border-foreground/25 focus:border-[hsl(246_76%_55%)] focus:bg-white focus:ring-4 focus:ring-[hsl(246_76%_55%/0.15)] md:text-[15px]";
+  "r-14 w-full border border-foreground/[0.12] bg-foreground/[0.04] px-4 text-[16px] text-foreground outline-none transition placeholder:text-foreground/35 hover:border-foreground/25 focus:border-kola focus:bg-white focus:ring-4 focus:ring-kola/15 md:text-[15px]";
 const primaryBtn = `${btn.primary} w-full disabled:cursor-not-allowed disabled:opacity-50`;
 
 const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleClose, handleSubmit }) => (
@@ -216,7 +216,7 @@ const FormInner: React.FC<InnerProps> = ({ status, values, handleChange, handleC
               type="button"
               onClick={handleClose}
               aria-label="Close"
-              className="r-12 flex h-11 w-11 shrink-0 items-center justify-center border border-foreground/15 text-foreground transition hover:border-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(246_76%_55%/0.25)]"
+              className="r-12 flex h-11 w-11 shrink-0 items-center justify-center border border-foreground/15 text-foreground transition hover:border-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-kola/25"
             >
               <X size={18} />
             </button>
