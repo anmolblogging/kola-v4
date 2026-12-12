@@ -5,6 +5,19 @@ const SITE    = "https://kolacommunications.com";
 const PER_PAGE = 100;
 const MAX_PAGES = 20; // safety cap: 2,000 entries per type
 
+/* Dedicated service pages: keep in sync with src/data/services.ts */
+const SERVICE_SLUGS = [
+  "website-development",
+  "seo-aeo-geo",
+  "ai-automation",
+  "mobile-app-development",
+  "performance-marketing",
+  "lead-generation",
+  "social-media-marketing",
+  "content-strategy",
+  "brand-identity",
+];
+
 interface WPEntry { slug: string; modified: string; }
 
 const xmlEscape = (str: string) =>
@@ -62,6 +75,7 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
     const staticUrls = [
       urlTag(`${SITE}/`,         today, "daily",   "1.0"),
       urlTag(`${SITE}/services`, today, "monthly", "0.9"),
+      ...SERVICE_SLUGS.map((slug) => urlTag(`${SITE}/services/${slug}`, today, "monthly", "0.8")),
       urlTag(`${SITE}/projects`, today, "weekly",  "0.9"),
       urlTag(`${SITE}/blogs`,    today, "daily",   "0.9"),
       urlTag(`${SITE}/about`,    today, "monthly", "0.7"),

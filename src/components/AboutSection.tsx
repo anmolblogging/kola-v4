@@ -1,5 +1,6 @@
 import { ArrowUpRight, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
+import SectionLabel from "@/components/SectionLabel";
 
 const aboutImage =
   "https://framerusercontent.com/images/mgRdbBZJGPn94ft58M4tL0u810.jpg?scale-down-to=1024";
@@ -50,9 +51,10 @@ const AboutSection = () => {
   return (
     <section
       id="about"
-      className="py-10 md:py-14 lg:py-12 border-t border-border section-container px-6 md:px-8 lg:px-10"
+      className="py-16 md:py-24 section-container px-6 md:px-8 lg:px-10"
     >
       <div className="mx-auto max-w-[1400px]">
+        <SectionLabel n="01">About us</SectionLabel>
         <h2 className="text-[clamp(2rem,3.8vw,3.2rem)] lg:text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-8 md:mb-12 lg:mb-16 max-w-[820px]">
           <span className="text-muted-foreground font-medium">Helping brands grow in a </span>
           <span className="text-foreground font-semibold">digital-first world.</span>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, memo, useCallback } from "react";
+import { Link } from "react-router-dom";
 import {
   Plus,
   Globe,
@@ -13,66 +14,40 @@ import {
   Palette,
   type LucideIcon,
 } from "lucide-react";
+import SectionLabel from "@/components/SectionLabel";
 
 /* ---------------- DATA ---------------- */
-
 import {
-  SiWordpress,
-  SiShopify,
-  SiWebflow,
-  SiFramer,
-  SiWoocommerce,
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiPostgresql,
-  SiSupabase,
-  SiVercel,
-  SiGithub,
-  SiCloudflare,
-  SiFigma,
-  SiCanva,
-  SiGoogleanalytics,
-  SiGoogleads,
-  SiGoogletagmanager,
-  SiGooglesearchconsole,
-  SiSemrush,
-  SiHubspot,
-  SiMeta,
-  SiZapier,
-  SiPython,
+  SiWordpress, SiWoocommerce, SiShopify, SiWebflow, SiReact, SiNextdotjs, SiTailwindcss,
+  SiNodedotjs, SiTypescript, SiFigma, SiVercel, SiCloudflare, SiGoogleanalytics, SiGoogleads,
+  SiGooglesearchconsole, SiGoogletagmanager, SiSemrush, SiMeta, SiHubspot, SiZapier, SiCanva,
+  SiFramer, SiSupabase, SiPython,
 } from "react-icons/si";
 
-const techStack = [
+const PLATFORMS = [
   { icon: SiWordpress, name: "WordPress" },
+  { icon: SiWoocommerce, name: "WooCommerce" },
   { icon: SiShopify, name: "Shopify" },
   { icon: SiWebflow, name: "Webflow" },
-  { icon: SiFramer, name: "Framer" },
-  { icon: SiWoocommerce, name: "WooCommerce" },
   { icon: SiReact, name: "React" },
   { icon: SiNextdotjs, name: "Next.js" },
-  { icon: SiTypescript, name: "TypeScript" },
-  { icon: SiJavascript, name: "JavaScript" },
-  { icon: SiTailwindcss, name: "Tailwind" },
+  { icon: SiTailwindcss, name: "Tailwind CSS" },
   { icon: SiNodedotjs, name: "Node.js" },
-  { icon: SiPostgresql, name: "PostgreSQL" },
-  { icon: SiSupabase, name: "Supabase" },
-  { icon: SiVercel, name: "Vercel" },
-  { icon: SiGithub, name: "GitHub" },
-  { icon: SiCloudflare, name: "Cloudflare" },
+  { icon: SiTypescript, name: "TypeScript" },
   { icon: SiFigma, name: "Figma" },
-  { icon: SiCanva, name: "Canva" },
-  { icon: SiGoogleanalytics, name: "Analytics" },
+  { icon: SiVercel, name: "Vercel" },
+  { icon: SiCloudflare, name: "Cloudflare" },
+  { icon: SiGoogleanalytics, name: "Google Analytics" },
   { icon: SiGoogleads, name: "Google Ads" },
-  { icon: SiGoogletagmanager, name: "Tag Manager" },
   { icon: SiGooglesearchconsole, name: "Search Console" },
+  { icon: SiGoogletagmanager, name: "Tag Manager" },
   { icon: SiSemrush, name: "Semrush" },
-  { icon: SiHubspot, name: "HubSpot" },
   { icon: SiMeta, name: "Meta Ads" },
+  { icon: SiHubspot, name: "HubSpot" },
   { icon: SiZapier, name: "Zapier" },
+  { icon: SiCanva, name: "Canva" },
+  { icon: SiFramer, name: "Framer" },
+  { icon: SiSupabase, name: "Supabase" },
   { icon: SiPython, name: "Python" },
 ];
 
@@ -143,34 +118,6 @@ const services: Service[] = [
 ];
 
 /* ---------------- TECH ICON ITEM ---------------- */
-const TechIcon = memo(({ icon: Icon, name }: { icon: typeof SiWordpress; name: string }) => (
-  <div className="relative group">
-    <div
-      className="w-9 h-9 sm:w-10 sm:h-10 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-xl border border-black/10 bg-white flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition-transform duration-200 group-hover:scale-105 group-hover:-translate-y-0.5"
-    >
-      <Icon size={18} className="text-black/80 group-hover:text-black transition-colors md:scale-105 lg:scale-100" />
-    </div>
-
-    {/* TOOLTIP */}
-    <div
-      className="
-        pointer-events-none
-        absolute bottom-full left-1/2 -translate-x-1/2 mb-2
-        px-2.5 py-1
-        text-[11px] font-medium
-        rounded-md
-        bg-black text-white
-        whitespace-nowrap
-        opacity-0 scale-95
-        group-hover:opacity-100 group-hover:scale-100
-        transition-all duration-150 ease-out z-20
-      "
-    >
-      {name}
-    </div>
-  </div>
-));
-
 /* ---------------- SERVICE ROW ---------------- */
 interface ServiceRowProps {
   service: Service;
@@ -247,27 +194,38 @@ const ServicesSection = () => {
   }, []);
 
   return (
-    <section id="services" className="min-h-0 lg:min-h-[90vh] flex items-center py-10 md:py-14 lg:py-12 content-visibility-auto">
+    <section id="services" className="py-16 md:py-24 content-visibility-auto">
       <div className="section-container w-full px-6 md:px-8 lg:p-10">
         <div className="grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr] lg:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-10 lg:gap-16 items-start lg:items-center">
           {/* ================= LEFT COLUMN (Sticky) ================= */}
           <div className="md:sticky md:top-28 lg:top-32 space-y-6 md:space-y-8">
+            <div>
+            <SectionLabel n="02">Services</SectionLabel>
             <h2 className="text-[clamp(2rem,3.5vw,3.2rem)] lg:text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-6 md:mb-8 lg:mb-16">
               <span className="text-muted-foreground font-medium">Services that </span>
               <span className="text-foreground font-semibold">supercharge your business.</span>
             </h2>
+            </div>
 
-            {/* TECH STACK */}
             <motion.div
-              className="flex flex-wrap gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-3 mt-6 md:mt-8 lg:mt-10"
+              className="space-y-8"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              {techStack.map((tech) => (
-                <TechIcon key={tech.name} icon={tech.icon} name={tech.name} />
-              ))}
+              <p className="text-base md:text-lg text-muted-foreground leading-[1.65] max-w-[460px]">
+                One team for your website, your search visibility and your growth, so nothing gets lost between agencies.
+              </p>
+
+
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 bg-foreground text-white px-6 py-3 text-sm font-medium hover:bg-foreground/85 transition-colors"
+              >
+                Explore all services
+                <span aria-hidden="true">→</span>
+              </Link>
             </motion.div>
           </div>
 
@@ -282,6 +240,26 @@ const ServicesSection = () => {
               />
             ))}
           </div>
+        </div>
+
+        {/* PLATFORMS — logos with names */}
+        <div className="mt-16 md:mt-24">
+          <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            Platforms &amp; tools we work with
+          </p>
+          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-px bg-border border border-border">
+            {PLATFORMS.map(({ icon: Icon, name }) => (
+              <li
+                key={name}
+                className="group bg-background flex flex-col items-center justify-center gap-2.5 py-5 md:py-7 px-2 text-center transition-colors hover:bg-white"
+              >
+                <Icon className="w-6 h-6 md:w-7 md:h-7 text-foreground/55 group-hover:text-foreground transition-colors" aria-hidden="true" />
+                <span className="text-[11.5px] md:text-[13px] text-foreground/70 group-hover:text-foreground transition-colors leading-tight">
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

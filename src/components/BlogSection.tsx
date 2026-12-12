@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { setCachedSlugType } from "@/pages/SlugResolver";
+import SectionLabel from "@/components/SectionLabel";
 
 /* ══════════════════════════════════════════
    CONSTANTS
@@ -15,7 +16,7 @@ const GENERIC_CATEGORIES = new Set(["blog", "uncategorized"]);
 
 /* "_links" must be requested too, otherwise WordPress drops "_embedded"
    (featured image and categories) from a _fields response. */
-const POST_FIELDS = "id,slug,title,excerpt,date,featured_media,aioseo_head_json,_links,_embedded";
+export const POST_FIELDS = "id,slug,title,excerpt,date,featured_media,aioseo_head_json,_links,_embedded";
 
 
 /* ══════════════════════════════════════════
@@ -33,7 +34,7 @@ interface AioseoSchema {
   [key: string]: unknown;
 }
 
-interface WPPost {
+export interface WPPost {
   id: number;
   slug: string;
   title: { rendered: string };
@@ -53,7 +54,7 @@ interface WPPost {
   };
 }
 
-interface NormalizedPost {
+export interface NormalizedPost {
   id: number;
   slug: string;
   title: string;
@@ -105,7 +106,7 @@ const getSchemaImageUrl = (schema?: AioseoSchema): string => {
   return "";
 };
 
-const normalizePost = (p: WPPost): NormalizedPost => {
+export const normalizePost = (p: WPPost): NormalizedPost => {
   if (p.slug) {
     setCachedSlugType(p.slug, "blog");
   }
@@ -255,14 +256,15 @@ const BlogSection = () => {
   }, []);
 
   return (
-    <section className="py-12 section-container">
-      <div className="max-w-[1400px] mx-auto p-4 md:p-8">
+    <section className="py-16 md:py-24 section-container">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
 
         {/* Header */}
         <div className="mb-8 md:mb-12">
+          <SectionLabel n="05">Insights</SectionLabel>
           <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em]">
             <span className="text-muted-foreground font-medium">From our blog, </span>
-            <span className="text-foreground font-semibold">design insights.</span>
+            <span className="text-foreground font-semibold">growth insights.</span>
           </h2>
         </div>
 

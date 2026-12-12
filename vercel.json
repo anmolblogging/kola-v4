@@ -53,6 +53,7 @@
     { "source": "/projects", "destination": "/api/projects-list-render" },
     { "source": "/project/:slug", "destination": "/api/project-render" },
     { "source": "/(about|about-us|services|contact|contact-us)", "destination": "/" },
+    { "source": "/services/:slug", "destination": "/" },
     { "source": "/(project-category|project-tag|category|tag)/:slug", "destination": "/" },
     { "source": "/(.*)", "destination": "/api/page-render" }
   ],

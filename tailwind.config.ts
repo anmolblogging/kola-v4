@@ -60,6 +60,13 @@ export default {
         "text-secondary": "hsl(var(--text-secondary))",
         "text-tertiary": "hsl(var(--text-tertiary))",
         "green-accent": "hsl(var(--green-accent))",
+        // Kola cobalt as a real Tailwind colour, so hover:, group-hover: and /opacity variants all work
+        kola: {
+          DEFAULT: "hsl(var(--kola) / <alpha-value>)",
+          hover: "hsl(var(--kola-hover) / <alpha-value>)",
+          soft: "hsl(var(--kola-soft) / <alpha-value>)",
+          dark: "hsl(var(--kola-dark) / <alpha-value>)",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

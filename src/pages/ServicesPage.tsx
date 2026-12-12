@@ -1,32 +1,28 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Sparkles,
-  ArrowRight,
-  Calendar,
-  CheckCircle2,
-  Plus,
-  Minus,
-  Code2,
-  Search,
-  Target,
-  Palette,
-  BarChart3,
-  Share2,
-  FileText,
-  Cpu,
-  Smartphone,
-} from "lucide-react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { lenisInstance } from "@/App";
 
-import ColumnGuides from "@/components/ColumnGuides";
 import CustomCursor from "@/components/CustomCursor";
-import AnimatedHeading from "@/components/AnimatedHeading";
-import TestimonialBanner from "@/components/TestimonialBanner";
 import CTAFooter from "@/components/CTAFooter";
 import ContactForm from "@/components/ContactForm";
+import {
+  Arrow,
+  Body,
+  CtaPanel,
+  H2,
+  Hi,
+  PageHero,
+  Reveal,
+  Section,
+  SectionHeader,
+  TextLink,
+  btn,
+  line,
+  lineDark,
+} from "@/components/home/ui";
+import { services, servicePath } from "@/data/services";
 
 import {
   SiWordpress,
@@ -62,159 +58,6 @@ import {
   SiHubspot,
   SiZapier,
 } from "react-icons/si";
-
-/* ══════════════════════════════════════════
-   DETAILED SERVICES DATA
-   ══════════════════════════════════════════ */
-
-/* Same order and names as the homepage services section. Each id is the
-   anchor the homepage and footer link to (e.g. /services#web-dev). */
-const detailedServices = [
-  {
-    id: "web-dev",
-    icon: Code2,
-    num: "01",
-    title: "Website Development",
-    tagline: "High-speed, SEO-engineered digital platforms.",
-    desc: "We engineer lightning-fast, conversion-focused websites that position your brand as a market leader. Whether you require a custom WordPress theme, an optimized Shopify store, or a bespoke React / Next.js web application, our builds prioritize performance, clean code, and zero technical debt.",
-    deliverables: [
-      "Custom WordPress & WooCommerce Development",
-      "Shopify & Shopify Plus Store Architecture",
-      "Headless CMS & Full-Stack React / Next.js",
-      "Mobile-First & 90+ Core Web Vitals Optimization",
-      "Seamless API, CRM & Payment Gateway Integrations",
-    ],
-    tech: ["WordPress", "Shopify", "React", "Next.js", "TypeScript", "Tailwind"],
-  },
-  {
-    id: "seo-aeo",
-    icon: Search,
-    num: "02",
-    title: "SEO, AEO & GEO",
-    tagline: "Own search rankings across Google and AI search engines.",
-    desc: "Search is evolving rapidly. We optimize your digital presence not only for traditional search engines like Google and Bing, but also for generative AI answer engines (ChatGPT, Perplexity, Google Gemini). We build enduring organic authority that turns searchers into qualified buyers.",
-    deliverables: [
-      "Technical SEO Audits & Core Web Vitals Remediation",
-      "Answer & Generative Engine Optimization (AEO & GEO) for LLMs & AI Search",
-      "High-Intent Keyword Strategy & Content Topic Clusters",
-      "Structured Schema Markup & Rich Snippet Engineering",
-      "High-Quality White-Hat Editorial Link Acquisition",
-    ],
-    tech: ["Google Search Console", "Ahrefs", "Semrush", "Schema.org", "Analytics"],
-  },
-  {
-    id: "ai-automation",
-    icon: Cpu,
-    num: "03",
-    title: "AI Automation",
-    tagline: "Put repetitive work on autopilot with AI agents and workflows.",
-    desc: "We design and build AI automation that saves your team hours every week. From AI chatbots that answer customers and qualify leads around the clock to back-office workflows that connect your CRM, email, WhatsApp and spreadsheets, every automation is secure, measurable and built around how your business actually runs.",
-    deliverables: [
-      "AI Chatbots & WhatsApp Assistants for Sales and Support",
-      "AI Agents for Lead Qualification, Follow-Ups & Routing",
-      "Workflow Automation across CRM, Email, Sheets & WhatsApp",
-      "Custom GPT & LLM Integrations with Your Business Data",
-      "Document Processing, Reporting & Data Entry Automation",
-    ],
-    tech: ["OpenAI", "Python", "Node.js", "Zapier", "Supabase"],
-  },
-  {
-    id: "mobile-app-development",
-    icon: Smartphone,
-    num: "04",
-    title: "Mobile App Development",
-    tagline: "iOS and Android apps built to launch fast and scale.",
-    desc: "We design and develop mobile apps that people keep coming back to. From MVP to full launch, we build iOS and Android apps with fast performance, intuitive UX and a secure backend, then handle App Store and Google Play submission, analytics and ongoing updates so your app keeps improving after go-live.",
-    deliverables: [
-      "Cross-Platform iOS & Android App Development",
-      "MVP Scoping, UX Wireframes & Clickable Prototypes",
-      "Secure Backend, APIs, Login & Push Notifications",
-      "App Store & Google Play Submission and Optimisation",
-      "Analytics, Crash Monitoring & Ongoing Maintenance",
-    ],
-    tech: ["React Native", "Expo", "Firebase", "Supabase", "Node.js"],
-  },
-  {
-    id: "performance-marketing",
-    icon: BarChart3,
-    num: "05",
-    title: "Performance Marketing",
-    tagline: "ROI-driven acquisition campaigns tuned for maximum ROAS.",
-    desc: "Stop burning ad budget on vanity impressions. We structure, manage, and scale data-backed paid advertising campaigns across Meta Ads, Google Ads, and LinkedIn with relentless focus on customer acquisition cost (CAC) and verified ROAS.",
-    deliverables: [
-      "Full-Funnel Meta Ads (Facebook & Instagram) Management",
-      "Google Search, Performance Max & Shopping Campaigns",
-      "Retargeting & Dynamic Audience Segmentation",
-      "Creative Ad Copywriting & High-Converting Ad Formats",
-      "Transparent Real-Time ROAS & CPA Dashboard Reporting",
-    ],
-    tech: ["Meta Ads Manager", "Google Ads", "GA4", "Looker Studio"],
-  },
-  {
-    id: "lead-gen",
-    icon: Target,
-    num: "06",
-    title: "Lead Generation & Conversion",
-    tagline: "Systematized pipelines that turn traffic into revenue.",
-    desc: "Traffic is meaningless without conversion. We construct multi-step lead generation funnels, high-converting landing pages, and automated nurture sequences that capture high-intent prospects and deliver sales-ready leads straight into your CRM.",
-    deliverables: [
-      "High-Converting Landing Page Design & Copywriting",
-      "Multi-Step Lead Qualification Funnels",
-      "Conversion Rate Optimization (CRO) & A/B Split Testing",
-      "Automated Email Nurture & Lead Scoring Workflows",
-      "Real-Time CRM & Webhook Integrations (HubSpot, Zapier)",
-    ],
-    tech: ["Figma", "Next.js", "HubSpot", "Zapier", "Analytics"],
-  },
-  {
-    id: "social-media",
-    icon: Share2,
-    num: "07",
-    title: "Social Media Marketing",
-    tagline: "Build a loyal, engaged community around your brand.",
-    desc: "We turn social channels into brand growth engines. Our content strategy, video reel concepts, and community engagement tactics ensure your brand stays top-of-mind and builds compounding social proof.",
-    deliverables: [
-      "Cross-Platform Social Media Strategy & Positioning",
-      "Monthly Content Calendars (Reels, Carousels, Stories)",
-      "Creative Copywriting & Graphic Design Production",
-      "Community Engagement & Direct Message Lead Capture",
-      "Monthly Performance Analytics & Trend Adaptation",
-    ],
-    tech: ["Instagram", "LinkedIn", "Meta Suite", "Canva", "Figma"],
-  },
-  {
-    id: "content-strategy",
-    icon: FileText,
-    num: "08",
-    title: "Content Creation & Strategy",
-    tagline: "Authority-building editorial that ranks and converts.",
-    desc: "Content is the bedrock of modern digital authority. We write compelling, deeply researched editorial pieces, case studies, and website copy that educates your prospective buyers and solidifies your market dominance.",
-    deliverables: [
-      "SEO-Optimized Pillar Articles & Thought Leadership",
-      "Website Copywriting & Conversion Sales Pages",
-      "Case Studies & Customer Success Story Production",
-      "Email Marketing Newsletters & Campaign Sequences",
-      "Content Distribution & Multi-Channel Repurposing",
-    ],
-    tech: ["SEO Copy", "Markdown", "WordPress CMS", "Grammarly"],
-  },
-  {
-    id: "brand-identity",
-    icon: Palette,
-    num: "09",
-    title: "Brand Identity & Design",
-    tagline: "Memorable design systems that command authority and trust.",
-    desc: "We define brand aesthetics that captivate modern audiences. From cohesive design systems and visual identity to comprehensive UI/UX guidelines and marketing collateral, we ensure every touchpoint conveys premium quality and credibility.",
-    deliverables: [
-      "Complete Visual Brand Identity & Logo Systems",
-      "Design Systems & Component Libraries in Figma",
-      "UI/UX Architecture for Web and Mobile Interfaces",
-      "Brand Guidelines (Typography, Color Palettes, Imagery)",
-      "Digital Marketing Assets & Pitch Deck Presentations",
-    ],
-    tech: ["Figma", "Canva", "Adobe Suite", "Design Tokens"],
-  },
-];
 
 const techStack = [
   { icon: SiWordpress, name: "WordPress" },
@@ -271,6 +114,67 @@ const serviceFaqs = [
   },
 ];
 
+const testimonials = [
+  {
+    quote:
+      "Working with Kola Communications has been a game-changer for our business. Their innovative approach to content and design helped us connect more deeply with our audience.",
+    name: "Dhairya Shah",
+    role: "Content & Design",
+  },
+  {
+    quote:
+      "From initial brand strategy to digital execution, Kola delivered beyond expectations. Our organic visibility and qualified leads skyrocketed within months.",
+    name: "Aakash Mehta",
+    role: "Head of Growth, Zenith Labs",
+  },
+  {
+    quote:
+      "The strategic clarity and design finesse Kola brings to the table are unmatched. They transformed our digital presence into our most powerful sales asset.",
+    name: "Priya Nair",
+    role: "Marketing Director, Horizon Media",
+  },
+];
+
+const engagementModels = [
+  {
+    kicker: "Continuous Scaling",
+    badge: "Most Popular",
+    title: "Monthly Growth Retainer",
+    desc: "A fully managed monthly engagement covering strategy, execution and reporting, so you can focus on running your business.",
+    features: [
+      "Dedicated account manager & weekly sprints",
+      "Full-stack web maintenance & CRO tuning",
+      "SEO, AEO & GEO for Google and AI search engines",
+      "Paid ads structuring & ROAS scaling",
+      "Monthly executive analytics reports",
+    ],
+    cta: "Inquire for Retainer",
+    dark: true,
+  },
+  {
+    kicker: "Fixed Scope",
+    badge: "Milestone Based",
+    title: "One-Time Project",
+    desc: "End-to-end execution for a specific website redesign, eCommerce migration, brand launch, or AI workflow. Ideal for businesses with a defined timeline and scope.",
+    features: [
+      "Clearly defined scope & fixed timeline",
+      "Dedicated project manager & milestone reviews",
+      "Complete code ownership, zero lock-in",
+      "Post-launch 30-day warranty & training",
+      "Strict adherence to budgets & deliverables",
+    ],
+    cta: "Request Project Proposal",
+    dark: false,
+  },
+];
+
+const scrollToId = (id: string) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (lenisInstance) lenisInstance.scrollTo(el, { offset: -100 });
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 /* ══════════════════════════════════════════
    COMPONENT
    ══════════════════════════════════════════ */
@@ -280,14 +184,11 @@ const ServicesPage = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { hash } = useLocation();
 
-  // Jump to a service when arriving from a link like /services#web-dev
+  // Jump to a service row when arriving from an old link like /services#web-dev
   useEffect(() => {
     if (!hash) return;
     const t = window.setTimeout(() => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (!el) return;
-      if (lenisInstance) lenisInstance.scrollTo(el, { offset: -100 });
-      else el.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToId(decodeURIComponent(hash.slice(1)));
     }, 350);
     return () => window.clearTimeout(t);
   }, [hash]);
@@ -308,14 +209,14 @@ const ServicesPage = () => {
             "@context": "https://schema.org",
             "@type": "ItemList",
             name: "Kola Communications Services",
-            itemListElement: detailedServices.map((s, i) => ({
+            itemListElement: services.map((s, i) => ({
               "@type": "ListItem",
               position: i + 1,
               item: {
                 "@type": "Service",
                 name: s.title,
-                description: s.desc,
-                url: `https://kolacommunications.com/services#${s.id}`,
+                description: s.description,
+                url: `https://kolacommunications.com/services#${s.legacyId}`,
                 provider: { "@type": "ProfessionalService", name: "Kola Communications", url: "https://kolacommunications.com" },
                 areaServed: ["IN", "AU", "GB", "AE", "US"],
               },
@@ -327,348 +228,260 @@ const ServicesPage = () => {
       <CustomCursor />
       <ContactForm open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <div className="relative overflow-hidden">
-        <ColumnGuides />
+      <main className="overflow-x-clip">
+        {/* Hero */}
+        <PageHero
+          chip="Services"
+          title={
+            <>
+              Services that supercharge <Hi>your business growth.</Hi>
+            </>
+          }
+          intro="From high-performance websites and mobile apps to SEO, AEO and GEO, AI automation and performance marketing, everything we build is designed to deliver measurable business growth."
+        >
+          <button type="button" onClick={() => setContactOpen(true)} className={btn.primary}>
+            Book a Free Strategy Call
+            <Arrow />
+          </button>
+          <Link to="/projects" className={btn.outline}>
+            Explore Our Work
+            <Arrow />
+          </Link>
+        </PageHero>
 
-        {/* ══════════════════════════════════════════
-            HERO SECTION
-           ══════════════════════════════════════════ */}
-        <section className="pt-24 sm:pt-28 md:pt-32 lg:pt-44 pb-10 md:pb-14 lg:pb-24 section-container px-4 sm:px-6 md:px-8 lg:px-10">
-          <div className="max-w-[1400px] mx-auto">
-            {/* <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-muted/60 backdrop-blur-md text-xs font-medium mb-8">
-              <Sparkles size={13} className="text-primary" />
-              <span>Full-Spectrum Digital Services</span>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-muted-foreground">Built for Growth</span>
-            </div> */}
-
-            <AnimatedHeading
-              lines={["Services that supercharge", "your business growth."]}
-              className="
-                hidden md:block
-                text-[clamp(2.3rem,4.2vw,4.2rem)] lg:text-[clamp(2.6rem,5vw,4.2rem)]
-                leading-[1.05]
-                tracking-[-0.025em]
-                max-w-[850px]
-                mb-4 md:mb-6
-              "
-            />
-            <AnimatedHeading
-              lines={["Services that", "supercharge your", "business growth."]}
-              className="
-                md:hidden
-                text-[clamp(2rem,6vw,2.8rem)]
-                leading-[1.08]
-                tracking-[-0.025em]
-                mb-4
-              "
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.4fr_1fr] gap-6 md:gap-8 items-start pt-2 md:pt-4">
-              <p className="text-base md:text-[17px] lg:text-lg text-muted-foreground leading-relaxed">
-                From high-performance websites and mobile apps to SEO, AEO and GEO, AI automation and performance marketing, everything we build is designed to deliver measurable business growth.
-              </p>
-
-              <div className="flex flex-col sm:flex-row md:flex-col gap-3">
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-black text-white px-6 md:px-7 py-3 md:py-3.5 text-sm font-medium hover:opacity-90 transition shadow-md"
-                >
-                  <Calendar size={16} />
-                  Book a Free Strategy Call
-                </button>
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white text-black px-6 md:px-7 py-3 md:py-3.5 text-sm font-medium hover:bg-muted transition"
-                >
-                  Explore Our Work
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
+        {/* All nine services: one open list, each row opens its own page */}
+        <Section id="all-services" tone="white" label="All services">
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 md:mb-10">
+            <div>
+              <H2>
+                Nine services, <Hi>one team.</Hi>
+              </H2>
             </div>
-          </div>
-        </section>
+            <Body className="max-w-[40ch] lg:pb-2">Pick a service to see what is included and how we deliver it.</Body>
+          </Reveal>
 
-        {/* ══════════════════════════════════════════
-            DEEP-DIVE SERVICES GRID
-           ══════════════════════════════════════════ */}
-        <section className="py-12 md:py-16 lg:py-20 border-t border-border bg-[#fafafa]">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <AnimatedHeading
-                lines={["Engineered for", "end-to-end execution."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-              {detailedServices.map((service, i) => {
-                const Icon = service.icon;
-                const isLastOdd = i === detailedServices.length - 1 && detailedServices.length % 2 === 1;
-                return (
-                  <div
-                    key={service.id}
-                    id={service.id}
-                    className={`scroll-mt-28 ${isLastOdd ? "md:col-span-2 xl:col-span-1" : ""} p-6 sm:p-8 md:p-10 rounded-3xl border border-border bg-white shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:border-black/30 transition-all`}
+          <ul className={`border-b ${line}`}>
+            {services.map((s) => {
+              const Icon = s.icon;
+              return (
+                <li key={s.slug} id={s.legacyId} className={`scroll-mt-28 border-t ${line} transition-colors duration-300 hover:border-foreground/40`}>
+                  <Link
+                    to={servicePath(s)}
+                    aria-label={`${s.title}: ${s.tagline}`}
+                    className="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-5 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:gap-x-6 md:py-6 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1.15fr)_auto] lg:items-center lg:gap-x-10"
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center shadow-md">
-                          <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
-                        </div>
-                        <span className="text-xs font-mono font-bold text-muted-foreground">
-                          {service.num}
-                        </span>
-                      </div>
+                    <span className="pt-1.5 font-display text-[14px] font-medium tabular-nums text-foreground/40 lg:pt-0">
+                      {s.num}
+                    </span>
 
-                      <h3 className="text-xl md:text-2xl font-bold mb-2">{service.title}</h3>
-                      <p className="text-xs font-medium text-muted-foreground mb-4">
-                        {service.tagline}
-                      </p>
-                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                        {service.desc}
-                      </p>
+                    <div className="flex min-w-0 items-center gap-3.5 transition-transform duration-300 group-hover:translate-x-1">
+                      <Icon size={22} strokeWidth={1.7} className="hidden shrink-0 text-kola sm:block" aria-hidden="true" />
+                      <h3 className="font-display text-[22px] font-medium leading-[1.12] tracking-[-0.035em] md:text-[28px]">
+                        {s.title}
+                      </h3>
+                    </div>
 
-                      <div className="space-y-2.5 mb-8">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                          Key Deliverables:
-                        </p>
-                        {service.deliverables.map((item, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 text-xs text-muted-foreground">
-                            <CheckCircle2 size={15} className="text-black/60 shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </div>
+                    <span className="col-start-2 row-start-2 min-w-0 lg:col-start-3 lg:row-start-1">
+                      <span className="block text-[15px] leading-[23px] text-foreground/65">{s.tagline}</span>
+                      <span className="mt-2.5 flex flex-wrap gap-1.5">
+                        {s.tools.slice(0, 3).map((t) => (
+                          <span key={t} className="r-20 border border-foreground/15 px-2.5 py-1 text-[12.5px] text-foreground/70">
+                            {t}
+                          </span>
                         ))}
-                      </div>
-                    </div>
+                      </span>
+                    </span>
 
-                    <div className="pt-5 border-t border-gray-100 flex flex-wrap gap-1.5">
-                      {service.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[11px] font-medium bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+                    <ArrowUpRight
+                      size={22}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="col-start-3 row-start-1 mt-1 text-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kola lg:col-start-4 lg:mt-0"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            INTERACTIVE TECH STACK
-           ══════════════════════════════════════════ */}
-        <section className="py-16 lg:py-24 section-container px-6 md:px-10">
-          <div className="max-w-[1400px] mx-auto text-center">
-
-            <AnimatedHeading
-              lines={["Technologies we build", "and scale with."]}
-              className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em] mb-12"
-            />
-
-            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 max-w-4xl mx-auto">
+        {/* Tech stack */}
+        <Section id="technologies">
+          <SectionHeader
+            chip="Tech stack"
+            title={
+              <>
+                Technologies we build <Hi>and scale with.</Hi>
+              </>
+            }
+          />
+          <Reveal>
+            <ul className={`grid grid-cols-2 gap-x-6 border-b ${line} sm:grid-cols-4 lg:grid-cols-8`}>
               {techStack.map(({ icon: Icon, name }) => (
+                <li key={name} className={`flex items-center gap-2.5 border-t ${line} py-4 text-[14px] font-medium`}>
+                  <Icon size={16} className="shrink-0 text-foreground/75" aria-hidden="true" />
+                  <span className="min-w-0 truncate">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Section>
+
+        {/* Engagement models */}
+        <Section id="engagement" tone="dark">
+          <SectionHeader
+            dark
+            chip="How we work together"
+            title={
+              <>
+                Transparent ways <Hi dark>to collaborate.</Hi>
+              </>
+            }
+          />
+          <Reveal>
+            <div className={`grid grid-cols-1 border-t ${lineDark} lg:grid-cols-2`}>
+              {engagementModels.map((m, i) => (
                 <div
-                  key={name}
-                  className="
-                    flex items-center gap-2.5 px-4 py-2.5 rounded-xl
-                    border border-border bg-card
-                    shadow-[0_2px_8px_rgba(0,0,0,0.04)]
-                    hover:scale-105 hover:border-black/30 transition-all cursor-default
-                  "
+                  key={m.title}
+                  className={`flex flex-col py-10 lg:py-12 ${
+                    i === 0 ? `border-b ${lineDark} lg:border-b-0 lg:border-r lg:pr-14` : "lg:pl-14"
+                  }`}
                 >
-                  <Icon size={16} className="text-foreground" />
-                  <span className="text-xs font-semibold">{name}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/55">{m.kicker}</span>
+                    <span className="r-20 border border-white/20 px-2.5 py-1 text-[12.5px] text-white/80">{m.badge}</span>
+                  </div>
+                  <h3 className="mt-6 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.035em] md:text-[36px]">
+                    {m.title}
+                  </h3>
+                  <p className="mt-3 max-w-[48ch] text-[15px] leading-[24px] text-white/65 md:text-[16px] md:leading-[26px]">
+                    {m.desc}
+                  </p>
+                  <ul className="mb-9 mt-7 flex flex-col">
+                    {m.features.map((f) => (
+                      <li
+                        key={f}
+                        className={`flex items-start gap-3 border-t ${lineDark} py-3 text-[15px] leading-[22px] text-white/90`}
+                      >
+                        <Check size={16} strokeWidth={2.2} className="mt-[3px] shrink-0 text-kola-dark" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    onClick={() => setContactOpen(true)}
+                    className={`${i === 0 ? btn.light : btn.ghostDark} mt-auto w-full sm:w-auto sm:self-start`}
+                  >
+                    {m.cta}
+                    <Arrow />
+                  </button>
                 </div>
               ))}
             </div>
+          </Reveal>
+        </Section>
+
+        {/* Testimonials */}
+        <Section id="testimonials" tone="white">
+          <SectionHeader
+            chip="Client voices"
+            title={
+              <>
+                What clients say <Hi>about working with us.</Hi>
+              </>
+            }
+          />
+          <div className={`grid grid-cols-1 border-t ${line} md:grid-cols-3`}>
+            {testimonials.map((t, i) => (
+              <Reveal
+                key={t.name}
+                delay={i * 0.08}
+                className={`h-full py-8 md:py-10 ${
+                  i > 0 ? `border-t ${line} md:border-l md:border-t-0 md:pl-8 lg:pl-10` : ""
+                } ${i < testimonials.length - 1 ? "md:pr-8 lg:pr-10" : ""}`}
+              >
+                <figure className="flex h-full flex-col">
+                  <blockquote className="font-display text-[19px] font-medium leading-[1.4] tracking-[-0.015em] text-foreground/85 md:text-[20px]">
+                    "{t.quote}"
+                  </blockquote>
+                  <figcaption className="mt-auto pt-8 text-[15px] font-medium leading-snug">
+                    {t.name}
+                    <span className="mt-0.5 block text-[13.5px] font-normal text-foreground/55">{t.role}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
           </div>
-        </section>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            ENGAGEMENT MODELS (FROM PRICING)
-           ══════════════════════════════════════════ */}
-        <section className="py-20 border-t border-border bg-[#fafafa]">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+        {/* FAQ */}
+        <Section id="faq">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-32 lg:self-start">
+              <H2>
+                Frequently Asked <Hi>Questions.</Hi>
+              </H2>
+              <Body className="mt-4 max-w-[38ch]">Can't find yours? Ask us directly and we'll get back to you.</Body>
+              <button type="button" onClick={() => setContactOpen(true)} className="mt-7 text-left">
+                <TextLink>Ask a question</TextLink>
+              </button>
+            </Reveal>
 
-              <AnimatedHeading
-                lines={["Transparent ways", "to collaborate."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-              {/* Retainer Card */}
-              <div className="p-8 md:p-10 rounded-3xl border border-border bg-white shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Continuous Scaling
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold">
-                      Most Popular
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">Monthly Growth Retainer</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    A fully managed monthly engagement covering strategy, execution and reporting, so you can focus on running your business.
-                  </p>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      "Dedicated account manager & weekly sprints",
-                      "Full-stack web maintenance & CRO tuning",
-                      "SEO, AEO & GEO for Google and AI search engines",
-                      "Paid ads structuring & ROAS scaling",
-                      "Monthly executive analytics reports",
-                    ].map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 text-xs text-foreground">
-                        <CheckCircle2 size={16} className="text-black/60 shrink-0" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="w-full py-3.5 bg-black text-white rounded-full text-sm font-medium hover:opacity-90 transition shadow-md"
-                >
-                  Inquire for Retainer
-                </button>
-              </div>
-
-              {/* One-Time Project */}
-              <div className="p-8 md:p-10 rounded-3xl border border-border bg-white shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Fixed Scope
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs font-semibold">
-                      Milestone Based
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">One-Time Project</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    End-to-end execution for a specific website redesign, eCommerce migration, brand launch, or AI workflow. Ideal for businesses with a defined timeline and scope.
-                  </p>
-
-                  <div className="space-y-3 mb-8">
-                    {[
-                      "Clearly defined scope & fixed timeline",
-                      "Dedicated project manager & milestone reviews",
-                      "Complete code ownership, zero lock-in",
-                      "Post-launch 30-day warranty & training",
-                      "Strict adherence to budgets & deliverables",
-                    ].map((f, i) => (
-                      <div key={i} className="flex items-center gap-2.5 text-xs text-foreground">
-                        <CheckCircle2 size={16} className="text-black/60 shrink-0" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setContactOpen(true)}
-                  className="w-full py-3.5 border border-border bg-white text-black rounded-full text-sm font-medium hover:bg-muted transition"
-                >
-                  Request Project Proposal
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════
-            TESTIMONIAL BANNER
-           ══════════════════════════════════════════ */}
-        <TestimonialBanner />
-
-        {/* ══════════════════════════════════════════
-            SERVICES FAQ ACCORDION
-           ══════════════════════════════════════════ */}
-        <section className="py-24 section-container px-6 md:px-10">
-          <div className="max-w-[900px] mx-auto">
-            <div className="text-center max-w-xl mx-auto mb-14">
-
-              <AnimatedHeading
-                lines={["Frequently Asked", "Questions."]}
-                className="text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-
-            <div className="space-y-3">
-              {serviceFaqs.map((faq, i) => {
-                const isOpen = openFaq === i;
-                return (
-                  <div
-                    key={i}
-                    className={`rounded-2xl border transition-all ${
-                      isOpen
-                        ? "border-gray-300 bg-[#f8f8f8]"
-                        : "border-border bg-card hover:bg-muted/40"
-                    }`}
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : i)}
-                      className="w-full flex items-center justify-between p-5 text-left text-sm font-semibold"
-                    >
-                      <span>{faq.q}</span>
-                      <div className="w-7 h-7 rounded-full bg-white border border-border flex items-center justify-center shrink-0 ml-4">
-                        {isOpen ? <Minus size={14} /> : <Plus size={14} />}
-                      </div>
-                    </button>
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
+            <Reveal delay={0.1}>
+              <ul className={`border-b ${line}`}>
+                {serviceFaqs.map((faq, i) => {
+                  const isOpen = openFaq === i;
+                  return (
+                    <li key={faq.q} className={`border-t ${line}`}>
+                      <h3>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`services-faq-${i}`}
+                          onClick={() => setOpenFaq(isOpen ? null : i)}
+                          className="group flex w-full items-start justify-between gap-5 py-5 text-left font-display text-[18px] font-medium leading-snug tracking-[-0.02em] md:py-6 md:text-[21px]"
                         >
-                          <p className="px-5 pb-5 text-xs md:text-sm text-muted-foreground leading-relaxed">
+                          {faq.q}
+                          <Plus
+                            size={20}
+                            aria-hidden="true"
+                            className={`mt-0.5 shrink-0 transition-transform duration-300 ${
+                              isOpen ? "rotate-45 text-kola" : "text-foreground/50 group-hover:text-foreground"
+                            }`}
+                          />
+                        </button>
+                      </h3>
+                      <div
+                        id={`services-faq-${i}`}
+                        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="max-w-[62ch] pb-6 pr-10 text-[15px] leading-[24px] text-foreground/65 md:text-[16px] md:leading-[26px]">
                             {faq.a}
                           </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Reveal>
           </div>
-        </section>
+        </Section>
 
-        {/* ══════════════════════════════════════════
-            FINAL CTA
-           ══════════════════════════════════════════ */}
-        <section className="py-16 border-t border-border text-black">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
+        {/* Closing call to action */}
+        <CtaPanel title="Ready to supercharge your digital growth?">
+          <button type="button" onClick={() => setContactOpen(true)} className={btn.light}>
+            Schedule a Discovery Call
+            <Arrow />
+          </button>
+        </CtaPanel>
+      </main>
 
-              <AnimatedHeading
-                lines={["Ready to supercharge", "your digital growth?"]}
-                className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.05] tracking-[-0.02em]"
-              />
-            </div>
-            <button
-              onClick={() => setContactOpen(true)}
-              className="rounded-full bg-black text-white px-8 py-3.5 text-sm font-medium hover:opacity-90 transition whitespace-nowrap shadow-md"
-            >
-              Schedule a Discovery Call
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <CTAFooter />
+      <CTAFooter hideHeading />
     </div>
   );
 };

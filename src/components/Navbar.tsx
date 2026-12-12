@@ -3,10 +3,9 @@ import { X, Menu } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import logo from "/KolaFavicon.jpg"
+import logo from "/Kola.jpg";
 
 const avatarImg = "/logos/kola-logo.png";
-// const logo = "https://kolacommunications.com/favicon.png";
 
 const navLinks = [
   { label: "About", to: "/about", type: "link" },
@@ -27,17 +26,17 @@ const Navbar = () => {
           transition={{ type: "spring", stiffness: 200, damping: 25 }}
           className="
             flex items-center justify-between gap-6
-            backdrop-blur-2xl
-            bg-white/20
-            border border-black/8
-            shadow-[0_4px_24px_rgba(0,0,0,0.06)]
+            backdrop-blur-xl
+            bg-white/90
+            border border-black/[0.08]
+            shadow-[0_2px_16px_rgba(0,0,0,0.06)]
             rounded-full
           "
         >
           {/* LOGO */}
           <Link to="/" className="flex items-center gap-2.5 text-sm font-medium">
-            <img src={logo} className="w-8 h-8 bg-white rounded-full" />
-            <img src={avatarImg} className="w-16 h-8 rounded-full" />
+            <img src={logo} alt="" className="w-8 h-8 rounded-full object-cover" />
+            <img src={avatarImg} alt="Kola" className="w-16 h-8 object-contain" />
           </Link>
 
           {/* DESKTOP LINKS */}
@@ -48,7 +47,7 @@ const Navbar = () => {
                   key={link.label}
                   to={link.to}
                   smooth
-                  className="text-sm text-black/80 hover:text-black transition"
+                  className="text-sm text-foreground/75 hover:text-foreground transition"
                 >
                   {link.label}
                 </HashLink>
@@ -56,7 +55,7 @@ const Navbar = () => {
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="text-sm text-black/80 hover:text-black transition"
+                  className="text-sm text-foreground/75 hover:text-foreground transition"
                 >
                   {link.label}
                 </Link>
@@ -65,32 +64,14 @@ const Navbar = () => {
           </motion.div>
 
           {/* CONTACT */}
-          <motion.div
-            animate={{ opacity: 1, width: "auto" }}
-            className="hidden lg:inline-flex"
-          >
+          <div className="hidden lg:inline-flex">
             <Link
               to="/contact"
-              className="rounded-full -mr-14 bg-black text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:opacity-90 transition"
+              className="rounded-full bg-[#121629] text-white px-5 py-2 text-sm font-medium whitespace-nowrap hover:bg-kola transition-colors"
             >
               Contact
             </Link>
-          </motion.div>
-
-          {/* DESKTOP DOTS */}
-          <motion.div
-            animate={{ opacity: 0 }}
-            className="hidden lg:flex items-center gap-1 cursor-pointer"
-          >
-            {[0, 1, 2].map((i) => (
-              <motion.span
-                key={i}
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.1 }}
-                className="w-1.5 h-1.5 rounded-full bg-black"
-              />
-            ))}
-          </motion.div>
+          </div>
 
           {/* MOBILE & TABLET BUTTON */}
           <button
@@ -155,7 +136,7 @@ const Navbar = () => {
                   <Link
                     to="/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center rounded-full bg-black text-white py-3 text-sm font-medium w-full"
+                    className="flex items-center justify-center rounded-full bg-[#121629] text-white py-3 text-sm font-medium w-full hover:bg-kola transition-colors"
                   >
                     Contact
                   </Link>

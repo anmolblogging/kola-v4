@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Inter+Display:wght@600;700&family=Fragment+Mono&family=Orbitron:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700;900&family=Inter+Display:wght@600;700&family=Fragment+Mono&family=Orbitron:wght@700;900&display=swap');
 
 :root {
   --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
@@ -63,11 +63,11 @@
     @apply border-border;
   }
   ::selection {
-    background-color: #000000;
+    background-color: hsl(var(--kola));
     color: #ffffff;
   }
   ::-moz-selection {
-    background-color: #000000;
+    background-color: hsl(var(--kola));
     color: #ffffff;
   }
   body {
@@ -145,14 +145,7 @@
   50% { transform: translateY(-10px); }
 }
 
-/* ── Design: square corners everywhere ──────────────────────────
-   Overrides every Tailwind rounded-* class and inline borderRadius.
-   Add the "keep-round" class to anything that must stay circular
-   (e.g. people's photos). */
-*, *::before, *::after {
-  border-radius: 0 !important;
-}
-
+/* Always-circular helper (avatars, dots, round buttons). */
 .keep-round {
   border-radius: 9999px !important;
 }
@@ -160,3 +153,74 @@
 /* Horizontal chip rows: scroll without a visible scrollbar */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Site theme: pure white & soft cool-white canvas, deep midnight navy (#121629), and #3A3ABE Kola blue. */
+body {
+  --background: 230 25% 97%;
+  --foreground: 229 39% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 229 39% 12%;
+  --border: 228 16% 87%;
+  --muted: 228 18% 92%;
+  --muted-foreground: 228 12% 43%;
+  --kola: 239 53% 49%;        /* #3A3ABE extracted from the KOLA logo */
+  --kola-hover: 239 56% 41%;
+  --kola-soft: 239 60% 95%;
+  --kola-dark: 235 88% 78%;   /* accessible luminous blue on midnight navy */
+  background-color: hsl(var(--background));
+  font-family: "Inter", sans-serif;
+  color: hsl(var(--foreground));
+}
+/* Headings: Inter Tight, medium weight, tight tracking */
+body h1, body h2, body h3, body h4, body .font-display {
+  font-family: "Inter Tight", "Inter", sans-serif;
+}
+.text-kola { color: hsl(var(--kola)); }
+.bg-kola { background-color: hsl(var(--kola)); }
+.bg-kola-soft { background-color: hsl(var(--kola-soft)); }
+.border-kola { border-color: hsl(var(--kola)); }
+.kola-panel {
+  background-color: #121629;
+}
+.card-shadow { box-shadow: 0 1px 2px rgba(18,22,41,0.05); }
+
+/* Architectural corner radii: crisp 6px/8px instead of puffy 14px squircles */
+.r-28 { border-radius: 16px !important; }
+.r-20 { border-radius: 9999px !important; }
+.r-14 { border-radius: 8px !important; }
+.r-12 { border-radius: 6px !important; }
+
+/* Infinite marquee: content is duplicated, so -50% loops seamlessly */
+@keyframes kola-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.kola-marquee { animation: kola-marquee var(--marquee-speed, 40s) linear infinite; }
+.kola-marquee.reverse { animation-direction: reverse; }
+.kola-marquee-wrap:hover .kola-marquee { animation-play-state: paused; }
+.fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .kola-marquee { animation: none; } }
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Platform orbit: rings turn slowly, logos stay upright */
+@keyframes kola-spin { to { transform: rotate(360deg); } }
+.orbit { container-type: inline-size; }
+.orbit-ring { animation: kola-spin var(--orbit-speed, 60s) linear infinite; }
+.orbit-ring.reverse { animation-direction: reverse; }
+.orbit-item { animation: kola-spin var(--orbit-speed, 60s) linear infinite reverse; }
+.orbit-ring.reverse .orbit-item { animation-direction: normal; }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item { animation: none; } }
+
+/* Homepage service cards: crisp architectural hover without neon color flood */
+.svc-card:hover, .svc-card:focus-visible {
+  background-color: #ffffff;
+  border-color: hsl(var(--foreground) / 0.32);
+}
+.svc-card:hover .svc-icon, .svc-card:focus-visible .svc-icon { background-color: hsl(var(--kola)); color: #fff; }
+.svc-card:hover .svc-arrow, .svc-card:focus-visible .svc-arrow { background-color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); color: #fff; }
+.svc-card:hover .svc-title, .svc-card:focus-visible .svc-title { color: hsl(var(--kola)); }

@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { setCachedSlugType } from "@/pages/SlugResolver";
+import SectionLabel from "@/components/SectionLabel";
 
-const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
+export const WP_API_BASE = "https://cms.kolacommunications.com/wp-json/wp/v2";
 // Homepage shows these flagship clients, in this order.
-const FEATURED_SLUGS = ["roy-infra-developers", "laser-technologies", "livyor", "dhanuka-investments", "tazaari", "arsenal-core"];
+export const FEATURED_SLUGS = ["roy-infra-developers", "laser-technologies", "livyor", "dhanuka-investments", "tazaari", "arsenal-core"];
 const PER_PAGE = FEATURED_SLUGS.length;
 
 /* ─── Types ─── */
@@ -17,7 +18,7 @@ export interface ProjectTaxonomyItem {
   taxonomy?: string;
 }
 
-interface WPProject {
+export interface WPProject {
   id: number;
   slug: string;
   title: { rendered: string };
@@ -54,7 +55,7 @@ interface WPProject {
   };
 }
 
-interface NormalizedProject {
+export interface NormalizedProject {
   id: number;
   slug: string;
   title: string;
@@ -90,7 +91,7 @@ const getArticleSection = (p: WPProject): string => {
 };
 
 /* ─── Normalize WP response ─── */
-const normalize = (p: WPProject): NormalizedProject => {
+export const normalize = (p: WPProject): NormalizedProject => {
   if (p.slug) {
     setCachedSlugType(p.slug, "project");
   }
@@ -326,8 +327,9 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <section id="projects-section" className="py-12 section-container px-4 md:px-10">
-      <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-16 md:mb-20 max-w-[640px]">
+    <section id="projects-section" className="py-16 md:py-24 section-container px-4 md:px-10">
+      <SectionLabel n="03">Selected work</SectionLabel>
+      <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.05] tracking-[-0.02em] mb-10 md:mb-14 max-w-[640px]">
         <span className="text-muted-foreground font-medium">Projects </span>
         <span className="text-foreground font-semibold">we're proud of.</span>
       </h2>
